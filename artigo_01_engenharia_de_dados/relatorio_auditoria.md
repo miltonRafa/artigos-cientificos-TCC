@@ -4,13 +4,13 @@
 
 - `python3.12 src/pipeline.py --list` lista 35 etapas no `full`, divididas em
   12 Bronze, 10 Silver e 13 Gold.
-- A execução completa `577eed7d64f54f7a8c858996258c6015`, no commit
+- A execução completa `0ceb844df9e64a3e90d3584b09bff712`, no commit
   `87dfd0b`, verificou 54/54 hashes Raw e aprovou 19/19 controles de dados.
   Foram gerados 48 Parquets Bronze, 5 Silver e 10 Gold; a Gold contém 5.130
   linhas históricas em quatro fatos e 759.140 linhas da PND em fato separada.
-- `https://github.com/miltonRafa/portfolio-pipeline-dados-educacionais/blob/main/output/pdf/Template_TCC_UEMG_pos_banca_final.pdf` tem 111 páginas segundo
-  `pdfinfo`; divergências de contagem em documentos prévios devem ser
-  corrigidas antes de citar paginação.
+- O PDF do TCC citado está fixado no commit `b1a9293a03524440810cf7f0a17f72c9a8ccd3cd`,
+  tem 111 páginas e SHA-256 coincidente com a cópia local; as autocitações
+  indicam páginas impressas específicas.
 - Inspeção direta no commit `87dfd0b` confirmou a configuração anual de
   colunas para Rendimento, a preservação de arquivo/linha/coluna de origem na
   Silver, transformações SAEB específicas por edição e os esquemas e grãos
@@ -22,16 +22,19 @@
 
 ## Atualização bibliográfica
 
-Uma busca exploratória independente no OpenAlex, em 18/12/2026, identificou
-três trabalhos incorporados à discussão: Barros et al. (2024), Cheng et al.
-(2024) e Soares et al. (2026). Os dois primeiros estudos brasileiros de dados
-educacionais e a plataforma municipal de Soares et al. restringem alegações
-amplas de originalidade. A busca não é exaustiva e a comparação técnica direta
-permanece pendente.
+Uma busca exploratória independente no OpenAlex, em 18/12/2026, foi
+complementada por leitura de antecedentes diretos: Wanderley et al. (2021),
+Branco et al. (2024), Ilha (2021), Barros et al. (2024), Soares et al. (2026)
+e Rodrigues et al. (2026). As autocitações ao TCC agora indicam páginas
+impressas; a execução corrente está separada dos resultados registrados no
+TCC. O manuscrito limita a contribuição às regras por edição, à preservação do
+grão e à execução validada. A busca continua exploratória, não sistemática, e
+a comparação experimental entre artefatos não foi feita.
 
 ## Limites
 
 Não afirmar novidade, superioridade, generalização para outros domínios ou
 equivalência de agregados. A inspeção direta do código foi seletiva e não
 cobriu todos os transformadores; ainda não houve avaliação por grupo externo
-nem comparação binária das saídas com execuções históricas.
+nem comparação binária das saídas com execuções históricas. A busca estruturada
+e exaustiva segue pendente.

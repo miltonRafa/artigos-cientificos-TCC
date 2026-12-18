@@ -3,7 +3,7 @@
 **Status: reexecutada localmente.** Os 54 insumos Raw passaram na verificação
 SHA-256 e a execução `full` do pipeline, no commit `87dfd0b`, aprovou 19/19
 controles de dados. A publicação Gold usada tem o identificador
-`577eed7d64f54f7a8c858996258c6015`.
+`0ceb844df9e64a3e90d3584b09bff712`.
 
 O script versionado do Artigo 3 gerou 190 resumos para TDI, IDEB, SAEB e
 Rendimento, cada grupo anual cobrindo 27 UFs. Para TDI dos Anos Iniciais,

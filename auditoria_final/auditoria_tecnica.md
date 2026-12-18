@@ -11,7 +11,7 @@
 - Foram produzidos 48 Parquets Bronze, 5 Silver e 10 Gold. A Gold contém
   2.754 linhas de Rendimento, 918 de TDI, 486 de IDEB, 972 de SAEB e 759.140
   da PND, além de cinco dimensões.
-- Identificador da execução e publicação Gold: `577eed7d64f54f7a8c858996258c6015`.
+- Identificador da execução e publicação Gold: `0ceb844df9e64a3e90d3584b09bff712`.
 - A validação standalone `python src/pipeline.py validate-gold` aprovou a
   Gold e confirmou que ela está atual em relação aos insumos.
 - `python -m unittest discover -s tests -v`: 181 testes aprovados.
@@ -24,8 +24,9 @@
 
 ## Limites e pendências
 
-- A execução é local. Não houve reprodução por grupo externo, nem teste em
-  Linux ou em instalação limpa a partir do `requirements.lock`.
+- A execução é local. Não houve reprodução por grupo externo nem teste em Linux.
+  A instalação limpa do lock e a suíte de 181 testes foram executadas em Windows
+  e estão documentadas em `../PipelineDadosEducacionais/docs/VALIDACAO_REQUIREMENTS_LOCK.md`.
 - Os arquivos Raw e Gold não são versionados junto aos manuscritos. A
   execução local está vinculada ao manifesto Raw e à publicação registrada;
   os hashes históricos dos Parquets não estavam disponíveis para comparação

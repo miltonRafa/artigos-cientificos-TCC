@@ -10,7 +10,7 @@
   3.12.10: 54/54 arquivos Raw passaram na verificação SHA-256, 36 etapas
   (incluindo o preflight Raw) foram registradas e 19/19 controles de dados
   foram aprovados. Foram gerados 48 Bronze, 5 Silver e 10 Gold Parquets.
-- A publicação Gold local tem identificador `577eed7d64f54f7a8c858996258c6015`.
+- A publicação Gold local tem identificador `0ceb844df9e64a3e90d3584b09bff712`.
   Os hashes dos Parquets históricos não estavam disponíveis para comparação
   binária com a nova execução.
 - A contagem vigente é 181 testes aprovados, confirmada pelo autor e pelos
@@ -22,8 +22,8 @@
 No repositório do pipeline do TCC, commit `87dfd0b`, Windows e Python
 3.12.10, `python -m unittest discover -s tests -v` concluiu com **181 testes
 aprovados**. O comando `python -m pip check` também não encontrou dependências
-quebradas. Essa execução foi local; não constitui instalação limpa do lock,
-teste em Linux ou reprodução por terceiros. Os 228 subtestes continuam sendo
+quebradas. A instalação limpa do lock e a suíte também foram executadas em Windows;
+esta execução local não constitui teste em Linux nem reprodução por terceiros. Os 228 subtestes continuam sendo
 reportados separadamente nos documentos do projeto.
 
 ## Conclusão e pendências
@@ -32,5 +32,5 @@ Uma rodada exploratória independente no OpenAlex incluiu de Visser et al.
 (2023), cuja recomendação FAIR para workflows agora contextualiza a avaliação.
 Não afirmar reprodução por terceiros, identidade binária com as execuções
 históricas, equivalência entre sistemas operacionais ou correção semântica
-global. Falta validar a instalação limpa a partir do lock e completar a
-revisão bibliográfica.
+global. A instalação limpa foi validada; permanecem pendentes a busca bibliográfica
+sistemática e a reprodução por terceiros.

@@ -17,7 +17,7 @@
 \large Evolution of Brazilian Public Education Indicators from 2007 to 2023: A Descriptive Analysis of Territorial Differences Across Federative Units}
 \author{Milton Rafael de Souza Garcia\\
 Universidade do Estado de Minas Gerais, Unidade Ituiutaba\\
-\texttt{[e-mail institucional pendente]}}
+\texttt{milton.1599416@discente.uemg.br}}
 \date{Rascunho de pesquisa — dezembro de 2026}
 
 \begin{document}
@@ -56,8 +56,8 @@ The Gold fact tables were generated after SHA-256 verification of all 54 Raw
 inputs, and all pipeline data controls passed. The reproducible analysis
 summarizes 190 indicator-year-stage-dimension combinations and confirms a
 decline in the mean state-level age-grade distortion rate in the initial
-stage, from 27.30\% in 2007 to 9.94\% in 2023. The 2025 National Teacher
-Examination is excluded because it concerns a different population and
+stage, from 27.30\% in 2007 to 9.94\% in 2023. The 2025 Prova Nacional
+Docente (PND) is excluded because it concerns a different population and
 assessment construct.
 \end{abstract}
 \noindent\textbf{Keywords}: educational indicators; IDEB; SAEB; territorial
@@ -71,7 +71,7 @@ diferentes escalas, mas não tornam equivalentes as populações, os denominador
 ou os métodos de produção dos dados. O IDEB combina desempenho e fluxo
 escolar; o SAEB publica proficiências em disciplinas e etapas distintas; as
 taxas de rendimento e a TDI descrevem outros aspectos da trajetória escolar
-\cite{inep2007notatecnicaideb,inepcartilharendimento,inep2020saebmatrizes,inep2004dicionario}.
+\cite[p.~1]{inep2007notatecnicaideb}; \cite[pp.~1--2]{inepcartilharendimento}; \cite[sec.~Matrizes e escalas]{inep2020saebmatrizes}; \cite[p.~17]{inep2004dicionario}.
 
 O problema de pesquisa é: quais padrões de evolução temporal e diferenças
 entre Unidades da Federação aparecem nos indicadores educacionais da rede
@@ -86,14 +86,16 @@ individuais, socioeconômicas ou de acesso. Ernica et al. propõem o IDeA para
 medir distribuições de aprendizagem e desigualdades entre grupos sociais
 dentro dos municípios, enquanto Cito e Marôco analisam resultados do PISA
 2022 entre UFs com modelo multinível e ressaltam limitações amostrais para
-estimativas estaduais \cite{ernica2025desigualdades,cito2026beyondaverage}.
+estimativas estaduais \cite[pp.~2, 5]{ernica2025desigualdades}; \cite[pp.~1, 14, 23--24]{cito2026beyondaverage}.
 Soares et al. descrevem uma plataforma integrada de estatísticas e
-indicadores em escala municipal \cite{soares2026panorama}. Esses objetos
+indicadores em escala municipal \cite[pp.~302--305]{soares2026panorama}. Esses objetos
 distinguem-se do recorte descritivo de séries por UF aqui proposto; em
 particular, este estudo não mede desigualdades intramunicipais nem
-socioeconômicas. A busca independente foi exploratória, não exaustiva, e a
-caracterização da lacuna permanece provisória
-\cite{dias2026avaliaccao,de2026desigualdades,leal2025distorccao}.
+socioeconômicas. Um estudo descritivo de escolas urbanas e rurais do Rio
+Grande do Norte analisa escolas públicas no 5º ano em 2023; esse ano e essa
+etapa coincidem com parte do nosso recorte, mas a unidade de análise é a escola
+\cite[pp.~23--24]{de2026desigualdades}. Como a busca bibliográfica foi exploratória,
+este artigo delimita uma pergunta complementar sem afirmar lacuna ou novidade.
 
 \section{Dados e definições}
 
@@ -111,7 +113,7 @@ são percentuais de aprovação, reprovação e abandono. A TDI também é expre
 em percentual; diferenças entre duas taxas são descritas em pontos
 percentuais. Os conceitos e as ressalvas de comparabilidade devem ser
 conferidos com a documentação oficial de cada edição
-\cite{inep2007notatecnicaideb,inepcartilharendimento,inep2020saebmatrizes,inep2004dicionario}.
+\cite[p.~1]{inep2007notatecnicaideb}; \cite[pp.~1--2]{inepcartilharendimento}; \cite[sec.~Matrizes e escalas]{inep2020saebmatrizes}; \cite[p.~17]{inep2004dicionario}.
 
 \section{Método}
 
@@ -128,7 +130,7 @@ esta análise.
 A execução \texttt{full} do pipeline foi concluída no commit
 \texttt{87dfd0b}; os 54 arquivos Raw passaram pela verificação SHA-256 e os
 19 controles de dados foram aprovados. A publicação Gold usada tem o
-identificador \texttt{577eed7d}. As médias abaixo
+identificador \texttt{0ceb844df9e64a3e90d3584b09bff712}. As médias abaixo
 descrevem as UFs igualmente ponderadas e não são estimativas nacionais nem
 ponderadas por matrícula.
 
@@ -159,17 +161,18 @@ SAEB -- Anos Finais, Língua Portuguesa & 224,36 & 249,74 & $+25,38$ & 230,61--2
 SAEB -- Anos Finais, Matemática & 235,28 & 246,86 & $+11,57$ & 230,17--264,71 \\
 \bottomrule
 \end{tabularx}
-\legend{Variação entre médias das UFs; p.p. = pontos percentuais. A faixa
+\legend{Variação entre médias das UFs, calculada com valores não arredondados;
+p.p. = pontos percentuais. A faixa
 mostra o mínimo e o máximo estaduais em 2023. Para IDEB e SAEB, a frequência
 é bienal. Fonte: cálculo do script \texttt{analisar\_series.py} sobre as fatos
 Gold da execução identificada no método.}
 \end{table}
 
 Para a TDI dos Anos Iniciais, a média dos 27 valores estaduais foi 27,30\% em
-2007 e 9,94\% em 2023, redução de 17,35 pontos percentuais no recorte. Ao
+2007 e 9,94\% em 2023, redução de 17,35 pontos percentuais no recorte. Esses valores confirmam, após arredondamento, a série registrada no TCC \cite[p.~70]{garcia2026tcc}, que reporta a redução de 27,3\% para 9,9\%. O TCC é um registro anterior do mesmo projeto, não validação independente. Ao
 calcular primeiro a média temporal de cada UF, a mediana das 27 médias foi
 18,71\%; a menor foi 4,88\% em São Paulo e a maior, 28,02\% no Pará. Nos Anos
-Finais, a média dos valores estaduais no período foi 32,27\%. Essas
+Finais, a média das 17 médias anuais estaduais foi 32,27\%. Essas
 estatísticas descrevem distribuições territoriais agregadas, não taxas
 nacionais oficiais.
 
@@ -195,13 +198,16 @@ essa análise de equidade. A análise de PISA 2022 de Cito e Marôco, por sua
 vez, usa dados de estudantes e escolas em modelo multinível e registra
 limitações de amostragem para algumas estimativas estaduais; seus resultados
 não são diretamente comparáveis à série agregada 2007--2023
-\cite{ernica2025desigualdades,cito2026beyondaverage}. Soares et al. oferecem
+\cite[pp.~2, 5]{ernica2025desigualdades}; \cite[pp.~1, 14, 23--24]{cito2026beyondaverage}. Soares et al. oferecem
 outro antecedente próximo ao integrar estatísticas e indicadores em uma
-plataforma municipal, com foco em visualização espacial, não na evolução
-histórica dos indicadores escolares por UF \cite{soares2026panorama}. Estudos
-sobre contexto rural/urbano ou distorção idade-série usam unidades e variáveis
-adicionais e não permitem atribuir explicações causais aos padrões deste
-recorte \cite{de2026desigualdades,leal2025distorccao}.
+plataforma municipal que também apresenta séries históricas e comparações
+entre municípios \cite[p. 302--305]{soares2026panorama}. Andrade
+e Andrade descrevem diferenças entre escolas urbanas e rurais do Rio Grande do
+Norte no SAEB 2023, usando escolas públicas do 5º ano como unidade em um
+único ano, enquanto aqui se analisam agregados por UF ao longo de 2007--2023
+\cite[p. 23--24]{de2026desigualdades}. Esse estudo e o presente artigo não identificam
+efeitos causais. Como a busca bibliográfica foi exploratória, este artigo
+delimita uma pergunta descritiva complementar sem afirmar lacuna ou novidade.
 
 \section{Limitações e ameaças à validade}
 
@@ -225,10 +231,12 @@ não equivale a uma avaliação independente por terceiros.
 
 \section*{Disponibilidade de dados e código}
 
-Código e documentação: \href{https://github.com/miltonRafa/portfolio-pipeline-dados-educacionais}{repositório do pipeline}.
-Commit científico: [PENDENTE]. Release: [PENDENTE]. DOI: [PENDENTE].
+Código e documentação: \href{https://github.com/miltonRafa/PipelineDadosEducacionais}{repositório do pipeline}.
+Commit científico analisado: \href{https://github.com/miltonRafa/PipelineDadosEducacionais/commit/87dfd0bd7fc33de6751ae29f0f2d8b0a29726c40}{\texttt{87dfd0b}}. Release do aplicativo: \href{https://github.com/miltonRafa/PipelineDadosEducacionais/releases/tag/v1.2.5}{v1.2.5} (tag no commit 76fe0ff, anterior ao commit analisado). DOI: [PENDENTE].
 Referência institucional do TCC: [PENDENTE].
 
 \bibliographystyle{abntex2-alf}
+\begin{singlespace}
 \bibliography{referencias}
+\end{singlespace}
 \end{document}

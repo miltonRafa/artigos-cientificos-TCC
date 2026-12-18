@@ -8,7 +8,11 @@ Andrade e Andrade (2026) foi revisto a partir de PDF já disponível no
 repositório do TCC, não contado como resultado independente da busca.
 
 A matriz `matriz_trabalhos_correlatos.csv` explicita unidade, método e limites.
-As novas fontes reforçam que médias estaduais não medem desigualdades
-intramunicipais e que estimativas por UF podem ter limitações amostrais. A
-busca não é exaustiva; triagem adicional, conferência de citações/páginas e
-revisão dos textos completos permanecem necessárias antes da submissão.
+As fontes usadas delimitam a diferença entre médias estaduais, desigualdades
+intramunicipais e estimativas estaduais com amostras pequenas. Dias et al.
+(2026) e Leal (2025) foram triados e não são necessários ao argumento desta
+versão: o primeiro é uma revisão ampla sobre interpretação e políticas do IDEB,
+enquanto o segundo enfatiza fatores e estratégias de mitigação da TDI, fora do
+recorte descritivo. Ambos permanecem documentados na matriz como não citados;
+seus registros foram retirados do BibTeX do manuscrito. A busca segue
+exploratória, não exaustiva.

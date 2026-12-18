@@ -54,8 +54,12 @@ busca bibliográfica e a matriz de sobreposição.
 No repositório local do pipeline do TCC, a suíte
 `python -m unittest discover -s tests -v` passou com 181 testes no commit
 `87dfd0b`, usando Python 3.12.10 em Windows. O `requirements.lock` existe para
-esse ambiente, mas ainda falta validar uma instalação limpa a partir dele. A
-listagem local confirma 35 etapas no comando `full`. O diretório `data`
-contém dados parciais da PND e registros de execução, mas não os insumos Raw
-históricos nem a Gold de referência; novas estatísticas da série 2007--2023
-continuam bloqueadas.
+esse ambiente. A instalação limpa do lock foi concluída no Windows 11/
+CPython 3.12.10; a suíte de 181 testes passou no mesmo venv e `pip check`
+não encontrou dependências quebradas. A listagem local confirma 35 etapas no
+comando `full`. Em 18/12/2026, os 54
+insumos Raw foram obtidos e verificados, o pipeline completo aprovou os
+controles registrados e a Gold foi publicada. As estatísticas da série
+2007--2023 foram recalculadas e estão registradas em
+`artigo_03_indicadores_educacionais/resultados_descritivos.csv`; a reprodução
+independente por outra pessoa continua pendente.

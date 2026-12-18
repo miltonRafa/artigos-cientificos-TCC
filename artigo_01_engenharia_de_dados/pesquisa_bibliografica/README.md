@@ -2,14 +2,28 @@
 
 Em 18/12/2026 foi realizada uma rodada exploratória independente no OpenAlex.
 As consultas e totais retornados estão no `PROTOCOLO_BIBLIOGRAFICO.md`; os
-totais são resultados do índice, não estudos triados. Foram consultados os
-textos integrais de Barros et al. (2024), Cheng et al. (2024) e Soares et al.
-(2026), incorporados à bibliografia e à matriz de trabalhos correlatos.
+totais são resultados do índice, não estudos triados. A rodada atual leu os
+textos integrais de Barros et al. (2024), Branco et al. (2024), Cheng et al.
+(2024), Soares et al. (2026), Wanderley et al. (2021, versão de periódico),
+a dissertação de Ilha (2021) e o TCC DataIF de Rodrigues et al. (2026). As fontes selecionadas e suas limitações constam das
+matrizes bibliográficas e de trabalhos correlatos.
 
-Barros et al. e Soares et al. são antecedentes próximos: o primeiro descreve
-integração de dados públicos de educação/população e o segundo uma plataforma
-municipal de estatísticas educacionais. Por isso, o manuscrito agora limita
-explicitamente sua contribuição, sem alegar pioneirismo em integração ou
-visualização. A triagem de bases adicionais, o fichamento página a página e a
-comparação técnica detalhada permanecem pendentes. Kimball e Ross continua
-fora do manuscrito porque a cópia local contém apenas um capítulo parcial.
+Branco et al., Ilha e Rodrigues et al. acrescentam antecedentes diretos sobre
+DW/BI estadual, DW de indicadores do INEP e pipeline educacional em camadas.
+Foram incluídos com limites explícitos: seus resultados são estudos de caso e
+não validam o artefato deste artigo. O preprint SciELO de Ilha foi substituído
+pela dissertação institucional do mesmo trabalho, pois o SciELO informa que o
+preprint não foi submetido para publicação. Sousa (2025) foi lido por inteiro,
+mas não incluído por redundância com o antecedente DataIF e por se concentrar
+na arquitetura conceitual para o ENEM; a inconsistência de curso entre folha
+de rosto e ficha catalográfica foi registrada. O artigo de BI publicado em
+2024 foi triado pelo resumo e pelas primeiras páginas, mas não foi lido
+integralmente nem selecionado: seu foco amplo em BI/DW e painéis não fundamenta
+as regras históricas específicas examinadas aqui. Kimball e Ross
+continua fora do manuscrito porque a cópia local contém apenas um capítulo
+parcial.
+
+A correspondência das autocitações ao TCC foi atualizada com páginas impressas
+específicas. A busca bibliográfica continua exploratória, não sistemática; por
+isso, o artigo delimita a contribuição como recorte do caso, sem alegar
+exaustividade ou pioneirismo.

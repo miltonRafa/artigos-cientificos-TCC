@@ -6,7 +6,7 @@ O artigo trata exclusivamente das séries escolares de 2007–2023. A PND 2025
 fica excluída por se referir a outra avaliação e população. Os dados oficiais
 foram obtidos e verificados pelo manifesto SHA-256; a execução `full` do
 pipeline, no commit `87dfd0b`, aprovou 19/19 controles de dados e publicou a
-Gold com identificador `577eed7d64f54f7a8c858996258c6015`. A validação
+Gold com identificador `0ceb844df9e64a3e90d3584b09bff712`. A validação
 standalone `validate-gold` também aprovou a publicação e confirmou que ela
 está atual em relação aos insumos.
 
@@ -19,7 +19,8 @@ está atual em relação aos insumos.
   9,9444% em 2023; diferença de -17,3519 p.p. A mediana das médias temporais
   das 27 UFs foi 18,7118%; mínimo 4,8824% (SP), máximo 28,0176% (PA).
   Os valores confirmam o TCC após arredondamento.
-- A média da TDI nos Anos Finais foi 32,2699%. Os resultados de IDEB,
+- A média das 17 médias anuais estaduais da TDI nos Anos Finais foi 32,2699%.
+  Os resultados de IDEB,
   Rendimento e SAEB também foram recalculados e estratificados na tabela do
   manuscrito; os dados bienais do IDEB e do SAEB permanecem separados por
   etapa e, no SAEB, disciplina.
@@ -49,3 +50,26 @@ está atual em relação aos insumos.
 - Rendimento e TDI: expressar diferenças entre taxas em pontos percentuais.
 - Ausências: não substituir por zero nem interpolar sem regra justificada.
 - Inferência: manter o estudo descritivo, sem afirmações causais.
+
+## Conferência das citações e referências
+
+- O TCC foi cotejado com o PDF integral fixado no commit
+  `b1a9293a03524440810cf7f0a17f72c9a8ccd3cd`. A tendência da TDI nos Anos
+  Iniciais (27,3% em 2007 e 9,9% em 2023) está na p. 70 impressa; o artigo
+  cita essa página como resultado anterior do mesmo projeto e apresenta
+  separadamente o recálculo atual (27,30% e 9,94%). Não é validação externa.
+- A Nota Técnica do IDEB sustenta sua composição (p. 1); a publicação do Inep
+  sobre rendimento sustenta definições/cálculos das taxas (pp. 1-2); o
+  Dicionário de Indicadores define atraso para a TDI (p. 17); e a página do
+  SAEB é citada por seção, pois não tem paginação.
+- Ernica et al. sustentam a distinção conceitual sobre desigualdades dentro
+  dos municípios (pp. 2, 5-8). Cito e Marôco são citados quanto ao desenho
+  descrito e à cautela explícita para inferências estaduais com amostras pequenas
+  (pp. 1, 14, 23-24);
+  não são transportados coeficientes, tamanhos de amostra nem resultados cuja
+  apresentação tenha divergência interna. Soares et al. sustentam a descrição
+  da plataforma municipal (pp. 302-305); Andrade e Andrade sustentam o recorte
+  escolar do RN/SAEB 2023 (pp. 23-24).
+- Dias et al. (2026) e Leal (2025) não são citados nesta versão. Os motivos da
+  triagem estão registrados na matriz; não foram usados para fundamentar
+  afirmações do manuscrito.

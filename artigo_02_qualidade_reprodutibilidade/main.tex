@@ -17,7 +17,7 @@
 \large Data Quality, Provenance and Computational Reproducibility in Public Educational Data Pipelines: An Evaluation Based on Automated Controls}
 \author{Milton Rafael de Souza Garcia\\
 Universidade do Estado de Minas Gerais, Unidade Ituiutaba\\
-\texttt{[e-mail institucional pendente]}}
+\texttt{milton.1599416@discente.uemg.br}}
 \date{Rascunho de pesquisa — dezembro de 2026}
 
 \begin{document}
@@ -79,12 +79,19 @@ educacionais? O objetivo é classificar os controles implementados, examinar
 as evidências reportadas e distinguir as propriedades efetivamente verificadas
 daquelas que permanecem fora do alcance dos experimentos documentados.
 
-A proveniência é tratada como registro de origem e transformação, e não como
-garantia automática de correção. Diretrizes para fluxos FAIR recomendam
-práticas que favorecem localização, documentação, reutilização e
-reprodutibilidade de workflows computacionais
-\cite{devisser2023fairworkflows}. Essas recomendações são critérios de
-referência; não constituem evidência de que o pipeline avaliado as satisfaça.
+A proveniência é tratada como registro de entidades, atividades e agentes
+envolvidos na produção, influência ou entrega de dados, útil para avaliar sua
+qualidade e confiabilidade \cite{w3c2013provdm}. No presente estudo, essa ideia
+orienta a ligação entre insumos, operações e saídas; não se afirma que o
+pipeline implemente formalmente o modelo PROV-DM.
+
+Os princípios FAIR4RS adaptam encontrabilidade, acessibilidade,
+interoperabilidade e reúso ao software de pesquisa, incluindo metadados,
+versionamento e proveniência \cite{barker2022fair4rs}. De Visser et al.
+apresentam recomendações práticas para workflows FAIR
+\cite{devisser2023fairworkflows}. Essas fontes oferecem critérios de
+referência; não constituem evidência de que o pipeline avaliado satisfaça os
+princípios ou recomendações.
 
 \section{Conceitos e distinções operacionais}
 
@@ -96,13 +103,24 @@ e posições de origem quando disponíveis. Validade refere-se ao atendimento
 dos domínios e contratos implementados. Essas definições operacionais não
 representam uma avaliação exaustiva de todas as dimensões da qualidade.
 
-Repetibilidade é examinada como reexecução sob condições controladas e
-identificadas. Reprodutibilidade por outro grupo exigiria que terceiros
-obtivessem os insumos, instalassem o ambiente e executassem os procedimentos.
-Replicabilidade científica envolveria ainda a repetição do estudo e de suas
-conclusões a partir de dados ou condições independentes. Identidade binária é
+Como os termos repetibilidade, reprodutibilidade e replicabilidade são usados
+de modos diferentes na literatura computacional, explicitamos aqui as
+definições operacionais adotadas, seguindo a distinção entre vocabulários
+discutida por Plesser \cite[pp.~1--3]{plesser2018reproducibility}. Repetibilidade é
+examinada como reexecução sob condições controladas e identificadas.
+Reprodutibilidade por outro grupo exigiria que terceiros obtivessem os
+insumos, instalassem o ambiente e executassem os procedimentos. Replicabilidade
+científica envolveria ainda a repetição do estudo e de suas conclusões a partir
+de dados ou condições independentes. Identidade binária é
 igualdade de bytes verificada por hash; não prova, isoladamente, correção
 semântica, validade dos dados de origem ou equivalência científica.
+
+A qualidade dos dados é multidimensional e depende também do uso. Wang e
+Strong organizaram atributos percebidos por consumidores em dimensões
+intrínsecas, contextuais, representacionais e de acessibilidade; completude
+aparece como dimensão contextual \cite[pp.~18--22]{wangstrong1996dataquality}.
+As categorias e definições empregadas neste estudo são operacionais para o
+caso, não uma taxonomia universal.
 
 \section{Método}
 
@@ -111,15 +129,25 @@ análise são: (1) controles de integridade da Raw; (2) validadores de dados
 Bronze, Silver e Gold; (3) testes automatizados de software; (4) manifestos e
 estados de execução; e (5) verificações do modelo Power BI descritas nos
 artefatos pós-banca. Cada evidência deve ser classificada pelo objeto
-verificado, resultado, método, versão e limite.
+verificado, resultado, método, versão e limite. A arquitetura dos controles e
+a distinção entre testes de software e validadores dos dados reais estão
+descritas no TCC do qual este caso deriva \cite[p.~53--54, 106--107]{garcia2026tcc}.
 
 O pipeline reporta 35 etapas no \texttt{full}, confirmado pela listagem do comando,
 além de uma verificação inicial da Raw. A suíte foi executada no repositório
 do pipeline do TCC, no commit \texttt{87dfd0b}, em Windows com Python 3.12.10:
 \texttt{python -m unittest discover -s tests -v} concluiu com 181 testes aprovados.
-Essa execução local confirma a suíte nessa revisão e nesse ambiente, mas não
-equivale a uma instalação limpa a partir do lock nem a uma reprodução
-independente por terceiros.
+Em seguida, um venv limpo recebeu as 105 versões de
+\texttt{requirements.lock}. O comando \texttt{full} concluiu 35 etapas de
+processamento, com 54/54 arquivos Raw íntegros e 19/19 controles aprovados
+(execução \texttt{0ceb844d}). A suíte automatizada também foi executada nesse venv: 181 testes passaram.
+A execução continua sendo local, sem reprodução independente por terceiros.
+
+Boas práticas para software científico recomendam asserções e testes
+automatizados de unidade, integração e regressão, com reexecução frequente.
+Esses testes verificam o comportamento codificado segundo as expectativas
+definidas; não substituem a validação dos dados reais nem a avaliação
+metodológica \cite[p.~4]{wilson2014bestpractices}.
 
 \section{Controles avaliados}
 
@@ -146,7 +174,8 @@ Silver, os contratos verificam recortes por indicador e a correspondência de
 observações com valores físicos identificáveis. Na Gold, verificam-se grãos,
 chaves e relações entre dimensões e fatos. O manifesto da Raw identifica os
 arquivos esperados por hash. O relatório técnico descreve quatro execuções
-anteriores e a comparação binária de 63 saídas. Nesta branch, o comando
+anteriores e a comparação binária de 63 saídas \cite[p.~60--61]{garcia2026tcc}.
+Nesta branch, o comando
 \texttt{full} foi executado com os 54 arquivos Raw verificados, 35 etapas e
 19 controles de dados aprovados; a execução gerou novamente 63 Parquets.
 Os hashes das saídas históricas não estavam disponíveis para comparação
@@ -159,7 +188,8 @@ verificação: testes de software, validadores de dados reais e auditorias
 metodológicas. A separação evita somar testes, subtestes, controles e etapas
 como se fossem unidades equivalentes. O projeto também registra uma
 verificação do SAEB 2023 na qual 108 médias escolares ponderadas não
-coincidiram com os agregados estaduais oficiais a duas casas decimais. A
+coincidiram com os agregados estaduais oficiais a duas casas decimais
+\cite[p.~61]{garcia2026tcc}. A
 decisão resultante foi preservar o agregado oficial no recorte da Gold; essa
 decisão é um controle de compatibilidade metodológica, não um teste de
 qualidade universal.
@@ -167,11 +197,13 @@ qualidade universal.
 Na execução local em \texttt{87dfd0b}, 181 testes automatizados foram
 aprovados. Os documentos do projeto também reportam 228 subtestes, contagem
 que não deve ser somada aos testes como se representasse a mesma unidade.
-A contagem preliminar de 178 foi supersedida. O resultado atual não demonstra
-portabilidade entre sistemas operacionais, instalação reproduzível em ambiente
-limpo ou reprodução independente por terceiros. A validação dos dados reais,
-porém, foi reexecutada nesta versão: 54/54 hashes Raw e 19/19 controles
-passaram.
+A revisão pós-banca do TCC registra esses totais em outra revisão do
+repositório \cite[p.~61]{garcia2026tcc}; a execução analisada neste artigo é
+identificada separadamente pelo commit \texttt{87dfd0b}.
+A instalação e o pipeline completo também foram executados no venv limpo;
+isso não comprova portabilidade entre sistemas operacionais nem reprodução
+independente por terceiros. A execução validou 54/54 hashes Raw e 19/19
+controles.
 
 Os hashes de Parquet respondem se dois arquivos são binariamente idênticos
 nas execuções comparadas. Já os validadores de dados respondem se certas
@@ -188,9 +220,9 @@ validados localmente, mas não são versionados junto ao manuscrito. Algumas
 dimensões de qualidade, como acurácia em relação a uma fonte independente,
 não são medidas integralmente. Um hash correto depende da correção do
 manifesto e da cadeia de aquisição. Mudanças metodológicas das fontes limitam
-a comparabilidade temporal mesmo quando as saídas passam nos contratos. A
-instalação limpa a partir do lock e a atualização exaustiva da literatura
-permanecem pendentes.
+a comparabilidade temporal mesmo quando as saídas passam nos contratos.
+A suíte de testes foi executada no venv limpo e aprovou 181 testes; a busca
+bibliográfica sistemática também permanece pendente.
 
 \section{Considerações finais}
 
@@ -200,16 +232,18 @@ e coerência dimensional dentro do recorte implementado. A aprovação dos 181
 testes em uma execução local reforça evidência de comportamento do software
 na revisão e ambiente registrados. A execução integral acrescenta evidência
 de consistência para os dados verificados, mas não demonstra correção
-semântica universal nem replicabilidade externa. Antes da versão final, é
-necessário validar a instalação limpa a partir do lock e declarar o commit
-científico de referência.
+semântica universal nem replicabilidade externa. A instalação, o pipeline completo e a suíte de 181 testes foram verificados
+no venv limpo. O commit científico analisado está identificado
+abaixo.
 
 \section*{Disponibilidade de dados e código}
 
-Código e documentação: \href{https://github.com/miltonRafa/portfolio-pipeline-dados-educacionais}{repositório do pipeline}.
-Commit científico: [PENDENTE]. Release: [PENDENTE]. DOI: [PENDENTE].
-Referência institucional do TCC: [PENDENTE].
+Código e documentação: \href{https://github.com/miltonRafa/PipelineDadosEducacionais}{repositório do pipeline}.
+Commit científico analisado: \href{https://github.com/miltonRafa/PipelineDadosEducacionais/commit/87dfd0bd7fc33de6751ae29f0f2d8b0a29726c40}{\texttt{87dfd0b}}. Release do aplicativo: \href{https://github.com/miltonRafa/PipelineDadosEducacionais/releases/tag/v1.2.5}{v1.2.5} (tag no commit 76fe0ff, anterior ao commit analisado). DOI: [PENDENTE].
+Versão do TCC citada: PDF fixado no commit \href{https://github.com/miltonRafa/PipelineDadosEducacionais/blob/b1a9293a03524440810cf7f0a17f72c9a8ccd3cd/output/pdf/Template_TCC_UEMG_pos_banca_final.pdf}{\texttt{b1a9293}}, última revisão do arquivo. Referência institucional do TCC: [PENDENTE].
 
 \bibliographystyle{abntex2-alf}
+\begin{singlespace}
 \bibliography{referencias}
+\end{singlespace}
 \end{document}

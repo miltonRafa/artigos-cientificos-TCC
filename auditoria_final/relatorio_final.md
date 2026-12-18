@@ -12,7 +12,7 @@ continuam sendo rascunhos; ainda não estão prontos para publicação/submissã
 - Pipeline do TCC no commit `87dfd0b`: 54/54 insumos Raw verificados por
   SHA-256; 35 etapas do comando `full` (36 etapas registradas com o preflight);
   19/19 controles de dados aprovados.
-- Execução Gold: `577eed7d64f54f7a8c858996258c6015`; validação standalone
+- Execução Gold: `0ceb844df9e64a3e90d3584b09bff712`; validação standalone
   aprovada; 48 Parquets Bronze,
   5 Silver e 10 Gold; 5.130 observações históricas em quatro fatos e 759.140
   registros PND mantidos em fato separado.
