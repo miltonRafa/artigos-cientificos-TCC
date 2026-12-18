@@ -6,3 +6,9 @@
 *.log
 *.out
 *.toc
+
+# Copias locais de fontes para leitura e artefatos temporarios
+artigo_*/referencias/*.pdf
+artigo_*/referencias/*.html
+artigo_*/tmp/
+auditoria_final/textos_referencias/
