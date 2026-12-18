@@ -2,9 +2,10 @@
 
 Este diretório contém os manuscritos derivados do TCC e seus registros de
 pesquisa. O trabalho é preliminar: cada afirmação técnica deve ser ligada a
-uma evidência do repositório, e as buscas bibliográficas independentes e a
-reexecução das análises ainda precisam ser concluídas antes de considerar
-qualquer artigo pronto para submissão.
+uma evidência do repositório. Uma rodada exploratória independente no OpenAlex
+foi registrada, mas não equivale a revisão sistemática ou a busca exaustiva.
+O pipeline completo foi reexecutado com os insumos Raw oficiais verificados,
+e as estatísticas do Artigo 3 foram recalculadas a partir da Gold.
 
 ## Artigos
 
@@ -26,26 +27,34 @@ pdflatex main.tex
 pdflatex main.tex
 ```
 
-Os arquivos PDF ainda não foram gerados: este ambiente não dispõe de um
-compilador LaTeX.
+Os PDFs foram compilados localmente e revisados visualmente página a página;
+os logs finais não registram avisos de diagramação. A revisão editorial ABNT
+e a adequação a periódico/evento ainda precisam ser feitas.
 
 ## Regras de leitura
 
-- Resultados citados dos documentos finais do TCC são resultados já
-  documentados, não novas execuções realizadas nesta branch.
-- Contagens conflitantes ou não reexecutadas permanecem marcadas como
-  pendentes.
-- Referências herdadas do TCC são apenas candidatas; sua inclusão definitiva
-  depende de leitura integral, conferência bibliográfica e pertinência para
-  cada artigo.
+- Resultados do Artigo 3 foram recalculados por script versionado e
+  confrontados com os valores do TCC; consulte o CSV anual e a auditoria.
+- Contagens do pipeline foram verificadas na execução `577eed7d` do commit
+  `87dfd0b`; não implicam reprodução por grupo externo.
+- O procedimento para uma pessoa externa executar o app em outro computador
+  está em [Instruções de reprodução independente](auditoria_final/INSTRUCOES_REPRODUCAO_INDEPENDENTE.md).
+- As novas referências estão registradas nas matrizes e nos logs de busca.
+  Algumas fontes tiveram seções pertinentes consultadas, mas a conferência
+  bibliográfica completa e a triagem exaustiva seguem pendentes.
 - Os campos de commit científico, release, DOI, endereço institucional do TCC,
   coautoria e periódico/evento permanecem pendentes.
-- A criação da branch não altera o pipeline, o aplicativo, o TCC ou os dados.
+- Nenhum código-fonte do pipeline, aplicativo ou TCC foi alterado. Os dados
+  Raw e as saídas geradas permanecem no diretório de dados ignorado pelo Git
+  do repositório do pipeline.
 
 ## Estado desta etapa
 
-O branch `artigos-cientificos` contém rascunhos substantivos iniciais e
-matrizes de controle. A pesquisa bibliográfica independente, a validação
-estatística com os dados brutos, a compilação, a revisão visual e as auditorias
-editoriais ainda estão abertas. Consulte `PENDENCIAS.md` e
-`auditoria_final/relatorio_final.md`.
+O branch `artigos-cientificos` contém rascunhos substantivos, matrizes
+atualizadas e comparações com trabalhos correlatos. O pipeline passou com
+54/54 hashes Raw, 19/19 controles e a suíte com 181 testes; as estatísticas
+do Artigo 3 foram recalculadas. A reprodução por pessoa externa ainda está
+pendente; o roteiro para realizá-la está disponível. Busca bibliográfica
+exaustiva, instalação limpa do lock e auditoria metodológica externa também
+continuam pendentes. Consulte
+`PENDENCIAS.md` e `auditoria_final/relatorio_final.md`.

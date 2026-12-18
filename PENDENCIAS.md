@@ -2,22 +2,30 @@
 
 ## Bloqueios para versão de submissão
 
-- [ ] Realizar buscas bibliográficas independentes para cada artigo e consultar
-      integralmente cada obra selecionada.
+- [x] Executar uma rodada exploratória independente no OpenAlex e registrar as
+      consultas e fontes selecionadas em `PROTOCOLO_BIBLIOGRAFICO.md`.
+- [ ] Completar a busca estruturada, deduplicação, fichamento integral e
+      conferência bibliográfica antes de qualquer submissão.
 - [ ] Completar as matrizes bibliográficas e de trabalhos correlatos com
       metadados e páginas verificadas.
-- [ ] Instalar/restaurar o ambiente previsto no `requirements.lock` em ambiente
-      apropriado e executar a suíte inteira; nesta máquina faltam `pytest`,
-      `pandas` e `openpyxl`.
-- [x] Atualizar a contagem vigente para 181 testes automatizados aprovados;
-      manter os 228 subtestes reportados em separado. A contagem preliminar de
-      178 foi supersedida.
-- [ ] Obter os insumos Raw e as saídas Gold de referência para reexecutar
-      estatísticas do artigo 3 com script versionado.
-- [ ] Confirmar que os números do PDF definitivo e do código correspondem à
-      versão de referência declarada para os artigos.
-- [ ] Compilar e revisar visualmente os três PDFs; não há compilador LaTeX
-      disponível neste ambiente.
+- [x] Executar `python -m unittest discover -s tests -v` no repositório do
+      pipeline do TCC, commit `87dfd0b`, Python 3.12.10/Windows: 181 testes
+      aprovados. Os 228 subtestes continuam reportados separadamente.
+- [ ] Solicitar que uma pessoa não envolvida execute o app da Microsoft Store
+      em outro computador, guarde os relatórios `full` e `validate-gold` e
+      registre o resultado conforme
+      `auditoria_final/INSTRUCOES_REPRODUCAO_INDEPENDENTE.md`.
+- [ ] Repetir a instalação a partir do `requirements.lock` em ambiente limpo e
+      registrar a execução vinculada a um commit científico definitivo.
+- [x] Obter e verificar 54/54 insumos Raw; executar o pipeline `full` no
+      commit `87dfd0b` (35 etapas e 19/19 controles aprovados).
+- [x] Reexecutar as estatísticas do Artigo 3 com script versionado e registrar
+      os resumos em `resultados_descritivos.csv`.
+- [x] Conferir as estatísticas de TDI com o TCC após arredondamento e vincular
+      a nova execução ao manifesto Raw e à publicação Gold.
+- [x] Compilar os três manuscritos com as ferramentas LaTeX disponíveis.
+- [x] Revisar visualmente os PDFs e resolver os avisos e problemas de
+      formatação que permanecerem.
 - [ ] Verificar versões vigentes das normas ABNT aplicáveis e os requisitos
       editoriais do periódico/evento escolhido.
 - [ ] Conferir cada citação e cada referência, inclusive retratações, DOI e

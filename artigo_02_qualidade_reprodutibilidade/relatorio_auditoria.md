@@ -6,23 +6,31 @@
   `full`: 12 Bronze, 10 Silver e 13 Gold.
 - README, relatório pós-banca e TCC registram 181 testes aprovados e
   distinguem testes de software dos validadores sobre arquivos reais.
-- A documentação reporta quatro execuções e igualdade SHA-256 de 63 Parquets;
-  os registros históricos não foram reexecutados nesta branch.
+- O pipeline completo foi reexecutado no commit `87dfd0b`, Windows/Python
+  3.12.10: 54/54 arquivos Raw passaram na verificação SHA-256, 36 etapas
+  (incluindo o preflight Raw) foram registradas e 19/19 controles de dados
+  foram aprovados. Foram gerados 48 Bronze, 5 Silver e 10 Gold Parquets.
+- A publicação Gold local tem identificador `577eed7d64f54f7a8c858996258c6015`.
+  Os hashes dos Parquets históricos não estavam disponíveis para comparação
+  binária com a nova execução.
 - A contagem vigente é 181 testes aprovados, confirmada pelo autor e pelos
   documentos finais; os 228 subtestes são registrados separadamente. A
   contagem preliminar de 178 foi supersedida.
 
 ## Execução local
 
-`python3.12 -m pytest -q` não iniciou: `pytest` não está instalado.
-`python3.12 -m unittest discover -s tests -v` encontrou módulos com testes
-executáveis, mas encerrou com 10 erros de importação por dependências ausentes
-(incluindo `pandas` e `openpyxl`). O resultado não é aprovação nem reprovação
-funcional da suíte completa.
+No repositório do pipeline do TCC, commit `87dfd0b`, Windows e Python
+3.12.10, `python -m unittest discover -s tests -v` concluiu com **181 testes
+aprovados**. O comando `python -m pip check` também não encontrou dependências
+quebradas. Essa execução foi local; não constitui instalação limpa do lock,
+teste em Linux ou reprodução por terceiros. Os 228 subtestes continuam sendo
+reportados separadamente nos documentos do projeto.
 
 ## Conclusão e pendências
 
-O registro final da suíte referencia o commit `4d1519e`. A suíte completa não
-foi reexecutada nesta branch por dependências ausentes. Não afirmar
-reprodutibilidade independente,
-identidade entre sistemas operacionais ou correção semântica global.
+Uma rodada exploratória independente no OpenAlex incluiu de Visser et al.
+(2023), cuja recomendação FAIR para workflows agora contextualiza a avaliação.
+Não afirmar reprodução por terceiros, identidade binária com as execuções
+históricas, equivalência entre sistemas operacionais ou correção semântica
+global. Falta validar a instalação limpa a partir do lock e completar a
+revisão bibliográfica.

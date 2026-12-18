@@ -1,9 +1,13 @@
 # Pesquisa bibliográfica — Artigo 2
 
-As referências candidatas foram herdadas do TCC. A auditoria bibliográfica
-anterior registra consulta integral ao artigo de Andrade, Moreno e
-Pastor-Sánchez, mas o fichamento específico deste artigo ainda deve conferir
-páginas e sustentação de cada afirmação. A cópia da tese de Ferreira (2024)
-é parcial; por isso, ela foi retirada da bibliografia deste manuscrito até que
-se localize e consulte legalmente a versão integral. A busca independente em
-literatura de reprodutibilidade e qualidade de pipelines permanece pendente.
+Em 18/12/2026 foi realizada uma rodada exploratória independente no OpenAlex;
+as consultas e contagens retornadas estão em `PROTOCOLO_BIBLIOGRAFICO.md`.
+O texto integral de de Visser et al. (2023), publicado em PLOS Computational
+Biology, foi consultado e incorporado como referência de boas práticas FAIR
+para workflows, sem tratar recomendações como evidência experimental do
+pipeline.
+
+A triagem de literatura adicional permanece pendente. A tese da UFPE
+identificada na busca não teve texto integral obtido e não foi citada. As
+referências herdadas do TCC também exigem fichamento específico e verificação
+de sustentação por página antes da submissão.

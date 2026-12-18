@@ -7,7 +7,7 @@
 \usepackage{setspace}
 \usepackage{booktabs}
 \usepackage{tabularx}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage[alf]{abntex2cite}
 \geometry{margin=2.5cm}
 \onehalfspacing
@@ -35,9 +35,9 @@ exemplos de mudanças de posição de colunas, categorias, periodicidade e
 granularidade, além de decisões específicas para não substituir agregados
 oficiais por reconstruções incompatíveis. A documentação da versão examinada
 registra 54 insumos, 35 etapas no comando completo, 63 arquivos Parquet e
-cinco fatos com cinco dimensões. Esses totais descrevem a versão documentada;
-a auditoria vinculada a um commit científico de referência ainda está
-pendente. A contribuição examinada é a combinação situada de regras explícitas
+cinco fatos com cinco dimensões. Uma execução local do pipeline no commit
+\texttt{87dfd0b} validou os 54 insumos e aprovou os 19 controles de dados. A
+contribuição examinada é a combinação situada de regras explícitas
 de integração, preservação da origem e organização analítica, não o emprego
 isolado de uma tecnologia.
 \end{abstract}
@@ -86,26 +86,31 @@ as decisões de arquitetura e transformação implementadas no pipeline do
 projeto. O recorte histórico compreende IDEB, SAEB, Rendimento Escolar e TDI
 entre 2007 e 2023; a PND 2025 é tecnicamente processada em fluxo separado.
 
-Trabalhos anteriores documentam ecossistemas e painéis educacionais para
-recortes específicos e arquiteturas de ETL para microdados. O Ecoedu.PB, por
-exemplo, reúne indicadores paraibanos e fontes do IBGE; Sousa descreve uma
-proposta de automação de microdados do ENEM. Esses objetos e objetivos não são
-equivalentes ao presente caso; a comparação deve restringir-se aos mecanismos
-explicitamente descritos por cada estudo \cite{branco2024ecoedu,sousa2025automacao}.
-Esta busca bibliográfica independente ainda não foi concluída, de modo que a
-lacuna científica e a contribuição relativa permanecem provisórias.
+Há antecedentes diretamente relacionados à integração de dados educacionais
+brasileiros. Barros et al. descrevem a aquisição, o processamento e a
+disponibilização de bases do INEP e do IBGE, com séries históricas e metadados,
+enquanto Soares et al. apresentam uma plataforma municipal em R/Shiny que
+integra estatísticas do IBGE e do INEP e indicadores sintéticos de educação
+\cite{barros2024workflow,soares2026panorama}. Esses trabalhos impedem tratar
+integração de fontes públicas ou visualização territorial como contribuição
+inédita em si. O presente estudo delimita seu foco às regras por edição para
+quatro séries escolares nacionais, às camadas de processamento documentadas
+e à preservação do grão e da origem até o modelo dimensional. Essa distinção é
+provisória e não implica superioridade sobre as plataformas existentes.
 
 \section{Fundamentação e trabalhos correlatos}
 
-A integração analítica combina ingestão, transformação e organização dos
-dados. A modelagem dimensional exige que cada fato tenha grão definido antes
-da agregação e que dimensões forneçam contexto de filtragem
-\cite{microsoft2025fabricfatos}. Estudos de integração de dados educacionais mostram
-aplicações de Data Warehouse e BI, enquanto trabalhos de automação de ETL
-descrevem decisões de infraestrutura e execução diferentes
-\cite{ilha2021,sousa2025automacao}. Esses estudos serão comparados em matriz
-própria; a ausência de descrição de um recurso não será tratada como prova de
-sua inexistência.
+A harmonização não é apenas a combinação de arquivos: Cheng et al. discutem
+dimensões sintáticas, estruturais e semânticas, além de decisões e trade-offs
+que afetam a comparabilidade dos dados \cite{cheng2024harmonization}. Neste
+estudo, integração designa o fluxo de ingestão e organização; harmonização
+designa as regras explícitas que preservam ou tornam comparáveis os
+significados entre edições. A modelagem dimensional exige que cada fato tenha
+grão definido antes da agregação e que dimensões forneçam contexto de
+filtragem \cite{microsoft2025fabricfatos}. Estudos de integração educacional e
+automação de ETL são comparados em matriz própria; a ausência de descrição de
+um recurso não é tratada como prova de sua inexistência
+\cite{ilha2021,sousa2025automacao}.
 
 O pipeline analisado separa quatro camadas de dados. A Raw identifica e
 preserva os arquivos de origem; a Bronze converte as fontes para uma
@@ -130,9 +135,10 @@ indicador e com os scripts correspondentes. A contagem de etapas foi
 verificada pela listagem executável \texttt{python3.12 src/pipeline.py --list}: o
 comando \texttt{full} possui 35 etapas, distribuídas em 12 Bronze, 10 Silver e 13
 Gold. A verificação inicial da Raw é descrita separadamente no README e não
-está incluída nessa contagem. Os demais resultados quantitativos abaixo são
-transcritos de evidências versionadas e aguardam reexecução independente
-vinculada ao commit científico de referência.
+está incluída nessa contagem. A execução integral foi refeita com os 54
+arquivos Raw aprovados por SHA-256; as validações de Bronze, Silver e Gold
+passaram. Os resultados de 2023 do SAEB também foram recalculados a partir da
+Gold e comparados com a reconstrução escolar.
 
 \section{Arquitetura e implementação}
 
@@ -155,23 +161,24 @@ de área e município.
 
 \subsection{Exemplos de harmonização histórica}
 
-Nas planilhas de Rendimento, a coluna da taxa de aprovação dos Anos Iniciais
-corresponde à posição 15 em 2007, à posição 14 entre 2008 e 2010 e à posição 6
-entre 2011 e 2015. A implementação registra o mapeamento por período e a
-posição de origem em vez de presumir um cabeçalho constante. Em SAEB,
-categorias textuais de 2007 e 2009, códigos de 2011, cabeçalhos hierárquicos
-de 2013 e 2015 e nomes técnicos nas edições posteriores exigem regras
-específicas. Esses exemplos são documentados no TCC e no apêndice de
-harmonização; a conferência direta do código por edição será completada na
-matriz de evidências.
+Nas planilhas de Rendimento, a configuração de transformação associa a taxa
+de aprovação dos Anos Iniciais à coluna 15 em 2007, à coluna 14 entre 2008 e
+2010 e à coluna 6 entre 2011 e 2015. A implementação registra o mapeamento
+por ano e conserva a posição de origem, em vez de presumir um cabeçalho
+constante. Em SAEB, a inspeção direta confirmou funções de transformação por
+edição, construção de mapa de cabeçalho, colunas posicionais explícitas no
+código de 2011 e uma regra específica para zeros em 2015. A verificação direta
+cobriu esses exemplos; não substitui a conferência de todas as regras nem a
+reexecução com os arquivos de origem.
 
 Uma decisão relevante de integração foi não reconstruir o agregado estadual
 oficial do SAEB 2023 a partir de médias escolares ponderadas pelo número de
-presentes. A auditoria do projeto registra zero coincidências em 108
-comparações arredondadas a duas casas decimais. O pipeline preserva o agregado
-oficial para a fato correspondente. Esse resultado não demonstra a causa das
-diferenças nem invalida os dados escolares; delimita a população estatística
-que o pipeline afirma representar.
+presentes. A reexecução local comparou 108 médias: nenhuma coincidiu com o
+resultado oficial após arredondamento a duas casas decimais; o erro absoluto
+médio foi 1,39 ponto. O pipeline preserva o agregado oficial para a fato
+correspondente. Esse resultado não demonstra a causa das diferenças nem
+invalida os dados escolares; delimita a população estatística que o pipeline
+afirma representar.
 
 \subsection{Grão e modelo dimensional}
 
@@ -202,17 +209,17 @@ Cobertura histórica & 2007--2023, 27 UFs e duas etapas, com periodicidades pró
 \bottomrule
 \end{tabularx}
 \legend{Fonte: README, documentação técnica e evidências pós-banca; os
-contadores de arquivos/linhas ainda aguardam auditoria vinculada à revisão
-científica escolhida.}
+contadores foram conferidos na execução \texttt{577eed7d64f54f7a8c858996258c6015}
+do commit \texttt{87dfd0b}.}
 \end{table}
 
 As contagens da tabela descrevem o escopo do caso, não uma medida de
 desempenho comparativa entre arquiteturas. A cardinalidade das fatos depende
 do indicador e do número de medidas por unidade de observação. O projeto
 também registra 759.140 linhas analíticas da PND 2025, população que não deve
-ser adicionada às séries escolares. A disponibilidade de evidências de
-reprodução histórica não substitui a execução local: os insumos brutos não
-estão presentes nesta cópia de trabalho.
+ser adicionada às séries escolares. A execução local foi vinculada ao
+manifesto Raw e à publicação Gold; os dados não são versionados junto ao
+manuscrito.
 
 \section{Discussão}
 
@@ -224,12 +231,18 @@ consumo. A decisão de conservar um agregado oficial quando a reconstrução a
 partir de outra granularidade diverge também explicita que duas estatísticas
 derivadas de populações distintas não são intercambiáveis.
 
-Em relação aos trabalhos correlatos, o foco do artigo é a integração
-histórica nacional e o encadeamento explícito entre origem, transformação e
-modelo dimensional. A validade dessa distinção deverá ser reavaliada após a
-busca estruturada e a leitura integral de novas pesquisas. Não há evidência
-para afirmar que a arquitetura seja inédita, superior ou diretamente
-reutilizável sem adaptação em outros domínios.
+Barros et al. já apresentam bases educacionais e populacionais integradas,
+com metadados e aplicação ao monitoramento de políticas; Soares et al.
+apresentam estatísticas públicas e indicadores sintéticos em escala municipal,
+com visualização espacial. O caso deste artigo difere pelo recorte em séries
+históricas de IDEB, SAEB, Rendimento e TDI por UF, e pela documentação de
+regras de transformação por edição e de grãos próprios para cada fato
+\cite{barros2024workflow,soares2026panorama}. A proximidade desses antecedentes
+restringe a contribuição reivindicável: não se afirma pioneirismo em
+integração de dados educacionais, arquitetura em camadas ou visualização
+territorial. A matriz de trabalhos correlatos registra as dimensões que
+precisam ser comparadas diretamente; a triagem da literatura ainda não é
+exaustiva.
 
 \section{Limitações e ameaças à validade}
 
@@ -238,10 +251,9 @@ projeto; não houve avaliação independente por terceiros. A cobertura
 territorial agregada oculta diferenças internas a cada UF. A composição da
 rede pública e a cobertura do SAEB variam por edição, incluindo a ressalva de
 2007 e 2009. A validação de estrutura e a identidade de arquivos não garantem
-a correção semântica de todas as fontes oficiais. Além disso, os dados Raw e
-Gold necessários à reexecução não estão disponíveis nesta cópia do
-repositório, e a matriz de inspeção direta de todos os scripts ainda precisa
-ser concluída.
+a correção semântica de todas as fontes oficiais. A inspeção direta de todos
+os transformadores ainda não foi concluída, e os resultados permanecem sem
+reprodução por um grupo externo.
 
 \section{Considerações finais}
 
@@ -250,13 +262,14 @@ insumos, ingestão, harmonização e consumo dimensional, com mapeamentos por
 edição e grãos declarados. As evidências documentadas indicam que o pipeline
 integra fontes com layouts heterogêneos e mantém séries analíticas
 especificadas, sem tratar diferenças entre níveis de agregação como
-equivalência automática. A contribuição científica final dependerá da
-verificação independente da literatura, do vínculo de cada resultado a um
-commit de referência e da auditoria direta dos transformadores.
+equivalência automática. Os resultados apresentados estão vinculados à
+execução local e ao commit do pipeline declarados; a contribuição final ainda
+depende da busca bibliográfica exaustiva, da auditoria integral dos
+transformadores e de avaliação independente por terceiros.
 
 \section*{Disponibilidade de dados e código}
 
-Código e documentação: \url{https://github.com/miltonRafa/portfolio-pipeline-dados-educacionais}.
+Código e documentação: \href{https://github.com/miltonRafa/portfolio-pipeline-dados-educacionais}{repositório do pipeline}.
 Commit científico: [PENDENTE]. Release: [PENDENTE]. DOI: [PENDENTE].
 Referência institucional do TCC: [PENDENTE].
 

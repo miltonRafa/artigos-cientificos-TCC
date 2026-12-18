@@ -7,14 +7,14 @@
 \usepackage{setspace}
 \usepackage{booktabs}
 \usepackage{tabularx}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage[alf]{abntex2cite}
 \geometry{margin=2.5cm}
 \onehalfspacing
 \newcommand{\legend}[1]{\par\begin{minipage}{\linewidth}\footnotesize#1\end{minipage}}
 
 \title{Evolução dos indicadores educacionais da rede pública brasileira entre 2007 e 2023: análise descritiva das diferenças entre unidades federativas\\[0.5em]
-\large Evolution of Brazilian Public Education Indicators from 2007 to 2023: A Descriptive Analysis of Inequalities Across Federative Units}
+\large Evolution of Brazilian Public Education Indicators from 2007 to 2023: A Descriptive Analysis of Territorial Differences Across Federative Units}
 \author{Milton Rafael de Souza Garcia\\
 Universidade do Estado de Minas Gerais, Unidade Ituiutaba\\
 \texttt{[e-mail institucional pendente]}}
@@ -31,13 +31,12 @@ Fundamental. São considerados IDEB, resultados do SAEB, taxas de aprovação,
 reprovação e abandono, e Taxa de Distorção Idade-Série (TDI). A análise é
 descritiva: preserva a periodicidade própria de cada indicador, distingue
 disciplinas e etapas do SAEB e interpreta médias estaduais como estatísticas
-do recorte, não como valores nacionais oficiais. O TCC definitivo documenta
-redução da média não ponderada da TDI nos Anos Iniciais entre 2007 e 2023 e
-dispersão entre médias estaduais; esses valores ainda não foram recalculados
-nesta branch. Como os arquivos Raw e Gold não estão disponíveis neste ambiente,
-as estatísticas quantitativas são apresentadas como resultados provisórios de
-documentos existentes e não como novas análises reproduzidas. A PND 2025 é
-excluída da série por representar outra população e outro objeto de avaliação.
+do recorte, não como valores nacionais oficiais. Os fatos Gold foram gerados
+após conferência SHA-256 dos 54 insumos Raw e aprovação dos controles do
+pipeline. A análise reproduzível resume 190 combinações de indicador, ano,
+etapa e dimensão, confirmando a redução da média estadual da TDI nos Anos
+Iniciais de 27,30\% em 2007 para 9,94\% em 2023. A PND 2025 é excluída da
+série por representar outra população e outro objeto de avaliação.
 \end{abstract}
 
 \noindent\textbf{Palavras-chave}: indicadores educacionais; IDEB; SAEB;
@@ -52,13 +51,14 @@ covers IDEB, SAEB results, approval, failure and dropout rates, and the
 age-grade distortion rate. It is descriptive: it preserves each indicator's
 periodicity, keeps SAEB subjects and stages separate, and interprets
 state-level averages as statistics of the selected data rather than official
-national values. The final thesis reports a decline in the unweighted mean
-age-grade distortion rate for the initial stage between 2007 and 2023 and
-dispersion across state averages; these figures have not been recalculated in
-this branch. Raw and Gold files are unavailable in this environment, so
-quantitative figures are provisional results from existing documents, not
-newly reproduced analyses. The 2025 National Teacher Examination is excluded
-from the series because it represents a different population and assessment.
+national values.
+The Gold fact tables were generated after SHA-256 verification of all 54 Raw
+inputs, and all pipeline data controls passed. The reproducible analysis
+summarizes 190 indicator-year-stage-dimension combinations and confirms a
+decline in the mean state-level age-grade distortion rate in the initial
+stage, from 27.30\% in 2007 to 9.94\% in 2023. The 2025 National Teacher
+Examination is excluded because it concerns a different population and
+assessment construct.
 \end{abstract}
 \noindent\textbf{Keywords}: educational indicators; IDEB; SAEB; territorial
 inequalities; descriptive analysis.
@@ -82,12 +82,18 @@ Fundamental. O IDEB e o SAEB têm edições bienais; Rendimento e TDI são anuai
 na série examinada.
 
 Diferenças entre agregados estaduais não identificam desigualdades
-individuais, socioeconômicas ou de acesso. Estudos sobre IDEB ressaltam a
-necessidade de interpretação contextualizada; análises de desigualdades
-territoriais e escolares exigem distinguir escala e unidade de observação
-\cite{dias2026avaliaccao,de2026desigualdades,leal2025distorccao}. A busca
-bibliográfica independente desta pesquisa está pendente e, portanto, a
-caracterização da lacuna não é definitiva.
+individuais, socioeconômicas ou de acesso. Ernica et al. propõem o IDeA para
+medir distribuições de aprendizagem e desigualdades entre grupos sociais
+dentro dos municípios, enquanto Cito e Marôco analisam resultados do PISA
+2022 entre UFs com modelo multinível e ressaltam limitações amostrais para
+estimativas estaduais \cite{ernica2025desigualdades,cito2026beyondaverage}.
+Soares et al. descrevem uma plataforma integrada de estatísticas e
+indicadores em escala municipal \cite{soares2026panorama}. Esses objetos
+distinguem-se do recorte descritivo de séries por UF aqui proposto; em
+particular, este estudo não mede desigualdades intramunicipais nem
+socioeconômicas. A busca independente foi exploratória, não exaustiva, e a
+caracterização da lacuna permanece provisória
+\cite{dias2026avaliaccao,de2026desigualdades,leal2025distorccao}.
 
 \section{Dados e definições}
 
@@ -110,103 +116,116 @@ conferidos com a documentação oficial de cada edição
 \section{Método}
 
 O delineamento é quantitativo e descritivo, com dados secundários agregados.
-O resumo estatístico proposto inclui distribuição entre UFs, medidas de
-centro e dispersão adequadas ao indicador e diferenças absolutas entre
-períodos observados. A mediana das médias estaduais e sua amplitude são
-reportadas separadamente das taxas e índices publicados. Não são calculadas
-taxas nacionais a partir de médias simples sem denominadores oficiais.
+As estatísticas foram calculadas pelo script \texttt{analisar\_series.py} a
+partir das fatos Gold de TDI, IDEB, SAEB e Rendimento. Para cada combinação
+de ano, etapa e, quando aplicável, indicador ou disciplina, o script calcula
+média, mediana, mínimo, máximo e amplitude entre as 27 UFs, com o mesmo peso
+para cada unidade. O arquivo \url{resultados_descritivos.csv} contém os 190
+resumos anuais. TDI e Rendimento têm observações anuais; IDEB e SAEB
+preservam as nove edições bienais de 2007 a 2023. A PND 2025 não integra
+esta análise.
 
-Os resultados quantitativos desta versão derivam do TCC final \cite{garcia2026tcc} e de
-documentação de fechamento já presente no repositório. Eles não foram
-recalculados nesta branch. Não há arquivos \texttt{data/raw} nem \texttt{data/gold}
-rastreados nesta cópia e, por isso, ainda não foi possível desenvolver e
-executar o script analítico independente solicitado. Cada valor numérico
-abaixo deve ser revalidado contra a Gold de referência antes de integrar a
-versão final do manuscrito.
+A execução \texttt{full} do pipeline foi concluída no commit
+\texttt{87dfd0b}; os 54 arquivos Raw passaram pela verificação SHA-256 e os
+19 controles de dados foram aprovados. A publicação Gold usada tem o
+identificador \texttt{577eed7d}. As médias abaixo
+descrevem as UFs igualmente ponderadas e não são estimativas nacionais nem
+ponderadas por matrícula.
 
-\section{Resultados preliminares documentados}
-
-O TCC final registra, para os Anos Iniciais, TDI média não ponderada de
-27,3\% em 2007 e 9,9\% em 2023, diferença de $-17,4$ pontos percentuais no
-recorte exibido. Para as 27 médias estaduais calculadas no período, documenta
-mediana de 18,7\% e amplitude de 23,1 pontos percentuais, entre 4,9\% e
-28,0\%. Nos Anos Finais, a média do recorte é 32,3\%. Essas medidas não são
-taxas nacionais oficiais nem estimativas ponderadas pelo número de matrículas.
+\section{Resultados}
 
 \begin{table}[htbp]
 \centering
-\caption{Estatísticas de TDI reportadas no TCC definitivo, pendentes de reexecução.}
-\label{tab:tdi}
-\begin{tabularx}{\linewidth}{lX}
+\caption{Médias não ponderadas e intervalos entre UFs nos anos inicial e final.}
+\label{tab:resultados}
+\scriptsize
+\begin{tabularx}{\linewidth}{Xrrrr}
 \toprule
-Recorte & Estatística documentada \\
+Indicador e etapa & Média 2007 & Média 2023 & Variação & Faixa entre UFs em 2023 \\
 \midrule
-Anos Iniciais, 2007 & média aritmética estadual de 27,3\% \\
-Anos Iniciais, 2023 & média aritmética estadual de 9,9\% \\
-Diferença 2007--2023 & $-17,4$ pontos percentuais entre as médias do recorte \\
-Médias estaduais dos Anos Iniciais, período & mediana 18,7\%; amplitude 23,1 p.p. (4,9\%--28,0\%) \\
-Anos Finais, período & média aritmética documentada de 32,3\% \\
+TDI -- Anos Iniciais (\%) & 27,30\% & 9,94\% & $-17,35$ p.p. & 3,10--19,30\% \\
+TDI -- Anos Finais (\%) & 41,45\% & 22,11\% & $-19,34$ p.p. & 8,50--35,30\% \\
+IDEB -- Anos Iniciais & 3,86 & 5,59 & $+1,73$ & 4,80--6,50 \\
+IDEB -- Anos Finais & 3,37 & 4,63 & $+1,26$ & 3,70--5,40 \\
+Rendimento -- Anos Iniciais, aprovação (\%) & 82,99\% & 96,19\% & $+13,21$ p.p. & 92,30--99,80\% \\
+Rendimento -- Anos Iniciais, reprovação (\%) & 13,13\% & 3,41\% & $-9,71$ p.p. & 0,20--7,00\% \\
+Rendimento -- Anos Iniciais, abandono (\%) & 3,89\% & 0,39\% & $-3,50$ p.p. & 0,00--1,60\% \\
+Rendimento -- Anos Finais, aprovação (\%) & 76,65\% & 92,37\% & $+15,72$ p.p. & 79,80--98,70\% \\
+Rendimento -- Anos Finais, reprovação (\%) & 15,00\% & 6,07\% & $-8,93$ p.p. & 0,80--17,00\% \\
+Rendimento -- Anos Finais, abandono (\%) & 8,34\% & 1,56\% & $-6,79$ p.p. & 0,20--4,10\% \\
+SAEB -- Anos Iniciais, Língua Portuguesa & 166,90 & 203,29 & $+36,39$ & 185,22--225,51 \\
+SAEB -- Anos Iniciais, Matemática & 183,48 & 213,21 & $+29,73$ & 193,75--239,52 \\
+SAEB -- Anos Finais, Língua Portuguesa & 224,36 & 249,74 & $+25,38$ & 230,61--265,44 \\
+SAEB -- Anos Finais, Matemática & 235,28 & 246,86 & $+11,57$ & 230,17--264,71 \\
 \bottomrule
 \end{tabularx}
-\legend{Fonte: PDF definitivo do TCC e documentação técnica. Valores
-provisórios; não reexecutados nesta branch.}
+\legend{Variação entre médias das UFs; p.p. = pontos percentuais. A faixa
+mostra o mínimo e o máximo estaduais em 2023. Para IDEB e SAEB, a frequência
+é bienal. Fonte: cálculo do script \texttt{analisar\_series.py} sobre as fatos
+Gold da execução identificada no método.}
 \end{table}
 
-O TCC também apresenta médias aritméticas não ponderadas dos IDEBs e
-proficiências estaduais, e exemplos de variação entre os extremos temporais.
-Esses agregados não são usados aqui como indicadores nacionais. A presença de
-uma média geral de proficiência sem estratificação não é suficiente para
-comparar resultados do SAEB; o artigo final deverá publicar distribuições
-separadas por etapa, disciplina e edição.
+Para a TDI dos Anos Iniciais, a média dos 27 valores estaduais foi 27,30\% em
+2007 e 9,94\% em 2023, redução de 17,35 pontos percentuais no recorte. Ao
+calcular primeiro a média temporal de cada UF, a mediana das 27 médias foi
+18,71\%; a menor foi 4,88\% em São Paulo e a maior, 28,02\% no Pará. Nos Anos
+Finais, a média dos valores estaduais no período foi 32,27\%. Essas
+estatísticas descrevem distribuições territoriais agregadas, não taxas
+nacionais oficiais.
 
-Não foi produzido nesta branch um teste de mudança associado à pandemia, uma
-estimativa de tendência ou um modelo explicativo. A referência aos anos
-letivos de 2020 e 2021 deve ser contextualizada pelas mudanças registradas
-nas fontes oficiais, sem atribuir causalidade a uma comparação antes/depois.
+Não foram produzidos testes de mudança associados à pandemia, estimativas
+inferenciais de tendência ou modelos explicativos. Os anos de 2020 e 2021
+devem ser contextualizados pelas mudanças registradas nas fontes oficiais,
+sem atribuir causalidade às diferenças temporais.
 
 \section{Discussão}
 
-As estatísticas documentadas sugerem que as médias estaduais de TDI variam
-entre etapas e territórios no período observado. A diferença entre 2007 e
-2023 resume apenas os extremos disponíveis e não informa a trajetória anual
-intermediária, a distribuição de estudantes dentro das UFs ou os mecanismos
-associados à variação. A mediana e a amplitude são úteis para descrever a
-dispersão entre médias estaduais, mas não substituem uma análise de
-microdados.
+As séries recalculadas mostram evolução distinta entre indicadores, etapas e
+disciplinas, bem como amplitude entre as UFs em 2023. Na TDI dos Anos
+Iniciais, por exemplo, os valores estaduais variam de 3,10\% a 19,30\%;
+essa dispersão não é representada apenas pela média de 9,94\%. Comparações
+entre 2007 e 2023 resumem extremos observados e não descrevem, por si sós,
+toda a trajetória ou os mecanismos associados às mudanças.
 
 Diferenças territoriais agregadas não devem ser interpretadas como diferenças
-entre indivíduos ou como efeitos de políticas. Do mesmo modo, mudanças na
-cobertura, nos critérios e na periodicidade podem limitar a comparabilidade
-histórica. Pesquisas que relacionam indicadores a contexto rural/urbano ou a
-condições sociais estudam unidades e variáveis adicionais e não podem ser
-usadas para atribuir explicações causais aos padrões deste recorte
-\cite{de2026desigualdades,leal2025distorccao}.
+entre indivíduos ou como efeitos de políticas. O IDeA de Ernica et al. mede
+distribuições de proficiência entre grupos de nível socioeconômico, raça e
+sexo no interior dos municípios; médias estaduais deste estudo não substituem
+essa análise de equidade. A análise de PISA 2022 de Cito e Marôco, por sua
+vez, usa dados de estudantes e escolas em modelo multinível e registra
+limitações de amostragem para algumas estimativas estaduais; seus resultados
+não são diretamente comparáveis à série agregada 2007--2023
+\cite{ernica2025desigualdades,cito2026beyondaverage}. Soares et al. oferecem
+outro antecedente próximo ao integrar estatísticas e indicadores em uma
+plataforma municipal, com foco em visualização espacial, não na evolução
+histórica dos indicadores escolares por UF \cite{soares2026panorama}. Estudos
+sobre contexto rural/urbano ou distorção idade-série usam unidades e variáveis
+adicionais e não permitem atribuir explicações causais aos padrões deste
+recorte \cite{de2026desigualdades,leal2025distorccao}.
 
 \section{Limitações e ameaças à validade}
 
-Os valores desta versão não foram reproduzidos a partir dos Parquets nesta
-branch. A falta de insumos impede a verificação independente dos cálculos e
-dos filtros do painel. A análise agregada por UF não permite inferências
-individuais; as médias não ponderadas atribuem o mesmo peso às observações
-estaduais. As séries variam em periodicidade e podem ter mudanças de cobertura
-ou definição, especialmente no SAEB. A edição de 2007 e 2009 possui ressalvas
-de composição da rede no registro metodológico do projeto. As estatísticas
-preliminares não sustentam afirmações causais nem generalizações para redes,
-níveis ou populações não incluídos.
+Os cálculos foram reexecutados a partir da Gold produzida pelo próprio
+pipeline, mas ainda não houve reprodução por grupo externo. A análise
+agregada por UF não permite inferências individuais; as médias não ponderadas
+atribuem o mesmo peso a cada unidade. As séries variam em periodicidade e
+podem ter mudanças de cobertura ou definição, especialmente no SAEB. As
+edições de 2007 e 2009 têm ressalvas de composição da rede registradas no
+projeto. Os resultados não sustentam afirmações causais nem generalizações
+para redes, níveis ou populações não incluídos.
 
 \section{Considerações finais}
 
-O TCC documenta diferenças temporais e territoriais em indicadores
-educacionais do recorte público de 2007 a 2023, com destaque preliminar para
-a redução das médias estaduais de TDI nos Anos Iniciais. A resposta final à
-questão de pesquisa depende de reexecutar a análise, explicitar a distribuição
-de cada indicador e etapa e confrontar os resultados com literatura
-independente. Até essa validação, os números devem ser lidos como resultados
-reportados no TCC, e não como resultados novos deste artigo.
+Os resultados apresentam diferenças temporais e territoriais nos indicadores
+educacionais do recorte público de 2007 a 2023. A redução da média não
+ponderada da TDI nos Anos Iniciais é confirmada pela reexecução, ao lado de
+variações nos demais indicadores, etapas e disciplinas. A interpretação
+permanece descritiva e limitada às UFs, às edições e às definições observadas;
+não equivale a uma avaliação independente por terceiros.
 
 \section*{Disponibilidade de dados e código}
 
-Código e documentação: \url{https://github.com/miltonRafa/portfolio-pipeline-dados-educacionais}.
+Código e documentação: \href{https://github.com/miltonRafa/portfolio-pipeline-dados-educacionais}{repositório do pipeline}.
 Commit científico: [PENDENTE]. Release: [PENDENTE]. DOI: [PENDENTE].
 Referência institucional do TCC: [PENDENTE].
 

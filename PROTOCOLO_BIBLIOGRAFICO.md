@@ -2,9 +2,11 @@
 
 ## Estado
 
-Este documento define o protocolo planejado. As buscas independentes ainda
-não foram executadas nesta branch; os trabalhos herdados do TCC não contam
-como resultados de busca desta pesquisa.
+Em 18/12/2026 foram executadas buscas exploratórias independentes no OpenAlex
+para os três artigos. Elas localizaram textos integrais pertinentes e
+resultaram em novas citações nos manuscritos, mas não constituem revisão
+sistemática nem esgotam as bases planejadas. Os trabalhos herdados do TCC
+continuam identificados separadamente.
 
 ## Bases e fontes a consultar
 
@@ -74,8 +76,39 @@ pares e documento técnico.
 
 ## Registro de execução
 
-| Artigo | Base | Consulta/data | Identificados | Integrais obtidos | Incluídos | Excluídos e motivo |
+As consultas abaixo foram executadas no OpenAlex em 18/12/2026, sem filtros
+de idioma ou período e ordenadas por relevância. Os totais são o número de
+registros retornados pelo índice, não o número de estudos triados ou incluídos;
+consultas amplas podem recuperar muitos resultados irrelevantes e duplicatas.
+
+### Consultas exploratórias executadas
+
+| Artigo | Consulta literal | Resultados do índice | Triagem/decisão |
+|---|---|---:|---|
+| 1 | `educational data warehouse INEP Brazil` | 105 | Barros et al. (2024), texto integral obtido e revisado; incluído. |
+| 1 | `historical data harmonization schema evolution integration` | 10.051 | Cheng et al. (2024), texto integral obtido e revisado; incluído como base conceitual. |
+| 1 | `dados educacionais INEP integração harmonização` | 959 | Soares et al. (2026), anais integrais obtidos e revisados; incluído como trabalho correlato próximo. |
+| 2 | `computational reproducibility research software workflows FAIR` | 69.429 | de Visser et al. (2023), artigo integral consultado; incluído como orientação, não como validação experimental do pipeline. |
+| 2 | `data quality pipelines provenance scientific workflows reproducibility` | 19.475 | Resultados adicionais não contabilizados como incluídos; triagem estruturada pendente. |
+| 2 | `qualidade dados pipeline proveniência reprodutibilidade` | 126 | Candidato de tese da UFPE identificado, mas texto integral não obtido; não citado. |
+| 3 | `Brazil SAEB IDEB regional inequality school indicators` | 145 | Cito e Marôco (2026), texto integral e seções metodológicas/resultados consultados; incluído com ressalvas amostrais. |
+| 3 | `Brazil school inequality SAEB IDEB inequality learning regional` | 159 | Ernica et al. (2025), texto integral e seções conceituais/metodológicas/resultados consultados; incluído para delimitar unidade e conceito. |
+| 3 | `IDEB SAEB desigualdades educacionais Brasil` | 5.394 | Soares et al. (2026), anais integrais consultados; incluído como plataforma municipal correlata. |
+| 3 | `age-grade distortion Brazil education trends school inequalities` | 3.145 | Nenhum novo trabalho foi incluído nesta triagem inicial. |
+
+O artigo de Andrade e Andrade (2026) foi examinado a partir de PDF já
+disponível no repositório do TCC; não é contado como resultado independente
+do OpenAlex. A dissertação da UFPE permanece excluída enquanto o texto integral
+não puder ser obtido. A busca em Crossref encontrou limitação de requisições
+HTTP 429 em consultas anteriores, sem contagens aproveitáveis.
+
+| Artigo | Base | Consulta/data | Identificados | Integrais obtidos/revistos | Incluídos nesta etapa | Excluídos e motivo |
 |---|---|---|---:|---:|---:|---|
-| 1 | Pendente | Pendente | — | — | — | — |
-| 2 | Pendente | Pendente | — | — | — | — |
-| 3 | Pendente | Pendente | — | — | — | — |
+| 1 | OpenAlex | 3 consultas exploratórias, 18/12/2026 | Contagens por consulta acima; não somadas | 3 | 3 | Sem contagem de exclusões deduplicada; triagem adicional pendente |
+| 2 | OpenAlex | 3 consultas exploratórias, 18/12/2026 | Contagens por consulta acima; não somadas | 1 | 1 | Tese UFPE sem texto integral; outros resultados ainda não triados |
+| 3 | OpenAlex | 4 consultas exploratórias, 18/12/2026 | Contagens por consulta acima; não somadas | 3 | 3 | Andrade e Andrade (2026) é fonte local herdada, não resultado independente; demais resultados não triados |
+
+Não foram exportados conjuntos completos de resultados nem calculadas
+duplicatas/exclusões de forma exaustiva. A busca, a conferência de correções,
+o fichamento página a página e a avaliação editorial das fontes continuam
+pendentes antes da submissão.

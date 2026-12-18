@@ -7,7 +7,7 @@
 \usepackage{setspace}
 \usepackage{booktabs}
 \usepackage{tabularx}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage[alf]{abntex2cite}
 \geometry{margin=2.5cm}
 \onehalfspacing
@@ -31,11 +31,10 @@ validação de tabelas dimensionais, mantendo verificações de software
 distintas das validações sobre dados reais. A evidência documentada inclui
 manifesto SHA-256, verificações de estrutura e valores entre camadas,
 checagens de grão e integridade referencial, além de uma comparação binária
-de Parquets em execuções anteriores. A contagem vigente é de 181 testes
-automatizados aprovados, além de 228 subtestes reportados separadamente. A
-suíte não pôde ser executada novamente nesta cópia por ausência de
-dependências; os resultados aqui discutidos são os registrados na revisão
-pós-banca e confirmados pelo autor. O artigo distingue identidade binária,
+de Parquets em execuções anteriores. A suíte local do repositório do pipeline
+do TCC aprovou 181 testes no commit \texttt{87dfd0b}, em Windows com Python
+3.12.10; 228 subtestes permanecem reportados separadamente nos documentos do
+projeto. O artigo distingue identidade binária,
 conformidade com regras,
 equivalência semântica, repetibilidade e replicabilidade científica, e
 delimita o que as evidências disponíveis não permitem afirmar.
@@ -52,12 +51,11 @@ organizes controls from input identification to dimensional-table validation,
 keeping software tests distinct from checks over real data. Documented
 evidence includes a SHA-256 manifest, structure and value checks across
 layers, grain and referential-integrity checks, and a binary comparison of
-Parquet outputs from earlier runs. The current count is 181 approved automated
-tests, with 228 reported subtests listed separately. The suite could not be
-rerun in this copy because dependencies are missing; the results discussed
-here are those recorded in the post-defense report and confirmed by the author.
-The paper distinguishes
-binary identity, rule conformance, semantic equivalence, repeatability, and
+Parquet outputs from earlier runs. A local run of the TCC pipeline
+repository passed 181 tests at commit
+\texttt{87dfd0b}, on Windows with Python 3.12.10; 228 subtests remain
+separately reported in project documents. The paper distinguishes binary
+identity, rule conformance, semantic equivalence, repeatability, and
 scientific replicability, and limits its claims to what the available
 evidence supports.
 \end{abstract}
@@ -82,12 +80,11 @@ as evidências reportadas e distinguir as propriedades efetivamente verificadas
 daquelas que permanecem fora do alcance dos experimentos documentados.
 
 A proveniência é tratada como registro de origem e transformação, e não como
-garantia automática de correção. A literatura sobre proveniência de dados e
-metadados orienta a identificação explícita da origem e do histórico de
-transformações \cite{da2025proveniencia}.
-A busca independente de trabalhos internacionais sobre qualidade e
-reprodutibilidade ainda não foi realizada; as referências atuais são
-candidatas herdadas da bibliografia do TCC.
+garantia automática de correção. Diretrizes para fluxos FAIR recomendam
+práticas que favorecem localização, documentação, reutilização e
+reprodutibilidade de workflows computacionais
+\cite{devisser2023fairworkflows}. Essas recomendações são critérios de
+referência; não constituem evidência de que o pipeline avaliado as satisfaça.
 
 \section{Conceitos e distinções operacionais}
 
@@ -117,12 +114,12 @@ artefatos pós-banca. Cada evidência deve ser classificada pelo objeto
 verificado, resultado, método, versão e limite.
 
 O pipeline reporta 35 etapas no \texttt{full}, confirmado pela listagem do comando,
-além de uma verificação inicial da Raw. A suíte local não foi reproduzida:
-\texttt{python3.12 -m pytest -q} falhou porque o módulo \texttt{pytest} não está instalado;
-\texttt{python3.12 -m unittest discover -s tests -v} descobriu testes, mas 10 módulos
-falharam ao importar dependências ausentes, incluindo pandas e openpyxl.
-Consequentemente, contagens de testes presentes em documentos não são
-apresentadas como resultado desta execução.
+além de uma verificação inicial da Raw. A suíte foi executada no repositório
+do pipeline do TCC, no commit \texttt{87dfd0b}, em Windows com Python 3.12.10:
+\texttt{python -m unittest discover -s tests -v} concluiu com 181 testes aprovados.
+Essa execução local confirma a suíte nessa revisão e nesse ambiente, mas não
+equivale a uma instalação limpa a partir do lock nem a uma reprodução
+independente por terceiros.
 
 \section{Controles avaliados}
 
@@ -130,7 +127,7 @@ apresentadas como resultado desta execução.
 \centering
 \caption{Mapa de controles e propriedades avaliadas.}
 \label{tab:controles}
-\begin{tabularx}{\linewidth}{lXX}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
 Camada & Controle documentado & Propriedade e limite \\
 \midrule
@@ -149,8 +146,11 @@ Silver, os contratos verificam recortes por indicador e a correspondência de
 observações com valores físicos identificáveis. Na Gold, verificam-se grãos,
 chaves e relações entre dimensões e fatos. O manifesto da Raw identifica os
 arquivos esperados por hash. O relatório técnico descreve quatro execuções
-anteriores e a comparação binária de 63 saídas; a nova execução não foi
-reproduzida nesta branch.
+anteriores e a comparação binária de 63 saídas. Nesta branch, o comando
+\texttt{full} foi executado com os 54 arquivos Raw verificados, 35 etapas e
+19 controles de dados aprovados; a execução gerou novamente 63 Parquets.
+Os hashes das saídas históricas não estavam disponíveis para comparação
+binária com esta execução.
 
 \section{Resultados e discussão}
 
@@ -164,13 +164,14 @@ decisão resultante foi preservar o agregado oficial no recorte da Gold; essa
 decisão é um controle de compatibilidade metodológica, não um teste de
 qualidade universal.
 
-O README, o relatório técnico pós-banca e o TCC final registram 181 testes
-automatizados aprovados e 228 subtestes reportados em separado
-\cite{garcia2026tcc}. O README anterior ainda continha a contagem preliminar
-de 178 testes, posteriormente supersedida pela reexecução documentada no
-commit \texttt{4d1519e}. A suíte não pôde ser executada novamente nesta cópia,
-pois faltam dependências; essa limitação não altera a contagem da versão final
-confirmada pelo autor.
+Na execução local em \texttt{87dfd0b}, 181 testes automatizados foram
+aprovados. Os documentos do projeto também reportam 228 subtestes, contagem
+que não deve ser somada aos testes como se representasse a mesma unidade.
+A contagem preliminar de 178 foi supersedida. O resultado atual não demonstra
+portabilidade entre sistemas operacionais, instalação reproduzível em ambiente
+limpo ou reprodução independente por terceiros. A validação dos dados reais,
+porém, foi reexecutada nesta versão: 54/54 hashes Raw e 19/19 controles
+passaram.
 
 Os hashes de Parquet respondem se dois arquivos são binariamente idênticos
 nas execuções comparadas. Já os validadores de dados respondem se certas
@@ -182,29 +183,30 @@ todas as edições, ou que outro grupo tenha reproduzido os resultados.
 \section{Limitações e ameaças à validade}
 
 As evidências de execução são produzidas pelo próprio projeto e não incluem
-uma replicação independente. A execução corrente ficou bloqueada por
-dependências ausentes; os arquivos Raw e Gold também não estão disponíveis
-nesta cópia. Algumas dimensões de qualidade, como acurácia em relação a uma
-fonte independente, não são medidas integralmente. Um hash correto depende
-da correção do manifesto e da cadeia de aquisição. Mudanças metodológicas das
-fontes limitam a comparabilidade temporal mesmo quando as saídas passam nos
-contratos. O acesso integral e a atualização da literatura independente
+uma replicação por grupo externo. Os arquivos Raw e Gold foram obtidos e
+validados localmente, mas não são versionados junto ao manuscrito. Algumas
+dimensões de qualidade, como acurácia em relação a uma fonte independente,
+não são medidas integralmente. Um hash correto depende da correção do
+manifesto e da cadeia de aquisição. Mudanças metodológicas das fontes limitam
+a comparabilidade temporal mesmo quando as saídas passam nos contratos. A
+instalação limpa a partir do lock e a atualização exaustiva da literatura
 permanecem pendentes.
 
 \section{Considerações finais}
 
 Os mecanismos analisados oferecem evidência de integridade de arquivos,
 fidelidade de ingestão, aplicação de regras de harmonização, rastreabilidade
-e coerência dimensional dentro do recorte implementado. A identidade binária
-documentada reforça repetibilidade apenas nas condições registradas; não
-constitui prova isolada de correção semântica ou replicabilidade científica.
-Antes da versão final, é necessário reconciliar os totais de testes,
-restaurar o ambiente previsto e repetir as verificações a partir de um commit
-de referência explicitamente declarado.
+e coerência dimensional dentro do recorte implementado. A aprovação dos 181
+testes em uma execução local reforça evidência de comportamento do software
+na revisão e ambiente registrados. A execução integral acrescenta evidência
+de consistência para os dados verificados, mas não demonstra correção
+semântica universal nem replicabilidade externa. Antes da versão final, é
+necessário validar a instalação limpa a partir do lock e declarar o commit
+científico de referência.
 
 \section*{Disponibilidade de dados e código}
 
-Código e documentação: \url{https://github.com/miltonRafa/portfolio-pipeline-dados-educacionais}.
+Código e documentação: \href{https://github.com/miltonRafa/portfolio-pipeline-dados-educacionais}{repositório do pipeline}.
 Commit científico: [PENDENTE]. Release: [PENDENTE]. DOI: [PENDENTE].
 Referência institucional do TCC: [PENDENTE].
 

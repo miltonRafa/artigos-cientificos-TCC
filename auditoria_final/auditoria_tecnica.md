@@ -1,20 +1,39 @@
-# Auditoria técnica — estado preliminar
+# Auditoria técnica — reexecução de 18/12/2026
 
-- **Verificado nesta branch:** `python3.12 src/pipeline.py --list` lista 35
-  etapas no comando `full` (12 Bronze, 10 Silver e 13 Gold).
-- **PDF:** o arquivo definitivo `https://github.com/miltonRafa/portfolio-pipeline-dados-educacionais/blob/main/output/pdf/Template_TCC_UEMG_pos_banca_final.pdf`
-  tem 111 páginas por `pdfinfo`.
-- **Documentado, não reexecutado:** 54 arquivos Raw, 63 Parquets, 5.130
-  observações históricas e cinco fatos/cinco dimensões.
-- **Testes:** a contagem vigente é 181 testes aprovados, registrada no
-  relatório técnico/TCC e confirmada pelo autor; 228 subtestes são reportados
-  separadamente. A contagem preliminar de 178 foi supersedida.
-- **Bloqueio:** `pytest`, `pandas` e `openpyxl` ausentes; a suíte não foi
-  concluída. `data/raw` e `data/gold` não estão disponíveis nesta árvore.
-- **Evidência SAEB:** documento de recálculo reporta 0/108 coincidências entre
-  médias escolares reconstruídas e agregados oficiais a duas casas, não
-  reexecutado nesta branch.
+## Evidências confirmadas
 
-As afirmações quantitativas permanecem atribuídas aos documentos que as
-reportam, até que se faça auditoria direta dos módulos e das execuções de
-referência.
+- O pipeline está no commit `87dfd0bd7fc33de6751ae29f0f2d8b0a29726c40`,
+  em Windows com CPython 3.12.10.
+- Os 54 insumos Raw foram obtidos das fontes oficiais e conferidos por
+  SHA-256, sem ausências ou divergências.
+- O comando `full` concluiu suas 35 etapas; com o preflight Raw, o registro
+  lista 36 etapas e 19/19 controles de dados aprovados.
+- Foram produzidos 48 Parquets Bronze, 5 Silver e 10 Gold. A Gold contém
+  2.754 linhas de Rendimento, 918 de TDI, 486 de IDEB, 972 de SAEB e 759.140
+  da PND, além de cinco dimensões.
+- Identificador da execução e publicação Gold: `577eed7d64f54f7a8c858996258c6015`.
+- A validação standalone `python src/pipeline.py validate-gold` aprovou a
+  Gold e confirmou que ela está atual em relação aos insumos.
+- `python -m unittest discover -s tests -v`: 181 testes aprovados.
+  `python -m pip check`: nenhuma dependência quebrada.
+- O script analítico do Artigo 3 passou três testes focados e gerou 190
+  resumos anuais; o script `python -m scripts.auditar_pos_banca` também
+  reexecutou a comparação SAEB 2023 (0/108 correspondências a duas casas).
+- A inspeção direta de transformadores de Rendimento/SAEB foi iniciada e
+  registrada na matriz de evidências do Artigo 1; não cobriu todos os módulos.
+
+## Limites e pendências
+
+- A execução é local. Não houve reprodução por grupo externo, nem teste em
+  Linux ou em instalação limpa a partir do `requirements.lock`.
+- Os arquivos Raw e Gold não são versionados junto aos manuscritos. A
+  execução local está vinculada ao manifesto Raw e à publicação registrada;
+  os hashes históricos dos Parquets não estavam disponíveis para comparação
+  binária com esta execução.
+- A validação estrutural e os hashes não demonstram validade semântica
+  universal, comparabilidade perfeita entre edições ou causalidade.
+- O PDF definitivo do TCC tem 111 páginas segundo `pdfinfo`. A inspeção visual
+  dos três artigos foi realizada após a compilação final; a validação editorial
+  das normas e do periódico permanece pendente.
+- Commit científico dos artigos, release, DOI, endereço institucional,
+  coautoria e periódico/evento dependem de decisão do autor.
