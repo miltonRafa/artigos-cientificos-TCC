@@ -1,0 +1,213 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,portuguese]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage[alf]{abntex2cite}
+\geometry{margin=2.5cm}
+\onehalfspacing
+\newcommand{\legend}[1]{\par\begin{minipage}{\linewidth}\footnotesize#1\end{minipage}}
+
+\title{Qualidade, proveniência e reprodutibilidade computacional em pipelines de dados públicos educacionais: avaliação baseada em controles automatizados\\[0.5em]
+\large Data Quality, Provenance and Computational Reproducibility in Public Educational Data Pipelines: An Evaluation Based on Automated Controls}
+\author{Milton Rafael de Souza Garcia\\
+Universidade do Estado de Minas Gerais, Unidade Ituiutaba\\
+\texttt{[e-mail institucional pendente]}}
+\date{Rascunho de pesquisa — dezembro de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este artigo avalia o que mecanismos de qualidade, proveniência, integridade e
+reexecução podem demonstrar em um pipeline de dados educacionais públicos. O
+caso analisado organiza controles desde a identificação dos insumos até a
+validação de tabelas dimensionais, mantendo verificações de software
+distintas das validações sobre dados reais. A evidência documentada inclui
+manifesto SHA-256, verificações de estrutura e valores entre camadas,
+checagens de grão e integridade referencial, além de uma comparação binária
+de Parquets em execuções anteriores. A contagem vigente é de 181 testes
+automatizados aprovados, além de 228 subtestes reportados separadamente. A
+suíte não pôde ser executada novamente nesta cópia por ausência de
+dependências; os resultados aqui discutidos são os registrados na revisão
+pós-banca e confirmados pelo autor. O artigo distingue identidade binária,
+conformidade com regras,
+equivalência semântica, repetibilidade e replicabilidade científica, e
+delimita o que as evidências disponíveis não permitem afirmar.
+\end{abstract}
+
+\noindent\textbf{Palavras-chave}: qualidade de dados; proveniência; validação
+automatizada; repetibilidade computacional; software de pesquisa.
+
+\begin{otherlanguage}{english}
+\begin{abstract}
+This paper evaluates what data quality, provenance, integrity, and rerun
+mechanisms can demonstrate in a public educational data pipeline. The case
+organizes controls from input identification to dimensional-table validation,
+keeping software tests distinct from checks over real data. Documented
+evidence includes a SHA-256 manifest, structure and value checks across
+layers, grain and referential-integrity checks, and a binary comparison of
+Parquet outputs from earlier runs. The current count is 181 approved automated
+tests, with 228 reported subtests listed separately. The suite could not be
+rerun in this copy because dependencies are missing; the results discussed
+here are those recorded in the post-defense report and confirmed by the author.
+The paper distinguishes
+binary identity, rule conformance, semantic equivalence, repeatability, and
+scientific replicability, and limits its claims to what the available
+evidence supports.
+\end{abstract}
+\noindent\textbf{Keywords}: data quality; provenance; automated validation;
+computational repeatability; research software.
+\end{otherlanguage}
+
+\section{Introdução}
+
+Um pipeline pode terminar sem erro e ainda produzir uma interpretação
+incorreta se uma coluna for associada à população, à etapa ou à edição errada.
+Por isso, avaliar confiabilidade requer mais do que contar testes ou verificar
+se arquivos foram gravados. Em publicação de dados, qualidade se relaciona
+também a acesso, descrição, proveniência e condições de reúso
+\cite{andrade2023qualidade}.
+
+Este artigo pergunta: como mecanismos automatizados de validação,
+rastreabilidade e controle de integridade contribuem para a confiabilidade e
+a repetibilidade computacional de um pipeline de dados públicos
+educacionais? O objetivo é classificar os controles implementados, examinar
+as evidências reportadas e distinguir as propriedades efetivamente verificadas
+daquelas que permanecem fora do alcance dos experimentos documentados.
+
+A proveniência é tratada como registro de origem e transformação, e não como
+garantia automática de correção. A literatura sobre proveniência de dados e
+metadados orienta a identificação explícita da origem e do histórico de
+transformações \cite{da2025proveniencia}.
+A busca independente de trabalhos internacionais sobre qualidade e
+reprodutibilidade ainda não foi realizada; as referências atuais são
+candidatas herdadas da bibliografia do TCC.
+
+\section{Conceitos e distinções operacionais}
+
+Neste estudo, completude significa cobertura dos registros esperados dentro
+do recorte declarado, não inclusão de toda a população da fonte. Consistência
+interna inclui compatibilidade de chaves, grão e regras entre camadas.
+Rastreabilidade é a possibilidade de associar observações tratadas a insumos
+e posições de origem quando disponíveis. Validade refere-se ao atendimento
+dos domínios e contratos implementados. Essas definições operacionais não
+representam uma avaliação exaustiva de todas as dimensões da qualidade.
+
+Repetibilidade é examinada como reexecução sob condições controladas e
+identificadas. Reprodutibilidade por outro grupo exigiria que terceiros
+obtivessem os insumos, instalassem o ambiente e executassem os procedimentos.
+Replicabilidade científica envolveria ainda a repetição do estudo e de suas
+conclusões a partir de dados ou condições independentes. Identidade binária é
+igualdade de bytes verificada por hash; não prova, isoladamente, correção
+semântica, validade dos dados de origem ou equivalência científica.
+
+\section{Método}
+
+Foi realizada uma análise documental e técnica de caso. As unidades de
+análise são: (1) controles de integridade da Raw; (2) validadores de dados
+Bronze, Silver e Gold; (3) testes automatizados de software; (4) manifestos e
+estados de execução; e (5) verificações do modelo Power BI descritas nos
+artefatos pós-banca. Cada evidência deve ser classificada pelo objeto
+verificado, resultado, método, versão e limite.
+
+O pipeline reporta 35 etapas no \texttt{full}, confirmado pela listagem do comando,
+além de uma verificação inicial da Raw. A suíte local não foi reproduzida:
+\texttt{python3.12 -m pytest -q} falhou porque o módulo \texttt{pytest} não está instalado;
+\texttt{python3.12 -m unittest discover -s tests -v} descobriu testes, mas 10 módulos
+falharam ao importar dependências ausentes, incluindo pandas e openpyxl.
+Consequentemente, contagens de testes presentes em documentos não são
+apresentadas como resultado desta execução.
+
+\section{Controles avaliados}
+
+\begin{table}[htbp]
+\centering
+\caption{Mapa de controles e propriedades avaliadas.}
+\label{tab:controles}
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+Camada & Controle documentado & Propriedade e limite \\
+\midrule
+Raw & SHA-256 dos arquivos em manifesto & Identidade com a referência versionada; depende da confiança na origem do manifesto. \\
+Bronze & Cabeçalhos, valores, dimensões e metadados comparados com a fonte & Fidelidade de ingestão nos arquivos e campos inspecionados; não valida a semântica do indicador por si só. \\
+Silver & Domínio, cobertura, categorias, grão e localização da célula de origem & Conformidade com o recorte e as regras implementadas; não abrange registros excluídos. \\
+Gold & Projeção Silver--Gold, unicidade, chaves e integridade referencial & Estrutura analítica e coerência interna das tabelas publicadas. \\
+Software & Testes automatizados com cenários controlados & Comportamentos codificados e regressões cobertos; não substitui validação dos dados reais. \\
+Execução & Comparação de caminhos e hashes de Parquet entre execuções & Repetibilidade binária no ambiente e execuções examinados; não prova equivalência entre plataformas. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Os validadores de Bronze comparam a ingestão com os arquivos de origem. Na
+Silver, os contratos verificam recortes por indicador e a correspondência de
+observações com valores físicos identificáveis. Na Gold, verificam-se grãos,
+chaves e relações entre dimensões e fatos. O manifesto da Raw identifica os
+arquivos esperados por hash. O relatório técnico descreve quatro execuções
+anteriores e a comparação binária de 63 saídas; a nova execução não foi
+reproduzida nesta branch.
+
+\section{Resultados e discussão}
+
+O principal resultado documental é a separação de três classes de
+verificação: testes de software, validadores de dados reais e auditorias
+metodológicas. A separação evita somar testes, subtestes, controles e etapas
+como se fossem unidades equivalentes. O projeto também registra uma
+verificação do SAEB 2023 na qual 108 médias escolares ponderadas não
+coincidiram com os agregados estaduais oficiais a duas casas decimais. A
+decisão resultante foi preservar o agregado oficial no recorte da Gold; essa
+decisão é um controle de compatibilidade metodológica, não um teste de
+qualidade universal.
+
+O README, o relatório técnico pós-banca e o TCC final registram 181 testes
+automatizados aprovados e 228 subtestes reportados em separado
+\cite{garcia2026tcc}. O README anterior ainda continha a contagem preliminar
+de 178 testes, posteriormente supersedida pela reexecução documentada no
+commit \texttt{4d1519e}. A suíte não pôde ser executada novamente nesta cópia,
+pois faltam dependências; essa limitação não altera a contagem da versão final
+confirmada pelo autor.
+
+Os hashes de Parquet respondem se dois arquivos são binariamente idênticos
+nas execuções comparadas. Já os validadores de dados respondem se certas
+regras de estrutura, domínio e correspondência foram satisfeitas. Mesmo em
+conjunto, esses mecanismos não demonstram que a metodologia de uma fonte
+oficial esteja livre de limitações, que os indicadores sejam comparáveis em
+todas as edições, ou que outro grupo tenha reproduzido os resultados.
+
+\section{Limitações e ameaças à validade}
+
+As evidências de execução são produzidas pelo próprio projeto e não incluem
+uma replicação independente. A execução corrente ficou bloqueada por
+dependências ausentes; os arquivos Raw e Gold também não estão disponíveis
+nesta cópia. Algumas dimensões de qualidade, como acurácia em relação a uma
+fonte independente, não são medidas integralmente. Um hash correto depende
+da correção do manifesto e da cadeia de aquisição. Mudanças metodológicas das
+fontes limitam a comparabilidade temporal mesmo quando as saídas passam nos
+contratos. O acesso integral e a atualização da literatura independente
+permanecem pendentes.
+
+\section{Considerações finais}
+
+Os mecanismos analisados oferecem evidência de integridade de arquivos,
+fidelidade de ingestão, aplicação de regras de harmonização, rastreabilidade
+e coerência dimensional dentro do recorte implementado. A identidade binária
+documentada reforça repetibilidade apenas nas condições registradas; não
+constitui prova isolada de correção semântica ou replicabilidade científica.
+Antes da versão final, é necessário reconciliar os totais de testes,
+restaurar o ambiente previsto e repetir as verificações a partir de um commit
+de referência explicitamente declarado.
+
+\section*{Disponibilidade de dados e código}
+
+Código e documentação: \url{https://github.com/miltonRafa/portfolio-pipeline-dados-educacionais}.
+Commit científico: [PENDENTE]. Release: [PENDENTE]. DOI: [PENDENTE].
+Referência institucional do TCC: [PENDENTE].
+
+\bibliographystyle{abntex2-alf}
+\bibliography{referencias}
+\end{document}

@@ -1,0 +1,215 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,portuguese]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage[alf]{abntex2cite}
+\geometry{margin=2.5cm}
+\onehalfspacing
+\newcommand{\legend}[1]{\par\begin{minipage}{\linewidth}\footnotesize#1\end{minipage}}
+
+\title{Evolução dos indicadores educacionais da rede pública brasileira entre 2007 e 2023: análise descritiva das diferenças entre unidades federativas\\[0.5em]
+\large Evolution of Brazilian Public Education Indicators from 2007 to 2023: A Descriptive Analysis of Inequalities Across Federative Units}
+\author{Milton Rafael de Souza Garcia\\
+Universidade do Estado de Minas Gerais, Unidade Ituiutaba\\
+\texttt{[e-mail institucional pendente]}}
+\date{Rascunho de pesquisa — dezembro de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este artigo investiga padrões temporais e territoriais em indicadores
+educacionais da rede pública brasileira entre 2007 e 2023, com recorte
+agregado por Unidade da Federação e etapas iniciais e finais do Ensino
+Fundamental. São considerados IDEB, resultados do SAEB, taxas de aprovação,
+reprovação e abandono, e Taxa de Distorção Idade-Série (TDI). A análise é
+descritiva: preserva a periodicidade própria de cada indicador, distingue
+disciplinas e etapas do SAEB e interpreta médias estaduais como estatísticas
+do recorte, não como valores nacionais oficiais. O TCC definitivo documenta
+redução da média não ponderada da TDI nos Anos Iniciais entre 2007 e 2023 e
+dispersão entre médias estaduais; esses valores ainda não foram recalculados
+nesta branch. Como os arquivos Raw e Gold não estão disponíveis neste ambiente,
+as estatísticas quantitativas são apresentadas como resultados provisórios de
+documentos existentes e não como novas análises reproduzidas. A PND 2025 é
+excluída da série por representar outra população e outro objeto de avaliação.
+\end{abstract}
+
+\noindent\textbf{Palavras-chave}: indicadores educacionais; IDEB; SAEB;
+desigualdades territoriais; análise descritiva.
+
+\begin{otherlanguage}{english}
+\begin{abstract}
+This paper examines temporal and territorial patterns in Brazilian public
+education indicators from 2007 to 2023, using federative units and the initial
+and final stages of elementary education as the aggregate scope. The analysis
+covers IDEB, SAEB results, approval, failure and dropout rates, and the
+age-grade distortion rate. It is descriptive: it preserves each indicator's
+periodicity, keeps SAEB subjects and stages separate, and interprets
+state-level averages as statistics of the selected data rather than official
+national values. The final thesis reports a decline in the unweighted mean
+age-grade distortion rate for the initial stage between 2007 and 2023 and
+dispersion across state averages; these figures have not been recalculated in
+this branch. Raw and Gold files are unavailable in this environment, so
+quantitative figures are provisional results from existing documents, not
+newly reproduced analyses. The 2025 National Teacher Examination is excluded
+from the series because it represents a different population and assessment.
+\end{abstract}
+\noindent\textbf{Keywords}: educational indicators; IDEB; SAEB; territorial
+inequalities; descriptive analysis.
+\end{otherlanguage}
+
+\section{Introdução}
+
+Indicadores agregados permitem acompanhar resultados educacionais em
+diferentes escalas, mas não tornam equivalentes as populações, os denominadores
+ou os métodos de produção dos dados. O IDEB combina desempenho e fluxo
+escolar; o SAEB publica proficiências em disciplinas e etapas distintas; as
+taxas de rendimento e a TDI descrevem outros aspectos da trajetória escolar
+\cite{inep2007notatecnicaideb,inepcartilharendimento,inep2020saebmatrizes,inep2004dicionario}.
+
+O problema de pesquisa é: quais padrões de evolução temporal e diferenças
+entre Unidades da Federação aparecem nos indicadores educacionais da rede
+pública brasileira entre 2007 e 2023? O objetivo é descrever trajetórias e
+dispersões por indicador e etapa, sem inferir efeitos causais. O recorte
+corresponde a 27 UFs, rede pública e Anos Iniciais e Finais do Ensino
+Fundamental. O IDEB e o SAEB têm edições bienais; Rendimento e TDI são anuais
+na série examinada.
+
+Diferenças entre agregados estaduais não identificam desigualdades
+individuais, socioeconômicas ou de acesso. Estudos sobre IDEB ressaltam a
+necessidade de interpretação contextualizada; análises de desigualdades
+territoriais e escolares exigem distinguir escala e unidade de observação
+\cite{dias2026avaliaccao,de2026desigualdades,leal2025distorccao}. A busca
+bibliográfica independente desta pesquisa está pendente e, portanto, a
+caracterização da lacuna não é definitiva.
+
+\section{Dados e definições}
+
+As fontes são arquivos e séries oficiais do INEP. Para cada indicador, a
+unidade analisada é a observação publicada por UF, etapa, ano e, quando
+aplicável, disciplina. Os dados usados são os já harmonizados no projeto; a
+interpretação depende dos contratos e recortes documentados. A análise não
+recalcula o IDEB nacional pela média das UFs e não combina Língua Portuguesa
+e Matemática ou Anos Iniciais e Finais em uma única proficiência.
+
+IDEB é tratado como índice divulgado pelo INEP, não como média estadual
+ponderada reconstruída. No SAEB, as proficiências permanecem separadas por
+disciplina e etapa, e a frequência bienal é mantida. As taxas de Rendimento
+são percentuais de aprovação, reprovação e abandono. A TDI também é expressa
+em percentual; diferenças entre duas taxas são descritas em pontos
+percentuais. Os conceitos e as ressalvas de comparabilidade devem ser
+conferidos com a documentação oficial de cada edição
+\cite{inep2007notatecnicaideb,inepcartilharendimento,inep2020saebmatrizes,inep2004dicionario}.
+
+\section{Método}
+
+O delineamento é quantitativo e descritivo, com dados secundários agregados.
+O resumo estatístico proposto inclui distribuição entre UFs, medidas de
+centro e dispersão adequadas ao indicador e diferenças absolutas entre
+períodos observados. A mediana das médias estaduais e sua amplitude são
+reportadas separadamente das taxas e índices publicados. Não são calculadas
+taxas nacionais a partir de médias simples sem denominadores oficiais.
+
+Os resultados quantitativos desta versão derivam do TCC final \cite{garcia2026tcc} e de
+documentação de fechamento já presente no repositório. Eles não foram
+recalculados nesta branch. Não há arquivos \texttt{data/raw} nem \texttt{data/gold}
+rastreados nesta cópia e, por isso, ainda não foi possível desenvolver e
+executar o script analítico independente solicitado. Cada valor numérico
+abaixo deve ser revalidado contra a Gold de referência antes de integrar a
+versão final do manuscrito.
+
+\section{Resultados preliminares documentados}
+
+O TCC final registra, para os Anos Iniciais, TDI média não ponderada de
+27,3\% em 2007 e 9,9\% em 2023, diferença de $-17,4$ pontos percentuais no
+recorte exibido. Para as 27 médias estaduais calculadas no período, documenta
+mediana de 18,7\% e amplitude de 23,1 pontos percentuais, entre 4,9\% e
+28,0\%. Nos Anos Finais, a média do recorte é 32,3\%. Essas medidas não são
+taxas nacionais oficiais nem estimativas ponderadas pelo número de matrículas.
+
+\begin{table}[htbp]
+\centering
+\caption{Estatísticas de TDI reportadas no TCC definitivo, pendentes de reexecução.}
+\label{tab:tdi}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Recorte & Estatística documentada \\
+\midrule
+Anos Iniciais, 2007 & média aritmética estadual de 27,3\% \\
+Anos Iniciais, 2023 & média aritmética estadual de 9,9\% \\
+Diferença 2007--2023 & $-17,4$ pontos percentuais entre as médias do recorte \\
+Médias estaduais dos Anos Iniciais, período & mediana 18,7\%; amplitude 23,1 p.p. (4,9\%--28,0\%) \\
+Anos Finais, período & média aritmética documentada de 32,3\% \\
+\bottomrule
+\end{tabularx}
+\legend{Fonte: PDF definitivo do TCC e documentação técnica. Valores
+provisórios; não reexecutados nesta branch.}
+\end{table}
+
+O TCC também apresenta médias aritméticas não ponderadas dos IDEBs e
+proficiências estaduais, e exemplos de variação entre os extremos temporais.
+Esses agregados não são usados aqui como indicadores nacionais. A presença de
+uma média geral de proficiência sem estratificação não é suficiente para
+comparar resultados do SAEB; o artigo final deverá publicar distribuições
+separadas por etapa, disciplina e edição.
+
+Não foi produzido nesta branch um teste de mudança associado à pandemia, uma
+estimativa de tendência ou um modelo explicativo. A referência aos anos
+letivos de 2020 e 2021 deve ser contextualizada pelas mudanças registradas
+nas fontes oficiais, sem atribuir causalidade a uma comparação antes/depois.
+
+\section{Discussão}
+
+As estatísticas documentadas sugerem que as médias estaduais de TDI variam
+entre etapas e territórios no período observado. A diferença entre 2007 e
+2023 resume apenas os extremos disponíveis e não informa a trajetória anual
+intermediária, a distribuição de estudantes dentro das UFs ou os mecanismos
+associados à variação. A mediana e a amplitude são úteis para descrever a
+dispersão entre médias estaduais, mas não substituem uma análise de
+microdados.
+
+Diferenças territoriais agregadas não devem ser interpretadas como diferenças
+entre indivíduos ou como efeitos de políticas. Do mesmo modo, mudanças na
+cobertura, nos critérios e na periodicidade podem limitar a comparabilidade
+histórica. Pesquisas que relacionam indicadores a contexto rural/urbano ou a
+condições sociais estudam unidades e variáveis adicionais e não podem ser
+usadas para atribuir explicações causais aos padrões deste recorte
+\cite{de2026desigualdades,leal2025distorccao}.
+
+\section{Limitações e ameaças à validade}
+
+Os valores desta versão não foram reproduzidos a partir dos Parquets nesta
+branch. A falta de insumos impede a verificação independente dos cálculos e
+dos filtros do painel. A análise agregada por UF não permite inferências
+individuais; as médias não ponderadas atribuem o mesmo peso às observações
+estaduais. As séries variam em periodicidade e podem ter mudanças de cobertura
+ou definição, especialmente no SAEB. A edição de 2007 e 2009 possui ressalvas
+de composição da rede no registro metodológico do projeto. As estatísticas
+preliminares não sustentam afirmações causais nem generalizações para redes,
+níveis ou populações não incluídos.
+
+\section{Considerações finais}
+
+O TCC documenta diferenças temporais e territoriais em indicadores
+educacionais do recorte público de 2007 a 2023, com destaque preliminar para
+a redução das médias estaduais de TDI nos Anos Iniciais. A resposta final à
+questão de pesquisa depende de reexecutar a análise, explicitar a distribuição
+de cada indicador e etapa e confrontar os resultados com literatura
+independente. Até essa validação, os números devem ser lidos como resultados
+reportados no TCC, e não como resultados novos deste artigo.
+
+\section*{Disponibilidade de dados e código}
+
+Código e documentação: \url{https://github.com/miltonRafa/portfolio-pipeline-dados-educacionais}.
+Commit científico: [PENDENTE]. Release: [PENDENTE]. DOI: [PENDENTE].
+Referência institucional do TCC: [PENDENTE].
+
+\bibliographystyle{abntex2-alf}
+\bibliography{referencias}
+\end{document}

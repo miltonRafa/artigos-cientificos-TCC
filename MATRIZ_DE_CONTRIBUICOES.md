@@ -1,0 +1,21 @@
+# Matriz de contribuições e sobreposição
+
+| Conteúdo | Artigo 1 | Artigo 2 | Artigo 3 | Tratamento |
+|---|---|---|---|---|
+| Contexto das fontes do INEP | Contextual, breve | Contextual, breve | Contextual, específico por indicador | Reutilizar apenas o mínimo necessário |
+| Arquitetura Raw/Bronze/Silver/Gold | Contribuição central | Contexto para localizar controles | Não desenvolver | Descrever profundamente apenas no artigo 1 |
+| Evolução de layouts e harmonização | Contribuição central | Exemplo de ameaças e validação | Limitação de comparabilidade | Evitar repetir o inventário técnico |
+| Proveniência, contratos, validação | Resumo técnico | Contribuição central | Critério de confiança dos dados | Avaliar mecanismos no artigo 2 |
+| Hashes e reprodução de saídas | Contextual, se necessário | Resultado central, com limites | Não apresentar | Separar resultado binário de semântico |
+| Fatos, dimensões e grãos | Contribuição técnica | Verificação de integridade referencial | Somente grão necessário à análise | Evitar reproduzir diagrama completo |
+| Séries IDEB/SAEB/Rendimento/TDI | Apenas exemplo do produto | Escopo dos controles | Contribuição empírica central | Artigo 3 exclui PND da série |
+| PND 2025 | Abrangência técnica possível, breve | Caso de validação separado | Excluída do escopo | Não misturar população ou período |
+| DAX e painéis | Interface de consumo, secundária | Verificações do modelo semântico | Apenas origem dos dados | Evitar artigo de descrição de dashboard |
+| Conclusões | Arquitetura e integração | Qualidades verificadas e limites | Padrões descritivos | Conclusões independentes |
+
+## Teste de independência
+
+Antes de finalizar, comparar perguntas de pesquisa, métodos, tabelas,
+resultados e conclusões. Se dois artigos dependerem da mesma evidência e
+produzirem interpretações redundantes, restringir o escopo ou consolidar as
+contribuições em vez de artificialmente separar publicações.

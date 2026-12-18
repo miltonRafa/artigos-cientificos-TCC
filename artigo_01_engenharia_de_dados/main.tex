@@ -1,0 +1,265 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,portuguese]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage[alf]{abntex2cite}
+\geometry{margin=2.5cm}
+\onehalfspacing
+\newcommand{\legend}[1]{\par\begin{minipage}{\linewidth}\footnotesize#1\end{minipage}}
+
+\title{Arquitetura automatizada de Engenharia de Dados para integração e harmonização histórica de indicadores educacionais brasileiros\\[0.5em]
+\large Automated Data Engineering Architecture for the Integration and Historical Harmonization of Brazilian Educational Indicators}
+\author{Milton Rafael de Souza Garcia\\
+Universidade do Estado de Minas Gerais, Unidade Ituiutaba\\
+\texttt{[e-mail institucional pendente]}}
+\date{Rascunho de pesquisa — dezembro de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bases públicas educacionais brasileiras são publicadas em formatos,
+granularidades e esquemas que variam entre indicadores e edições. Este artigo
+descreve uma arquitetura automatizada para integrar fontes do Instituto
+Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (INEP) e
+disponibilizá-las para análise dimensional. O estudo de caso organiza a
+aquisição, a preservação de insumos, a ingestão, a harmonização e a publicação
+em camadas Raw, Bronze, Silver e Gold. A documentação e o código registram
+exemplos de mudanças de posição de colunas, categorias, periodicidade e
+granularidade, além de decisões específicas para não substituir agregados
+oficiais por reconstruções incompatíveis. A documentação da versão examinada
+registra 54 insumos, 35 etapas no comando completo, 63 arquivos Parquet e
+cinco fatos com cinco dimensões. Esses totais descrevem a versão documentada;
+a auditoria vinculada a um commit científico de referência ainda está
+pendente. A contribuição examinada é a combinação situada de regras explícitas
+de integração, preservação da origem e organização analítica, não o emprego
+isolado de uma tecnologia.
+\end{abstract}
+
+\noindent\textbf{Palavras-chave}: engenharia de dados; integração de dados
+públicos; harmonização histórica; modelagem dimensional; indicadores
+educacionais.
+
+\begin{otherlanguage}{english}
+\begin{abstract}
+Brazilian public education datasets are released in formats, granularities,
+and schemas that vary across indicators and editions. This paper describes an
+automated architecture to integrate data from Brazil's National Institute for
+Educational Studies and Research (INEP) and prepare it for dimensional
+analysis. The case study separates acquisition, source preservation,
+ingestion, harmonization, and publication into Raw, Bronze, Silver, and Gold
+layers. The code and technical documentation record changes in column
+positions, categories, periodicity, and granularity, as well as decisions to
+preserve official aggregates instead of replacing them with incompatible
+reconstructions. Documentation for the examined version reports 54 inputs, 35
+stages in the full command, 63 Parquet files, and five fact tables with five
+dimensions. These counts describe the documented version; an audit tied to a
+scientific reference commit remains pending. The contribution under
+investigation is the situated combination of explicit integration rules,
+source traceability, and analytical organization, rather than the isolated
+use of a particular technology.
+\end{abstract}
+\noindent\textbf{Keywords}: data engineering; public data integration;
+historical harmonization; dimensional modeling; educational indicators.
+\end{otherlanguage}
+
+\section{Introdução}
+
+Indicadores educacionais públicos permitem acompanhar diferentes dimensões da
+Educação Básica, mas sua disponibilidade não implica que bases de diferentes
+anos possam ser concatenadas sem auditoria. As fontes do INEP utilizadas pelo
+projeto incluem planilhas e arquivos tabulares que variam em leiaute,
+categorias e granularidade. A análise depende, portanto, de decisões
+explícitas que preservem o significado do dado durante a integração.
+
+O problema investigado é: como uma arquitetura automatizada de Engenharia de
+Dados pode integrar e harmonizar historicamente bases públicas educacionais
+heterogêneas, mantendo correspondência semântica e disponibilizando estruturas
+adequadas ao consumo analítico? O objetivo deste artigo é descrever e avaliar
+as decisões de arquitetura e transformação implementadas no pipeline do
+projeto. O recorte histórico compreende IDEB, SAEB, Rendimento Escolar e TDI
+entre 2007 e 2023; a PND 2025 é tecnicamente processada em fluxo separado.
+
+Trabalhos anteriores documentam ecossistemas e painéis educacionais para
+recortes específicos e arquiteturas de ETL para microdados. O Ecoedu.PB, por
+exemplo, reúne indicadores paraibanos e fontes do IBGE; Sousa descreve uma
+proposta de automação de microdados do ENEM. Esses objetos e objetivos não são
+equivalentes ao presente caso; a comparação deve restringir-se aos mecanismos
+explicitamente descritos por cada estudo \cite{branco2024ecoedu,sousa2025automacao}.
+Esta busca bibliográfica independente ainda não foi concluída, de modo que a
+lacuna científica e a contribuição relativa permanecem provisórias.
+
+\section{Fundamentação e trabalhos correlatos}
+
+A integração analítica combina ingestão, transformação e organização dos
+dados. A modelagem dimensional exige que cada fato tenha grão definido antes
+da agregação e que dimensões forneçam contexto de filtragem
+\cite{microsoft2025fabricfatos}. Estudos de integração de dados educacionais mostram
+aplicações de Data Warehouse e BI, enquanto trabalhos de automação de ETL
+descrevem decisões de infraestrutura e execução diferentes
+\cite{ilha2021,sousa2025automacao}. Esses estudos serão comparados em matriz
+própria; a ausência de descrição de um recurso não será tratada como prova de
+sua inexistência.
+
+O pipeline analisado separa quatro camadas de dados. A Raw identifica e
+preserva os arquivos de origem; a Bronze converte as fontes para uma
+representação tabular preservando valores e metadados; a Silver aplica
+seleções e harmonizações específicas; e a Gold organiza os dados em fatos e
+dimensões para o Power BI. A camada de consumo não é confundida com a camada
+de processamento. O conceito de grão e a separação entre medidas e dimensões
+são centrais para interpretar essa organização \cite{microsoft2025fabricfatos}.
+
+\section{Metodologia}
+
+O estudo é um estudo de caso documental e aplicado sobre um artefato de
+software já desenvolvido. A unidade de análise compreende os scripts de
+ingestão e transformação, os validadores, os manifestos, a documentação do
+modelo dimensional e os registros de execução do repositório. O PDF definitivo
+do TCC e seus arquivos LaTeX são fontes secundárias internas para localizar
+decisões e resultados previamente reportados \cite{garcia2026tcc}. A atribuição
+de um desenho formal de Design Science Research não é feita retrospectivamente.
+
+As regras de seleção e harmonização foram confrontadas com a documentação por
+indicador e com os scripts correspondentes. A contagem de etapas foi
+verificada pela listagem executável \texttt{python3.12 src/pipeline.py --list}: o
+comando \texttt{full} possui 35 etapas, distribuídas em 12 Bronze, 10 Silver e 13
+Gold. A verificação inicial da Raw é descrita separadamente no README e não
+está incluída nessa contagem. Os demais resultados quantitativos abaixo são
+transcritos de evidências versionadas e aguardam reexecução independente
+vinculada ao commit científico de referência.
+
+\section{Arquitetura e implementação}
+
+\subsection{Ingestão e separação em camadas}
+
+A aquisição é organizada por manifesto, com caminhos locais estáveis, URLs
+oficiais e hashes SHA-256. A checagem estrita compara os arquivos com os hashes
+esperados antes do processamento. Na Bronze, scripts próprios para cada fonte
+fazem a leitura de XLS, XLSX, XLSB, CSV e TXT. Os nomes técnicos neutros
+atribuídos a colunas posicionais preservam a estrutura física sem presumir o
+significado de uma posição.
+
+Na Silver, regras de cada edição associam campos físicos a conceitos,
+normalizam as categorias de rede e localização, tratam marcadores de ausência
+documentados e convertem tabelas amplas em observações longas quando isso
+corresponde ao grão analítico. A linhagem preserva, conforme a fonte, arquivo,
+aba, linha, coluna, granularidade e categoria original. Na Gold, as saídas são
+organizadas em cinco fatos e cinco dimensões; a PND inclui dimensões próprias
+de área e município.
+
+\subsection{Exemplos de harmonização histórica}
+
+Nas planilhas de Rendimento, a coluna da taxa de aprovação dos Anos Iniciais
+corresponde à posição 15 em 2007, à posição 14 entre 2008 e 2010 e à posição 6
+entre 2011 e 2015. A implementação registra o mapeamento por período e a
+posição de origem em vez de presumir um cabeçalho constante. Em SAEB,
+categorias textuais de 2007 e 2009, códigos de 2011, cabeçalhos hierárquicos
+de 2013 e 2015 e nomes técnicos nas edições posteriores exigem regras
+específicas. Esses exemplos são documentados no TCC e no apêndice de
+harmonização; a conferência direta do código por edição será completada na
+matriz de evidências.
+
+Uma decisão relevante de integração foi não reconstruir o agregado estadual
+oficial do SAEB 2023 a partir de médias escolares ponderadas pelo número de
+presentes. A auditoria do projeto registra zero coincidências em 108
+comparações arredondadas a duas casas decimais. O pipeline preserva o agregado
+oficial para a fato correspondente. Esse resultado não demonstra a causa das
+diferenças nem invalida os dados escolares; delimita a população estatística
+que o pipeline afirma representar.
+
+\subsection{Grão e modelo dimensional}
+
+O modelo documentado define uma observação de Rendimento por ano, UF, etapa e
+indicador; uma observação de TDI por ano, UF e etapa; uma observação de IDEB
+por ano, UF e etapa; uma observação de SAEB por ano, UF, etapa e disciplina; e
+uma linha por registro selecionado na fato PND. A última granularidade não
+equivale a uma pessoa única. As dimensões compartilhadas incluem tempo, UF e
+etapa; área e município qualificam a PND. As médias exibidas pelo painel são
+não ponderadas salvo quando explicitamente documentadas.
+
+\section{Resultados documentados}
+
+\begin{table}[htbp]
+\centering
+\caption{Inventário reportado para a versão técnica examinada.}
+\label{tab:inventario}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Item & Evidência documentada \\
+\midrule
+Insumos oficiais Raw & 54 arquivos no manifesto \\
+Etapas do comando \texttt{full} & 35 (12 Bronze, 10 Silver e 13 Gold) \\
+Saídas Parquet & 48 Bronze, 5 Silver e 10 Gold; total 63 \\
+Fatos históricas & 5.130 observações em quatro fatos \\
+Modelo Gold & cinco fatos e cinco dimensões \\
+Cobertura histórica & 2007--2023, 27 UFs e duas etapas, com periodicidades próprias \\
+\bottomrule
+\end{tabularx}
+\legend{Fonte: README, documentação técnica e evidências pós-banca; os
+contadores de arquivos/linhas ainda aguardam auditoria vinculada à revisão
+científica escolhida.}
+\end{table}
+
+As contagens da tabela descrevem o escopo do caso, não uma medida de
+desempenho comparativa entre arquiteturas. A cardinalidade das fatos depende
+do indicador e do número de medidas por unidade de observação. O projeto
+também registra 759.140 linhas analíticas da PND 2025, população que não deve
+ser adicionada às séries escolares. A disponibilidade de evidências de
+reprodução histórica não substitui a execução local: os insumos brutos não
+estão presentes nesta cópia de trabalho.
+
+\section{Discussão}
+
+O caso mostra que a harmonização não se reduz a renomear colunas. As regras
+dependem de posição, edição, categoria, rede e granularidade da fonte. A
+preservação de identificadores de origem na Silver permite inspecionar
+transformações sem projetar todos os metadados de auditoria na camada de
+consumo. A decisão de conservar um agregado oficial quando a reconstrução a
+partir de outra granularidade diverge também explicita que duas estatísticas
+derivadas de populações distintas não são intercambiáveis.
+
+Em relação aos trabalhos correlatos, o foco do artigo é a integração
+histórica nacional e o encadeamento explícito entre origem, transformação e
+modelo dimensional. A validade dessa distinção deverá ser reavaliada após a
+busca estruturada e a leitura integral de novas pesquisas. Não há evidência
+para afirmar que a arquitetura seja inédita, superior ou diretamente
+reutilizável sem adaptação em outros domínios.
+
+\section{Limitações e ameaças à validade}
+
+O estudo depende de documentação e resultados produzidos pelo próprio
+projeto; não houve avaliação independente por terceiros. A cobertura
+territorial agregada oculta diferenças internas a cada UF. A composição da
+rede pública e a cobertura do SAEB variam por edição, incluindo a ressalva de
+2007 e 2009. A validação de estrutura e a identidade de arquivos não garantem
+a correção semântica de todas as fontes oficiais. Além disso, os dados Raw e
+Gold necessários à reexecução não estão disponíveis nesta cópia do
+repositório, e a matriz de inspeção direta de todos os scripts ainda precisa
+ser concluída.
+
+\section{Considerações finais}
+
+O artigo apresenta uma arquitetura em camadas que separa preservação de
+insumos, ingestão, harmonização e consumo dimensional, com mapeamentos por
+edição e grãos declarados. As evidências documentadas indicam que o pipeline
+integra fontes com layouts heterogêneos e mantém séries analíticas
+especificadas, sem tratar diferenças entre níveis de agregação como
+equivalência automática. A contribuição científica final dependerá da
+verificação independente da literatura, do vínculo de cada resultado a um
+commit de referência e da auditoria direta dos transformadores.
+
+\section*{Disponibilidade de dados e código}
+
+Código e documentação: \url{https://github.com/miltonRafa/portfolio-pipeline-dados-educacionais}.
+Commit científico: [PENDENTE]. Release: [PENDENTE]. DOI: [PENDENTE].
+Referência institucional do TCC: [PENDENTE].
+
+\bibliographystyle{abntex2-alf}
+\bibliography{referencias}
+\end{document}

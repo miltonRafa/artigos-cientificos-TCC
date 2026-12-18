@@ -1,0 +1,8 @@
+afirmacao,valor_ou_resultado,arquivo_de_origem,modulo_ou_secao,pagina_tcc,evidencia_execucao,metodo_verificacao,status
+Versão final do TCC,PDF de 111 páginas,"https://github.com/miltonRafa/portfolio-pipeline-dados-educacionais/blob/main/output/pdf/Template_TCC_UEMG_pos_banca_final.pdf","PDFInfo e capítulos", "111 páginas no arquivo", "Extração pdftotext local", "pdfinfo e extração de texto",Verificado
+Raw,54 insumos,"README.md; docs/fontes_dados.csv","manifesto Raw", "Metodologia/inventário", "Manifesto e hashes versionados", "Contagem de inventário; rechecagem estrita pendente",Documentado
+Etapas full,35,"src/pipeline.py","pipeline full", "Metodologia: testes e automação", "python3.12 src/pipeline.py --list", "Listagem executada nesta branch",Verificado
+Parquets,48 Bronze; 5 Silver; 10 Gold,"README.md; docs/evidencias_pos_banca/reproducao_parquets.json","camadas","Resultados técnicos", "Relatório e hashes históricos", "Reexecução indisponível sem Raw",Documentado
+Observações históricas,5130,"README.md; tcc/capitulos/resultados.tex","quatro fatos históricas", "Resultados técnicos", "Registros do TCC", "Gold ausente nesta cópia",Documentado
+SAEB 2023 agregado,0/108 comparações coincidem a 2 casas,"docs/evidencias_pos_banca/recalculos_gold_saeb_pnd.md","auditoria SAEB","Resultados técnicos", "Recálculo registrado", "Dados originais não reexecutados nesta branch",Documentado
+Modelo dimensional,cinco fatos e cinco dimensões,"tcc/capitulos/desenvolvimento.tex; src/gold","modelagem e validadores","Metodologia/modelagem", "DAX/PBIX e docs", "Inspeção documental e código ainda pendente por fato",Parcial

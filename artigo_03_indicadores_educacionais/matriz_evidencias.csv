@@ -1,0 +1,8 @@
+afirmacao,valor_ou_resultado,fonte,metodo,status,limite
+Recorte histórico,2007-2023; 27 UFs; rede pública; anos iniciais/finais,"TCC definitivo; README.md",Documentação do escopo,Documentado,"Cobertura e composição variam por fonte/edição"
+TDI Anos Iniciais em 2007,27.3%,"TCC definitivo, cap. resultados",Média estadual aritmética do recorte,Reportado; não reexecutado,"Não é taxa nacional ponderada"
+TDI Anos Iniciais em 2023,9.9%,"TCC definitivo, cap. resultados",Média estadual aritmética do recorte,Reportado; não reexecutado,"Não é taxa nacional ponderada"
+Diferença documentada da TDI,-17.4 pontos percentuais,"TCC definitivo, cap. resultados",Diferença entre valores do recorte,Reportado; não reexecutado,"Não caracteriza causa ou trajetória intermediária"
+Mediana das médias estaduais TDI Anos Iniciais,18.7%,"Relatório técnico pós-banca; TCC definitivo",Mediana de 27 médias estaduais no período,Reportado; não reexecutado,"Estatística de médias estaduais"
+Amplitude das médias estaduais TDI Anos Iniciais,23.1 p.p. (4.9%-28.0%),"TCC definitivo, cap. resultados",Máximo menos mínimo entre médias estaduais,Reportado; não reexecutado,"Não descreve desigualdades individuais"
+Análises novas reproduzidas nesta branch,Nenhuma,"data/raw e data/gold ausentes; dependências Python incompletas",Sem execução independente,Pendente,"Requer obter dados e ambiente de referência"
