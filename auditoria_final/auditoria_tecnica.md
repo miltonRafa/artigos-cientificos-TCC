@@ -50,3 +50,15 @@ Em 19/12/2026, em diretório temporário separado da publicação Gold, foram us
 Em `src/silver/saeb/`, `transformar_saeb.py` e `validar_silver_saeb.py` confirmaram 972 registros, sem ausências, com 27 UFs, duas etapas e duas disciplinas em nove edições. O validador comparou valores e proveniência com a Bronze. As colunas físicas observadas foram 7–10 em 2007/2009, 10–11 em 2011, 5–8 em 2013/2015, 6–9 em 2017, 8–11 em 2019/2021 e 10, 11, 14 e 15 em 2023. Em 2011 a posição decorre da busca por nome. Em 2013/2015 a função usa posições explícitas. A regra de zero de 2015 foi verificada no código e pelo validador. Isso não indica ocorrência de zero no agregado selecionado.
 
 O pandas emitiu avisos sobre a futura retirada do leitor pyxlsb e a mudança do leitor padrão de XLSX. Os seis comandos concluíram com sucesso na configuração registrada. Mantiveram-se as versões do ambiente científico. O reteste é local e separado da execução integral citada.
+
+## Ensaios e reexecução complementar
+
+O [roteiro do experimento](REPRODUZIR_ANALISES.md) registra a reexecução em dois diretórios temporários, o confronto de onze pares de hashes e a aplicação das funções de validação da Silver. O checkout local do pipeline estava em `b370b85`. O comando `git diff 87dfd0b -- src requirements.lock` não mostrou diferenças nos módulos e no arquivo de versões. As entradas do SAEB correspondem ao manifesto da publicação `90d5f19b`. O módulo de comparação usa a aba Estados do arquivo oficial e a Bronze escolar. Os avisos de leitura das planilhas descritos acima também ocorreram no reteste.
+
+Na simulação, o último cenário altera uma referência já construída em memória. O teste verifica a dependência do confronto em relação a essa referência. Nenhum dado de origem ou arquivo de publicação foi substituído. A tabela de resultados mantém os 72 casos de controle separados dos 216 casos de alteração apenas na Silver e dos 36 de alteração conjunta.
+
+## Extensão posterior à revisão de referência
+
+O [relatório do Artigo 2](../artigo_02_qualidade_reprodutibilidade/relatorio_auditoria.md) discrimina as duas rodadas, a publicação impedida e a comparação de 63 pares de arquivos. O módulo `src/referencia_raw_saeb.py` foi adicionado ao pipeline local após a avaliação da revisão original. A extensão adicionou seis testes de software e incorporou o confronto com a Raw aos dois validadores existentes do SAEB. A execução integral `b2fda528` e a publicação local `90d5f19b` compartilham o manifesto SHA-256 `c11e5f03c892ed00224c2cf3b1f6eb74193901e68405ad2a089fe37b6b833f96`. O aplicativo distribuído não foi atualizado.
+
+O [arquivo de alterações](reforco_saeb.patch) foi aplicado em uma extração temporária de `87dfd0b`. Conferiram-se os conteúdos dos 99 arquivos Python em `src` e dos 13 em `tests` com a árvore de trabalho avaliada, normalizando os finais de linha. O ensaio de bloqueio é executado separadamente da suíte e usa dados descartáveis.

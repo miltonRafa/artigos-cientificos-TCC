@@ -1,0 +1,217 @@
+ano,etapa,disciplina,uf,par,caso,anterior,com_raw,mensagem
+2007,ANOS_FINAIS,LP,AC,,original,aceito,aceito,
+2007,ANOS_FINAIS,LP,AC,,ordem,aceito,aceito,
+2007,ANOS_FINAIS,LP,AC,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2007, 'AC', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=224.8, Raw=223.8 em MEDIA_UF_2007.xlsx, aba MEDIA_ESTADOS, linha 20, col_009."
+2007,ANOS_FINAIS,LP,AC,AL,siglas,aceito,rejeitado,"SAEB Silver (2007, 'AL', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=223.8, Raw=209.88 em MEDIA_UF_2007.xlsx, aba MEDIA_ESTADOS, linha 140, col_009."
+2007,ANOS_FINAIS,LP,AC,,coluna,aceito,rejeitado,"SAEB Silver (2007, 'AC', 'ANOS_FINAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_010', Raw='col_009' em MEDIA_UF_2007.xlsx, aba MEDIA_ESTADOS, linha 20, col_009."
+2007,ANOS_FINAIS,LP,AC,,linha,aceito,rejeitado,"SAEB Silver (2007, 'AC', 'ANOS_FINAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=21, Raw=20 em MEDIA_UF_2007.xlsx, aba MEDIA_ESTADOS, linha 20, col_009."
+2007,ANOS_FINAIS,MT,AL,,original,aceito,aceito,
+2007,ANOS_FINAIS,MT,AL,,ordem,aceito,aceito,
+2007,ANOS_FINAIS,MT,AL,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2007, 'AL', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=222.0, Raw=221.0 em MEDIA_UF_2007.xlsx, aba MEDIA_ESTADOS, linha 140, col_010."
+2007,ANOS_FINAIS,MT,AL,AC,siglas,aceito,rejeitado,"SAEB Silver (2007, 'AL', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=232.48, Raw=221.0 em MEDIA_UF_2007.xlsx, aba MEDIA_ESTADOS, linha 140, col_010."
+2007,ANOS_FINAIS,MT,AL,,coluna,aceito,rejeitado,"SAEB Silver (2007, 'AL', 'ANOS_FINAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_009', Raw='col_010' em MEDIA_UF_2007.xlsx, aba MEDIA_ESTADOS, linha 140, col_010."
+2007,ANOS_FINAIS,MT,AL,,linha,aceito,rejeitado,"SAEB Silver (2007, 'AL', 'ANOS_FINAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=141, Raw=140 em MEDIA_UF_2007.xlsx, aba MEDIA_ESTADOS, linha 140, col_010."
+2007,ANOS_INICIAIS,LP,AM,,original,aceito,aceito,
+2007,ANOS_INICIAIS,LP,AM,,ordem,aceito,aceito,
+2007,ANOS_INICIAIS,LP,AM,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2007, 'AM', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=164.21, Raw=163.21 em MEDIA_UF_2007.xlsx, aba MEDIA_ESTADOS, linha 30, col_007."
+2007,ANOS_INICIAIS,LP,AM,AC,siglas,aceito,rejeitado,"SAEB Silver (2007, 'AM', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=170.3, Raw=163.21 em MEDIA_UF_2007.xlsx, aba MEDIA_ESTADOS, linha 30, col_007."
+2007,ANOS_INICIAIS,LP,AM,,coluna,aceito,rejeitado,"SAEB Silver (2007, 'AM', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_008', Raw='col_007' em MEDIA_UF_2007.xlsx, aba MEDIA_ESTADOS, linha 30, col_007."
+2007,ANOS_INICIAIS,LP,AM,,linha,aceito,rejeitado,"SAEB Silver (2007, 'AM', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=31, Raw=30 em MEDIA_UF_2007.xlsx, aba MEDIA_ESTADOS, linha 30, col_007."
+2007,ANOS_INICIAIS,MT,AP,,original,aceito,aceito,
+2007,ANOS_INICIAIS,MT,AP,,ordem,aceito,aceito,
+2007,ANOS_INICIAIS,MT,AP,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2007, 'AP', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=172.14, Raw=171.14 em MEDIA_UF_2007.xlsx, aba MEDIA_ESTADOS, linha 60, col_008."
+2007,ANOS_INICIAIS,MT,AP,AC,siglas,aceito,rejeitado,"SAEB Silver (2007, 'AP', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=181.67, Raw=171.14 em MEDIA_UF_2007.xlsx, aba MEDIA_ESTADOS, linha 60, col_008."
+2007,ANOS_INICIAIS,MT,AP,,coluna,aceito,rejeitado,"SAEB Silver (2007, 'AP', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_007', Raw='col_008' em MEDIA_UF_2007.xlsx, aba MEDIA_ESTADOS, linha 60, col_008."
+2007,ANOS_INICIAIS,MT,AP,,linha,aceito,rejeitado,"SAEB Silver (2007, 'AP', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=61, Raw=60 em MEDIA_UF_2007.xlsx, aba MEDIA_ESTADOS, linha 60, col_008."
+2009,ANOS_FINAIS,LP,BA,,original,aceito,aceito,
+2009,ANOS_FINAIS,LP,BA,,ordem,aceito,aceito,
+2009,ANOS_FINAIS,LP,BA,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2009, 'BA', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=221.6, Raw=220.6 em MEDIA_UF_2009.xlsx, aba MEDIA_ESTADOS, linha 160, col_009."
+2009,ANOS_FINAIS,LP,BA,AC,siglas,aceito,rejeitado,"SAEB Silver (2009, 'BA', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=233.23, Raw=220.6 em MEDIA_UF_2009.xlsx, aba MEDIA_ESTADOS, linha 160, col_009."
+2009,ANOS_FINAIS,LP,BA,,coluna,aceito,rejeitado,"SAEB Silver (2009, 'BA', 'ANOS_FINAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_010', Raw='col_009' em MEDIA_UF_2009.xlsx, aba MEDIA_ESTADOS, linha 160, col_009."
+2009,ANOS_FINAIS,LP,BA,,linha,aceito,rejeitado,"SAEB Silver (2009, 'BA', 'ANOS_FINAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=161, Raw=160 em MEDIA_UF_2009.xlsx, aba MEDIA_ESTADOS, linha 160, col_009."
+2009,ANOS_FINAIS,MT,CE,,original,aceito,aceito,
+2009,ANOS_FINAIS,MT,CE,,ordem,aceito,aceito,
+2009,ANOS_FINAIS,MT,CE,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2009, 'CE', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=229.32, Raw=228.32 em MEDIA_UF_2009.xlsx, aba MEDIA_ESTADOS, linha 100, col_010."
+2009,ANOS_FINAIS,MT,CE,AC,siglas,aceito,rejeitado,"SAEB Silver (2009, 'CE', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=233.29, Raw=228.32 em MEDIA_UF_2009.xlsx, aba MEDIA_ESTADOS, linha 100, col_010."
+2009,ANOS_FINAIS,MT,CE,,coluna,aceito,rejeitado,"SAEB Silver (2009, 'CE', 'ANOS_FINAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_009', Raw='col_010' em MEDIA_UF_2009.xlsx, aba MEDIA_ESTADOS, linha 100, col_010."
+2009,ANOS_FINAIS,MT,CE,,linha,aceito,rejeitado,"SAEB Silver (2009, 'CE', 'ANOS_FINAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=101, Raw=100 em MEDIA_UF_2009.xlsx, aba MEDIA_ESTADOS, linha 100, col_010."
+2009,ANOS_INICIAIS,LP,DF,,original,aceito,aceito,
+2009,ANOS_INICIAIS,LP,DF,,ordem,aceito,aceito,
+2009,ANOS_INICIAIS,LP,DF,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2009, 'DF', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=201.34, Raw=200.34 em MEDIA_UF_2009.xlsx, aba MEDIA_ESTADOS, linha 268, col_007."
+2009,ANOS_INICIAIS,LP,DF,AC,siglas,aceito,rejeitado,"SAEB Silver (2009, 'DF', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=180.21, Raw=200.34 em MEDIA_UF_2009.xlsx, aba MEDIA_ESTADOS, linha 268, col_007."
+2009,ANOS_INICIAIS,LP,DF,,coluna,aceito,rejeitado,"SAEB Silver (2009, 'DF', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_008', Raw='col_007' em MEDIA_UF_2009.xlsx, aba MEDIA_ESTADOS, linha 268, col_007."
+2009,ANOS_INICIAIS,LP,DF,,linha,aceito,rejeitado,"SAEB Silver (2009, 'DF', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=269, Raw=268 em MEDIA_UF_2009.xlsx, aba MEDIA_ESTADOS, linha 268, col_007."
+2009,ANOS_INICIAIS,MT,ES,,original,aceito,aceito,
+2009,ANOS_INICIAIS,MT,ES,,ordem,aceito,aceito,
+2009,ANOS_INICIAIS,MT,ES,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2009, 'ES', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=208.83, Raw=207.83 em MEDIA_UF_2009.xlsx, aba MEDIA_ESTADOS, linha 180, col_008."
+2009,ANOS_INICIAIS,MT,ES,AC,siglas,aceito,rejeitado,"SAEB Silver (2009, 'ES', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=194.03, Raw=207.83 em MEDIA_UF_2009.xlsx, aba MEDIA_ESTADOS, linha 180, col_008."
+2009,ANOS_INICIAIS,MT,ES,,coluna,aceito,rejeitado,"SAEB Silver (2009, 'ES', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_007', Raw='col_008' em MEDIA_UF_2009.xlsx, aba MEDIA_ESTADOS, linha 180, col_008."
+2009,ANOS_INICIAIS,MT,ES,,linha,aceito,rejeitado,"SAEB Silver (2009, 'ES', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=181, Raw=180 em MEDIA_UF_2009.xlsx, aba MEDIA_ESTADOS, linha 180, col_008."
+2011,ANOS_FINAIS,LP,GO,,original,aceito,aceito,
+2011,ANOS_FINAIS,LP,GO,,ordem,aceito,aceito,
+2011,ANOS_FINAIS,LP,GO,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2011, 'GO', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=239.39, Raw=238.39 em TS_RESULTADO_UF_2011.csv, aba None, linha 4188, col_010."
+2011,ANOS_FINAIS,LP,GO,AC,siglas,aceito,rejeitado,"SAEB Silver (2011, 'GO', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=232.01, Raw=238.39 em TS_RESULTADO_UF_2011.csv, aba None, linha 4188, col_010."
+2011,ANOS_FINAIS,LP,GO,,coluna,aceito,rejeitado,"SAEB Silver (2011, 'GO', 'ANOS_FINAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_011', Raw='col_010' em TS_RESULTADO_UF_2011.csv, aba None, linha 4188, col_010."
+2011,ANOS_FINAIS,LP,GO,,linha,aceito,rejeitado,"SAEB Silver (2011, 'GO', 'ANOS_FINAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=4189, Raw=4188 em TS_RESULTADO_UF_2011.csv, aba None, linha 4188, col_010."
+2011,ANOS_FINAIS,MT,MA,,original,aceito,aceito,
+2011,ANOS_FINAIS,MT,MA,,ordem,aceito,aceito,
+2011,ANOS_FINAIS,MT,MA,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2011, 'MA', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=220.03, Raw=219.03 em TS_RESULTADO_UF_2011.csv, aba None, linha 1272, col_011."
+2011,ANOS_FINAIS,MT,MA,AC,siglas,aceito,rejeitado,"SAEB Silver (2011, 'MA', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=237.33, Raw=219.03 em TS_RESULTADO_UF_2011.csv, aba None, linha 1272, col_011."
+2011,ANOS_FINAIS,MT,MA,,coluna,aceito,rejeitado,"SAEB Silver (2011, 'MA', 'ANOS_FINAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_010', Raw='col_011' em TS_RESULTADO_UF_2011.csv, aba None, linha 1272, col_011."
+2011,ANOS_FINAIS,MT,MA,,linha,aceito,rejeitado,"SAEB Silver (2011, 'MA', 'ANOS_FINAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=1273, Raw=1272 em TS_RESULTADO_UF_2011.csv, aba None, linha 1272, col_011."
+2011,ANOS_INICIAIS,LP,MG,,original,aceito,aceito,
+2011,ANOS_INICIAIS,LP,MG,,ordem,aceito,aceito,
+2011,ANOS_INICIAIS,LP,MG,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2011, 'MG', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=204.79, Raw=203.79 em TS_RESULTADO_UF_2011.csv, aba None, linha 2729, col_010."
+2011,ANOS_INICIAIS,LP,MG,AC,siglas,aceito,rejeitado,"SAEB Silver (2011, 'MG', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=182.24, Raw=203.79 em TS_RESULTADO_UF_2011.csv, aba None, linha 2729, col_010."
+2011,ANOS_INICIAIS,LP,MG,,coluna,aceito,rejeitado,"SAEB Silver (2011, 'MG', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_011', Raw='col_010' em TS_RESULTADO_UF_2011.csv, aba None, linha 2729, col_010."
+2011,ANOS_INICIAIS,LP,MG,,linha,aceito,rejeitado,"SAEB Silver (2011, 'MG', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=2730, Raw=2729 em TS_RESULTADO_UF_2011.csv, aba None, linha 2729, col_010."
+2011,ANOS_INICIAIS,MT,MS,,original,aceito,aceito,
+2011,ANOS_INICIAIS,MT,MS,,ordem,aceito,aceito,
+2011,ANOS_INICIAIS,MT,MS,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2011, 'MS', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=215.16, Raw=214.16 em TS_RESULTADO_UF_2011.csv, aba None, linha 3863, col_011."
+2011,ANOS_INICIAIS,MT,MS,AC,siglas,aceito,rejeitado,"SAEB Silver (2011, 'MS', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=196.81, Raw=214.16 em TS_RESULTADO_UF_2011.csv, aba None, linha 3863, col_011."
+2011,ANOS_INICIAIS,MT,MS,,coluna,aceito,rejeitado,"SAEB Silver (2011, 'MS', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_010', Raw='col_011' em TS_RESULTADO_UF_2011.csv, aba None, linha 3863, col_011."
+2011,ANOS_INICIAIS,MT,MS,,linha,aceito,rejeitado,"SAEB Silver (2011, 'MS', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=3864, Raw=3863 em TS_RESULTADO_UF_2011.csv, aba None, linha 3863, col_011."
+2013,ANOS_FINAIS,LP,MT,,original,aceito,aceito,
+2013,ANOS_FINAIS,LP,MT,,ordem,aceito,aceito,
+2013,ANOS_FINAIS,LP,MT,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2013, 'MT', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=232.33, Raw=231.33 em TS_UF_2013.xlsx, aba UF, linha 687, col_007."
+2013,ANOS_FINAIS,LP,MT,AC,siglas,aceito,rejeitado,"SAEB Silver (2013, 'MT', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=240.39, Raw=231.33 em TS_UF_2013.xlsx, aba UF, linha 687, col_007."
+2013,ANOS_FINAIS,LP,MT,,coluna,aceito,rejeitado,"SAEB Silver (2013, 'MT', 'ANOS_FINAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_008', Raw='col_007' em TS_UF_2013.xlsx, aba UF, linha 687, col_007."
+2013,ANOS_FINAIS,LP,MT,,linha,aceito,rejeitado,"SAEB Silver (2013, 'MT', 'ANOS_FINAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=688, Raw=687 em TS_UF_2013.xlsx, aba UF, linha 687, col_007."
+2013,ANOS_FINAIS,MT,PA,,original,aceito,aceito,
+2013,ANOS_FINAIS,MT,PA,,ordem,aceito,aceito,
+2013,ANOS_FINAIS,MT,PA,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2013, 'PA', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=228.16, Raw=227.16 em TS_UF_2013.xlsx, aba UF, linha 1002, col_008."
+2013,ANOS_FINAIS,MT,PA,AC,siglas,aceito,rejeitado,"SAEB Silver (2013, 'PA', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=239.14, Raw=227.16 em TS_UF_2013.xlsx, aba UF, linha 1002, col_008."
+2013,ANOS_FINAIS,MT,PA,,coluna,aceito,rejeitado,"SAEB Silver (2013, 'PA', 'ANOS_FINAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_007', Raw='col_008' em TS_UF_2013.xlsx, aba UF, linha 1002, col_008."
+2013,ANOS_FINAIS,MT,PA,,linha,aceito,rejeitado,"SAEB Silver (2013, 'PA', 'ANOS_FINAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=1003, Raw=1002 em TS_UF_2013.xlsx, aba UF, linha 1002, col_008."
+2013,ANOS_INICIAIS,LP,PB,,original,aceito,aceito,
+2013,ANOS_INICIAIS,LP,PB,,ordem,aceito,aceito,
+2013,ANOS_INICIAIS,LP,PB,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2013, 'PB', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=173.3, Raw=172.3 em TS_UF_2013.xlsx, aba UF, linha 939, col_005."
+2013,ANOS_INICIAIS,LP,PB,AC,siglas,aceito,rejeitado,"SAEB Silver (2013, 'PB', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=194.12, Raw=172.3 em TS_UF_2013.xlsx, aba UF, linha 939, col_005."
+2013,ANOS_INICIAIS,LP,PB,,coluna,aceito,rejeitado,"SAEB Silver (2013, 'PB', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_006', Raw='col_005' em TS_UF_2013.xlsx, aba UF, linha 939, col_005."
+2013,ANOS_INICIAIS,LP,PB,,linha,aceito,rejeitado,"SAEB Silver (2013, 'PB', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=940, Raw=939 em TS_UF_2013.xlsx, aba UF, linha 939, col_005."
+2013,ANOS_INICIAIS,MT,PE,,original,aceito,aceito,
+2013,ANOS_INICIAIS,MT,PE,,ordem,aceito,aceito,
+2013,ANOS_INICIAIS,MT,PE,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2013, 'PE', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=187.22, Raw=186.22 em TS_UF_2013.xlsx, aba UF, linha 1065, col_006."
+2013,ANOS_INICIAIS,MT,PE,AC,siglas,aceito,rejeitado,"SAEB Silver (2013, 'PE', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=206.57, Raw=186.22 em TS_UF_2013.xlsx, aba UF, linha 1065, col_006."
+2013,ANOS_INICIAIS,MT,PE,,coluna,aceito,rejeitado,"SAEB Silver (2013, 'PE', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_005', Raw='col_006' em TS_UF_2013.xlsx, aba UF, linha 1065, col_006."
+2013,ANOS_INICIAIS,MT,PE,,linha,aceito,rejeitado,"SAEB Silver (2013, 'PE', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=1066, Raw=1065 em TS_UF_2013.xlsx, aba UF, linha 1065, col_006."
+2015,ANOS_FINAIS,LP,PI,,original,aceito,aceito,
+2015,ANOS_FINAIS,LP,PI,,ordem,aceito,aceito,
+2015,ANOS_FINAIS,LP,PI,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2015, 'PI', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=237.17, Raw=236.17000000000002 em TS_UF_2015.xlsx, aba UFs, linha 560, col_007."
+2015,ANOS_FINAIS,LP,PI,AC,siglas,aceito,rejeitado,"SAEB Silver (2015, 'PI', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=244.69, Raw=236.17000000000002 em TS_UF_2015.xlsx, aba UFs, linha 560, col_007."
+2015,ANOS_FINAIS,LP,PI,,coluna,aceito,rejeitado,"SAEB Silver (2015, 'PI', 'ANOS_FINAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_008', Raw='col_007' em TS_UF_2015.xlsx, aba UFs, linha 560, col_007."
+2015,ANOS_FINAIS,LP,PI,,linha,aceito,rejeitado,"SAEB Silver (2015, 'PI', 'ANOS_FINAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=561, Raw=560 em TS_UF_2015.xlsx, aba UFs, linha 560, col_007."
+2015,ANOS_FINAIS,MT,PR,,original,aceito,aceito,
+2015,ANOS_FINAIS,MT,PR,,ordem,aceito,aceito,
+2015,ANOS_FINAIS,MT,PR,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2015, 'PR', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=255.55, Raw=254.55 em TS_UF_2015.xlsx, aba UFs, linha 1316, col_008."
+2015,ANOS_FINAIS,MT,PR,AC,siglas,aceito,rejeitado,"SAEB Silver (2015, 'PR', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=244.0, Raw=254.55 em TS_UF_2015.xlsx, aba UFs, linha 1316, col_008."
+2015,ANOS_FINAIS,MT,PR,,coluna,aceito,rejeitado,"SAEB Silver (2015, 'PR', 'ANOS_FINAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_007', Raw='col_008' em TS_UF_2015.xlsx, aba UFs, linha 1316, col_008."
+2015,ANOS_FINAIS,MT,PR,,linha,aceito,rejeitado,"SAEB Silver (2015, 'PR', 'ANOS_FINAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=1317, Raw=1316 em TS_UF_2015.xlsx, aba UFs, linha 1316, col_008."
+2015,ANOS_INICIAIS,LP,RJ,,original,aceito,aceito,
+2015,ANOS_INICIAIS,LP,RJ,,ordem,aceito,aceito,
+2015,ANOS_INICIAIS,LP,RJ,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2015, 'RJ', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=206.43, Raw=205.43 em TS_UF_2015.xlsx, aba UFs, linha 1190, col_005."
+2015,ANOS_INICIAIS,LP,RJ,AC,siglas,aceito,rejeitado,"SAEB Silver (2015, 'RJ', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=203.45, Raw=205.43 em TS_UF_2015.xlsx, aba UFs, linha 1190, col_005."
+2015,ANOS_INICIAIS,LP,RJ,,coluna,aceito,rejeitado,"SAEB Silver (2015, 'RJ', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_006', Raw='col_005' em TS_UF_2015.xlsx, aba UFs, linha 1190, col_005."
+2015,ANOS_INICIAIS,LP,RJ,,linha,aceito,rejeitado,"SAEB Silver (2015, 'RJ', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=1191, Raw=1190 em TS_UF_2015.xlsx, aba UFs, linha 1190, col_005."
+2015,ANOS_INICIAIS,MT,RN,,original,aceito,aceito,
+2015,ANOS_INICIAIS,MT,RN,,ordem,aceito,aceito,
+2015,ANOS_INICIAIS,MT,RN,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2015, 'RN', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=193.81, Raw=192.81 em TS_UF_2015.xlsx, aba UFs, linha 686, col_006."
+2015,ANOS_INICIAIS,MT,RN,AC,siglas,aceito,rejeitado,"SAEB Silver (2015, 'RN', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=215.51, Raw=192.81 em TS_UF_2015.xlsx, aba UFs, linha 686, col_006."
+2015,ANOS_INICIAIS,MT,RN,,coluna,aceito,rejeitado,"SAEB Silver (2015, 'RN', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_005', Raw='col_006' em TS_UF_2015.xlsx, aba UFs, linha 686, col_006."
+2015,ANOS_INICIAIS,MT,RN,,linha,aceito,rejeitado,"SAEB Silver (2015, 'RN', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=687, Raw=686 em TS_UF_2015.xlsx, aba UFs, linha 686, col_006."
+2017,ANOS_FINAIS,LP,RO,,original,aceito,aceito,
+2017,ANOS_FINAIS,LP,RO,,ordem,aceito,aceito,
+2017,ANOS_FINAIS,LP,RO,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2017, 'RO', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=259.61, Raw=258.61 em TS_UF_2017.xlsx, aba TS_UF, linha 52, col_008."
+2017,ANOS_FINAIS,LP,RO,AC,siglas,aceito,rejeitado,"SAEB Silver (2017, 'RO', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=251.81, Raw=258.61 em TS_UF_2017.xlsx, aba TS_UF, linha 52, col_008."
+2017,ANOS_FINAIS,LP,RO,,coluna,aceito,rejeitado,"SAEB Silver (2017, 'RO', 'ANOS_FINAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_009', Raw='col_008' em TS_UF_2017.xlsx, aba TS_UF, linha 52, col_008."
+2017,ANOS_FINAIS,LP,RO,,linha,aceito,rejeitado,"SAEB Silver (2017, 'RO', 'ANOS_FINAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=53, Raw=52 em TS_UF_2017.xlsx, aba TS_UF, linha 52, col_008."
+2017,ANOS_FINAIS,MT,RR,,original,aceito,aceito,
+2017,ANOS_FINAIS,MT,RR,,ordem,aceito,aceito,
+2017,ANOS_FINAIS,MT,RR,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2017, 'RR', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=237.02, Raw=236.02 em TS_UF_2017.xlsx, aba TS_UF, linha 241, col_009."
+2017,ANOS_FINAIS,MT,RR,AC,siglas,aceito,rejeitado,"SAEB Silver (2017, 'RR', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=248.35, Raw=236.02 em TS_UF_2017.xlsx, aba TS_UF, linha 241, col_009."
+2017,ANOS_FINAIS,MT,RR,,coluna,aceito,rejeitado,"SAEB Silver (2017, 'RR', 'ANOS_FINAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_008', Raw='col_009' em TS_UF_2017.xlsx, aba TS_UF, linha 241, col_009."
+2017,ANOS_FINAIS,MT,RR,,linha,aceito,rejeitado,"SAEB Silver (2017, 'RR', 'ANOS_FINAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=242, Raw=241 em TS_UF_2017.xlsx, aba TS_UF, linha 241, col_009."
+2017,ANOS_INICIAIS,LP,RS,,original,aceito,aceito,
+2017,ANOS_INICIAIS,LP,RS,,ordem,aceito,aceito,
+2017,ANOS_INICIAIS,LP,RS,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2017, 'RS', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=214.19, Raw=213.19 em TS_UF_2017.xlsx, aba TS_UF, linha 1438, col_006."
+2017,ANOS_INICIAIS,LP,RS,AC,siglas,aceito,rejeitado,"SAEB Silver (2017, 'RS', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=214.17, Raw=213.19 em TS_UF_2017.xlsx, aba TS_UF, linha 1438, col_006."
+2017,ANOS_INICIAIS,LP,RS,,coluna,aceito,rejeitado,"SAEB Silver (2017, 'RS', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_007', Raw='col_006' em TS_UF_2017.xlsx, aba TS_UF, linha 1438, col_006."
+2017,ANOS_INICIAIS,LP,RS,,linha,aceito,rejeitado,"SAEB Silver (2017, 'RS', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=1439, Raw=1438 em TS_UF_2017.xlsx, aba TS_UF, linha 1438, col_006."
+2017,ANOS_INICIAIS,MT,SC,,original,aceito,aceito,
+2017,ANOS_INICIAIS,MT,SC,,ordem,aceito,aceito,
+2017,ANOS_INICIAIS,MT,SC,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2017, 'SC', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=234.84, Raw=233.84 em TS_UF_2017.xlsx, aba TS_UF, linha 1375, col_007."
+2017,ANOS_INICIAIS,MT,SC,AC,siglas,aceito,rejeitado,"SAEB Silver (2017, 'SC', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=226.22, Raw=233.84 em TS_UF_2017.xlsx, aba TS_UF, linha 1375, col_007."
+2017,ANOS_INICIAIS,MT,SC,,coluna,aceito,rejeitado,"SAEB Silver (2017, 'SC', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_006', Raw='col_007' em TS_UF_2017.xlsx, aba TS_UF, linha 1375, col_007."
+2017,ANOS_INICIAIS,MT,SC,,linha,aceito,rejeitado,"SAEB Silver (2017, 'SC', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=1376, Raw=1375 em TS_UF_2017.xlsx, aba TS_UF, linha 1375, col_007."
+2019,ANOS_FINAIS,LP,SE,,original,aceito,aceito,
+2019,ANOS_FINAIS,LP,SE,,ordem,aceito,aceito,
+2019,ANOS_FINAIS,LP,SE,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2019, 'SE', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=241.99, Raw=240.99 em TS_UF_2019.xlsx, aba Estados, linha 868, col_010."
+2019,ANOS_FINAIS,LP,SE,AC,siglas,aceito,rejeitado,"SAEB Silver (2019, 'SE', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=253.09, Raw=240.99 em TS_UF_2019.xlsx, aba Estados, linha 868, col_010."
+2019,ANOS_FINAIS,LP,SE,,coluna,aceito,rejeitado,"SAEB Silver (2019, 'SE', 'ANOS_FINAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_011', Raw='col_010' em TS_UF_2019.xlsx, aba Estados, linha 868, col_010."
+2019,ANOS_FINAIS,LP,SE,,linha,aceito,rejeitado,"SAEB Silver (2019, 'SE', 'ANOS_FINAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=869, Raw=868 em TS_UF_2019.xlsx, aba Estados, linha 868, col_010."
+2019,ANOS_FINAIS,MT,SP,,original,aceito,aceito,
+2019,ANOS_FINAIS,MT,SP,,ordem,aceito,aceito,
+2019,ANOS_FINAIS,MT,SP,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2019, 'SP', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=263.52, Raw=262.52 em TS_UF_2019.xlsx, aba Estados, linha 1150, col_011."
+2019,ANOS_FINAIS,MT,SP,AC,siglas,aceito,rejeitado,"SAEB Silver (2019, 'SP', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=254.01, Raw=262.52 em TS_UF_2019.xlsx, aba Estados, linha 1150, col_011."
+2019,ANOS_FINAIS,MT,SP,,coluna,aceito,rejeitado,"SAEB Silver (2019, 'SP', 'ANOS_FINAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_010', Raw='col_011' em TS_UF_2019.xlsx, aba Estados, linha 1150, col_011."
+2019,ANOS_FINAIS,MT,SP,,linha,aceito,rejeitado,"SAEB Silver (2019, 'SP', 'ANOS_FINAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=1151, Raw=1150 em TS_UF_2019.xlsx, aba Estados, linha 1150, col_011."
+2019,ANOS_INICIAIS,LP,TO,,original,aceito,aceito,
+2019,ANOS_INICIAIS,LP,TO,,ordem,aceito,aceito,
+2019,ANOS_INICIAIS,LP,TO,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2019, 'TO', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=201.16, Raw=200.16 em TS_UF_2019.xlsx, aba Estados, linha 407, col_008."
+2019,ANOS_INICIAIS,LP,TO,AC,siglas,aceito,rejeitado,"SAEB Silver (2019, 'TO', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=211.92, Raw=200.16 em TS_UF_2019.xlsx, aba Estados, linha 407, col_008."
+2019,ANOS_INICIAIS,LP,TO,,coluna,aceito,rejeitado,"SAEB Silver (2019, 'TO', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_009', Raw='col_008' em TS_UF_2019.xlsx, aba Estados, linha 407, col_008."
+2019,ANOS_INICIAIS,LP,TO,,linha,aceito,rejeitado,"SAEB Silver (2019, 'TO', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=408, Raw=407 em TS_UF_2019.xlsx, aba Estados, linha 407, col_008."
+2019,ANOS_INICIAIS,MT,AC,,original,aceito,aceito,
+2019,ANOS_INICIAIS,MT,AC,,ordem,aceito,aceito,
+2019,ANOS_INICIAIS,MT,AC,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2019, 'AC', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=227.81, Raw=226.81 em TS_UF_2019.xlsx, aba Estados, linha 108, col_009."
+2019,ANOS_INICIAIS,MT,AC,AL,siglas,aceito,rejeitado,"SAEB Silver (2019, 'AL', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=226.81, Raw=210.51 em TS_UF_2019.xlsx, aba Estados, linha 811, col_009."
+2019,ANOS_INICIAIS,MT,AC,,coluna,aceito,rejeitado,"SAEB Silver (2019, 'AC', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_008', Raw='col_009' em TS_UF_2019.xlsx, aba Estados, linha 108, col_009."
+2019,ANOS_INICIAIS,MT,AC,,linha,aceito,rejeitado,"SAEB Silver (2019, 'AC', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=109, Raw=108 em TS_UF_2019.xlsx, aba Estados, linha 108, col_009."
+2021,ANOS_FINAIS,LP,AL,,original,aceito,aceito,
+2021,ANOS_FINAIS,LP,AL,,ordem,aceito,aceito,
+2021,ANOS_FINAIS,LP,AL,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2021, 'AL', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=242.64, Raw=241.64000000000001 em TS_UF_2021.xlsx, aba Estados, linha 790, col_010."
+2021,ANOS_FINAIS,LP,AL,AC,siglas,aceito,rejeitado,"SAEB Silver (2021, 'AL', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=248.54, Raw=241.64000000000001 em TS_UF_2021.xlsx, aba Estados, linha 790, col_010."
+2021,ANOS_FINAIS,LP,AL,,coluna,aceito,rejeitado,"SAEB Silver (2021, 'AL', 'ANOS_FINAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_011', Raw='col_010' em TS_UF_2021.xlsx, aba Estados, linha 790, col_010."
+2021,ANOS_FINAIS,LP,AL,,linha,aceito,rejeitado,"SAEB Silver (2021, 'AL', 'ANOS_FINAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=791, Raw=790 em TS_UF_2021.xlsx, aba Estados, linha 790, col_010."
+2021,ANOS_FINAIS,MT,AM,,original,aceito,aceito,
+2021,ANOS_FINAIS,MT,AM,,ordem,aceito,aceito,
+2021,ANOS_FINAIS,MT,AM,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2021, 'AM', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=240.43, Raw=239.43 em TS_UF_2021.xlsx, aba Estados, linha 161, col_011."
+2021,ANOS_FINAIS,MT,AM,AC,siglas,aceito,rejeitado,"SAEB Silver (2021, 'AM', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=244.82, Raw=239.43 em TS_UF_2021.xlsx, aba Estados, linha 161, col_011."
+2021,ANOS_FINAIS,MT,AM,,coluna,aceito,rejeitado,"SAEB Silver (2021, 'AM', 'ANOS_FINAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_010', Raw='col_011' em TS_UF_2021.xlsx, aba Estados, linha 161, col_011."
+2021,ANOS_FINAIS,MT,AM,,linha,aceito,rejeitado,"SAEB Silver (2021, 'AM', 'ANOS_FINAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=162, Raw=161 em TS_UF_2021.xlsx, aba Estados, linha 161, col_011."
+2021,ANOS_INICIAIS,LP,AP,,original,aceito,aceito,
+2021,ANOS_INICIAIS,LP,AP,,ordem,aceito,aceito,
+2021,ANOS_INICIAIS,LP,AP,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2021, 'AP', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=183.78, Raw=182.78 em TS_UF_2021.xlsx, aba Estados, linha 330, col_008."
+2021,ANOS_INICIAIS,LP,AP,AC,siglas,aceito,rejeitado,"SAEB Silver (2021, 'AP', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=197.65, Raw=182.78 em TS_UF_2021.xlsx, aba Estados, linha 330, col_008."
+2021,ANOS_INICIAIS,LP,AP,,coluna,aceito,rejeitado,"SAEB Silver (2021, 'AP', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_009', Raw='col_008' em TS_UF_2021.xlsx, aba Estados, linha 330, col_008."
+2021,ANOS_INICIAIS,LP,AP,,linha,aceito,rejeitado,"SAEB Silver (2021, 'AP', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=331, Raw=330 em TS_UF_2021.xlsx, aba Estados, linha 330, col_008."
+2021,ANOS_INICIAIS,MT,BA,,original,aceito,aceito,
+2021,ANOS_INICIAIS,MT,BA,,ordem,aceito,aceito,
+2021,ANOS_INICIAIS,MT,BA,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2021, 'BA', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=193.93, Raw=192.93 em TS_UF_2021.xlsx, aba Estados, linha 902, col_009."
+2021,ANOS_INICIAIS,MT,BA,AC,siglas,aceito,rejeitado,"SAEB Silver (2021, 'BA', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=204.33, Raw=192.93 em TS_UF_2021.xlsx, aba Estados, linha 902, col_009."
+2021,ANOS_INICIAIS,MT,BA,,coluna,aceito,rejeitado,"SAEB Silver (2021, 'BA', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_008', Raw='col_009' em TS_UF_2021.xlsx, aba Estados, linha 902, col_009."
+2021,ANOS_INICIAIS,MT,BA,,linha,aceito,rejeitado,"SAEB Silver (2021, 'BA', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=903, Raw=902 em TS_UF_2021.xlsx, aba Estados, linha 902, col_009."
+2023,ANOS_FINAIS,LP,CE,,original,aceito,aceito,
+2023,ANOS_FINAIS,LP,CE,,ordem,aceito,aceito,
+2023,ANOS_FINAIS,LP,CE,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2023, 'CE', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=266.44, Raw=265.44 em Resultados_Saeb_2023_Brasil_Estados_Municipios.xlsb, aba Estados, linha 343, col_014."
+2023,ANOS_FINAIS,LP,CE,AC,siglas,aceito,rejeitado,"SAEB Silver (2023, 'CE', 'ANOS_FINAIS', 'PUBLICA', 'LP'): PROFICIENCIA=251.93, Raw=265.44 em Resultados_Saeb_2023_Brasil_Estados_Municipios.xlsb, aba Estados, linha 343, col_014."
+2023,ANOS_FINAIS,LP,CE,,coluna,aceito,rejeitado,"SAEB Silver (2023, 'CE', 'ANOS_FINAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_015', Raw='col_014' em Resultados_Saeb_2023_Brasil_Estados_Municipios.xlsb, aba Estados, linha 343, col_014."
+2023,ANOS_FINAIS,LP,CE,,linha,aceito,rejeitado,"SAEB Silver (2023, 'CE', 'ANOS_FINAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=344, Raw=343 em Resultados_Saeb_2023_Brasil_Estados_Municipios.xlsb, aba Estados, linha 343, col_014."
+2023,ANOS_FINAIS,MT,DF,,original,aceito,aceito,
+2023,ANOS_FINAIS,MT,DF,,ordem,aceito,aceito,
+2023,ANOS_FINAIS,MT,DF,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2023, 'DF', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=247.55, Raw=246.55 em Resultados_Saeb_2023_Brasil_Estados_Municipios.xlsb, aba Estados, linha 381, col_015."
+2023,ANOS_FINAIS,MT,DF,AC,siglas,aceito,rejeitado,"SAEB Silver (2023, 'DF', 'ANOS_FINAIS', 'PUBLICA', 'MT'): PROFICIENCIA=246.69, Raw=246.55 em Resultados_Saeb_2023_Brasil_Estados_Municipios.xlsb, aba Estados, linha 381, col_015."
+2023,ANOS_FINAIS,MT,DF,,coluna,aceito,rejeitado,"SAEB Silver (2023, 'DF', 'ANOS_FINAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_014', Raw='col_015' em Resultados_Saeb_2023_Brasil_Estados_Municipios.xlsb, aba Estados, linha 381, col_015."
+2023,ANOS_FINAIS,MT,DF,,linha,aceito,rejeitado,"SAEB Silver (2023, 'DF', 'ANOS_FINAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=382, Raw=381 em Resultados_Saeb_2023_Brasil_Estados_Municipios.xlsb, aba Estados, linha 381, col_015."
+2023,ANOS_INICIAIS,LP,ES,,original,aceito,aceito,
+2023,ANOS_INICIAIS,LP,ES,,ordem,aceito,aceito,
+2023,ANOS_INICIAIS,LP,ES,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2023, 'ES', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=218.04, Raw=217.04 em Resultados_Saeb_2023_Brasil_Estados_Municipios.xlsb, aba Estados, linha 433, col_010."
+2023,ANOS_INICIAIS,LP,ES,AC,siglas,aceito,rejeitado,"SAEB Silver (2023, 'ES', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): PROFICIENCIA=207.22, Raw=217.04 em Resultados_Saeb_2023_Brasil_Estados_Municipios.xlsb, aba Estados, linha 433, col_010."
+2023,ANOS_INICIAIS,LP,ES,,coluna,aceito,rejeitado,"SAEB Silver (2023, 'ES', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): COLUNA_ORIGEM='col_011', Raw='col_010' em Resultados_Saeb_2023_Brasil_Estados_Municipios.xlsb, aba Estados, linha 433, col_010."
+2023,ANOS_INICIAIS,LP,ES,,linha,aceito,rejeitado,"SAEB Silver (2023, 'ES', 'ANOS_INICIAIS', 'PUBLICA', 'LP'): LINHA_ORIGEM_BRONZE=434, Raw=433 em Resultados_Saeb_2023_Brasil_Estados_Municipios.xlsb, aba Estados, linha 433, col_010."
+2023,ANOS_INICIAIS,MT,GO,,original,aceito,aceito,
+2023,ANOS_INICIAIS,MT,GO,,ordem,aceito,aceito,
+2023,ANOS_INICIAIS,MT,GO,,referencia_alterada,aceito,rejeitado,"SAEB Silver (2023, 'GO', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=227.38, Raw=226.38 em Resultados_Saeb_2023_Brasil_Estados_Municipios.xlsb, aba Estados, linha 492, col_011."
+2023,ANOS_INICIAIS,MT,GO,AC,siglas,aceito,rejeitado,"SAEB Silver (2023, 'GO', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): PROFICIENCIA=216.22, Raw=226.38 em Resultados_Saeb_2023_Brasil_Estados_Municipios.xlsb, aba Estados, linha 492, col_011."
+2023,ANOS_INICIAIS,MT,GO,,coluna,aceito,rejeitado,"SAEB Silver (2023, 'GO', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): COLUNA_ORIGEM='col_010', Raw='col_011' em Resultados_Saeb_2023_Brasil_Estados_Municipios.xlsb, aba Estados, linha 492, col_011."
+2023,ANOS_INICIAIS,MT,GO,,linha,aceito,rejeitado,"SAEB Silver (2023, 'GO', 'ANOS_INICIAIS', 'PUBLICA', 'MT'): LINHA_ORIGEM_BRONZE=493, Raw=492 em Resultados_Saeb_2023_Brasil_Estados_Municipios.xlsb, aba Estados, linha 492, col_011."

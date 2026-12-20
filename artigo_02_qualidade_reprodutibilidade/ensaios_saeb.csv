@@ -1,0 +1,325 @@
+ano,etapa,disciplina,uf,par,caso,resultado,mensagem
+2007,ANOS_FINAIS,LP,AC,,original,aceito,
+2007,ANOS_FINAIS,LP,AC,,ordem,aceito,
+2007,ANOS_FINAIS,LP,AC,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2007,ANOS_FINAIS,LP,AC,AL,duplicata,estrutura,Há duplicidade no grão analítico.
+2007,ANOS_FINAIS,LP,AC,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2007,ANOS_FINAIS,LP,AC,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2007,ANOS_FINAIS,LP,AC,AL,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2007,ANOS_FINAIS,LP,AC,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2007,ANOS_FINAIS,LP,AC,,referencia_alterada,aceito,
+2007,ANOS_FINAIS,MT,AL,,original,aceito,
+2007,ANOS_FINAIS,MT,AL,,ordem,aceito,
+2007,ANOS_FINAIS,MT,AL,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2007,ANOS_FINAIS,MT,AL,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2007,ANOS_FINAIS,MT,AL,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2007,ANOS_FINAIS,MT,AL,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2007,ANOS_FINAIS,MT,AL,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2007,ANOS_FINAIS,MT,AL,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2007,ANOS_FINAIS,MT,AL,,referencia_alterada,aceito,
+2007,ANOS_INICIAIS,LP,AM,,original,aceito,
+2007,ANOS_INICIAIS,LP,AM,,ordem,aceito,
+2007,ANOS_INICIAIS,LP,AM,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2007,ANOS_INICIAIS,LP,AM,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2007,ANOS_INICIAIS,LP,AM,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2007,ANOS_INICIAIS,LP,AM,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2007,ANOS_INICIAIS,LP,AM,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2007,ANOS_INICIAIS,LP,AM,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2007,ANOS_INICIAIS,LP,AM,,referencia_alterada,aceito,
+2007,ANOS_INICIAIS,MT,AP,,original,aceito,
+2007,ANOS_INICIAIS,MT,AP,,ordem,aceito,
+2007,ANOS_INICIAIS,MT,AP,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2007,ANOS_INICIAIS,MT,AP,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2007,ANOS_INICIAIS,MT,AP,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2007,ANOS_INICIAIS,MT,AP,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2007,ANOS_INICIAIS,MT,AP,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2007,ANOS_INICIAIS,MT,AP,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2007,ANOS_INICIAIS,MT,AP,,referencia_alterada,aceito,
+2009,ANOS_FINAIS,LP,BA,,original,aceito,
+2009,ANOS_FINAIS,LP,BA,,ordem,aceito,
+2009,ANOS_FINAIS,LP,BA,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2009,ANOS_FINAIS,LP,BA,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2009,ANOS_FINAIS,LP,BA,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2009,ANOS_FINAIS,LP,BA,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2009,ANOS_FINAIS,LP,BA,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2009,ANOS_FINAIS,LP,BA,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2009,ANOS_FINAIS,LP,BA,,referencia_alterada,aceito,
+2009,ANOS_FINAIS,MT,CE,,original,aceito,
+2009,ANOS_FINAIS,MT,CE,,ordem,aceito,
+2009,ANOS_FINAIS,MT,CE,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2009,ANOS_FINAIS,MT,CE,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2009,ANOS_FINAIS,MT,CE,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2009,ANOS_FINAIS,MT,CE,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2009,ANOS_FINAIS,MT,CE,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2009,ANOS_FINAIS,MT,CE,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2009,ANOS_FINAIS,MT,CE,,referencia_alterada,aceito,
+2009,ANOS_INICIAIS,LP,DF,,original,aceito,
+2009,ANOS_INICIAIS,LP,DF,,ordem,aceito,
+2009,ANOS_INICIAIS,LP,DF,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2009,ANOS_INICIAIS,LP,DF,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2009,ANOS_INICIAIS,LP,DF,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2009,ANOS_INICIAIS,LP,DF,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2009,ANOS_INICIAIS,LP,DF,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2009,ANOS_INICIAIS,LP,DF,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2009,ANOS_INICIAIS,LP,DF,,referencia_alterada,aceito,
+2009,ANOS_INICIAIS,MT,ES,,original,aceito,
+2009,ANOS_INICIAIS,MT,ES,,ordem,aceito,
+2009,ANOS_INICIAIS,MT,ES,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2009,ANOS_INICIAIS,MT,ES,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2009,ANOS_INICIAIS,MT,ES,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2009,ANOS_INICIAIS,MT,ES,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2009,ANOS_INICIAIS,MT,ES,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2009,ANOS_INICIAIS,MT,ES,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2009,ANOS_INICIAIS,MT,ES,,referencia_alterada,aceito,
+2011,ANOS_FINAIS,LP,GO,,original,aceito,
+2011,ANOS_FINAIS,LP,GO,,ordem,aceito,
+2011,ANOS_FINAIS,LP,GO,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2011,ANOS_FINAIS,LP,GO,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2011,ANOS_FINAIS,LP,GO,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2011,ANOS_FINAIS,LP,GO,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2011,ANOS_FINAIS,LP,GO,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2011,ANOS_FINAIS,LP,GO,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2011,ANOS_FINAIS,LP,GO,,referencia_alterada,aceito,
+2011,ANOS_FINAIS,MT,MA,,original,aceito,
+2011,ANOS_FINAIS,MT,MA,,ordem,aceito,
+2011,ANOS_FINAIS,MT,MA,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2011,ANOS_FINAIS,MT,MA,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2011,ANOS_FINAIS,MT,MA,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2011,ANOS_FINAIS,MT,MA,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2011,ANOS_FINAIS,MT,MA,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2011,ANOS_FINAIS,MT,MA,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2011,ANOS_FINAIS,MT,MA,,referencia_alterada,aceito,
+2011,ANOS_INICIAIS,LP,MG,,original,aceito,
+2011,ANOS_INICIAIS,LP,MG,,ordem,aceito,
+2011,ANOS_INICIAIS,LP,MG,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2011,ANOS_INICIAIS,LP,MG,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2011,ANOS_INICIAIS,LP,MG,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2011,ANOS_INICIAIS,LP,MG,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2011,ANOS_INICIAIS,LP,MG,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2011,ANOS_INICIAIS,LP,MG,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2011,ANOS_INICIAIS,LP,MG,,referencia_alterada,aceito,
+2011,ANOS_INICIAIS,MT,MS,,original,aceito,
+2011,ANOS_INICIAIS,MT,MS,,ordem,aceito,
+2011,ANOS_INICIAIS,MT,MS,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2011,ANOS_INICIAIS,MT,MS,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2011,ANOS_INICIAIS,MT,MS,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2011,ANOS_INICIAIS,MT,MS,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2011,ANOS_INICIAIS,MT,MS,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2011,ANOS_INICIAIS,MT,MS,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2011,ANOS_INICIAIS,MT,MS,,referencia_alterada,aceito,
+2013,ANOS_FINAIS,LP,MT,,original,aceito,
+2013,ANOS_FINAIS,LP,MT,,ordem,aceito,
+2013,ANOS_FINAIS,LP,MT,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2013,ANOS_FINAIS,LP,MT,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2013,ANOS_FINAIS,LP,MT,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2013,ANOS_FINAIS,LP,MT,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2013,ANOS_FINAIS,LP,MT,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2013,ANOS_FINAIS,LP,MT,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2013,ANOS_FINAIS,LP,MT,,referencia_alterada,aceito,
+2013,ANOS_FINAIS,MT,PA,,original,aceito,
+2013,ANOS_FINAIS,MT,PA,,ordem,aceito,
+2013,ANOS_FINAIS,MT,PA,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2013,ANOS_FINAIS,MT,PA,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2013,ANOS_FINAIS,MT,PA,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2013,ANOS_FINAIS,MT,PA,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2013,ANOS_FINAIS,MT,PA,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2013,ANOS_FINAIS,MT,PA,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2013,ANOS_FINAIS,MT,PA,,referencia_alterada,aceito,
+2013,ANOS_INICIAIS,LP,PB,,original,aceito,
+2013,ANOS_INICIAIS,LP,PB,,ordem,aceito,
+2013,ANOS_INICIAIS,LP,PB,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2013,ANOS_INICIAIS,LP,PB,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2013,ANOS_INICIAIS,LP,PB,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2013,ANOS_INICIAIS,LP,PB,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2013,ANOS_INICIAIS,LP,PB,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2013,ANOS_INICIAIS,LP,PB,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2013,ANOS_INICIAIS,LP,PB,,referencia_alterada,aceito,
+2013,ANOS_INICIAIS,MT,PE,,original,aceito,
+2013,ANOS_INICIAIS,MT,PE,,ordem,aceito,
+2013,ANOS_INICIAIS,MT,PE,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2013,ANOS_INICIAIS,MT,PE,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2013,ANOS_INICIAIS,MT,PE,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2013,ANOS_INICIAIS,MT,PE,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2013,ANOS_INICIAIS,MT,PE,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2013,ANOS_INICIAIS,MT,PE,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2013,ANOS_INICIAIS,MT,PE,,referencia_alterada,aceito,
+2015,ANOS_FINAIS,LP,PI,,original,aceito,
+2015,ANOS_FINAIS,LP,PI,,ordem,aceito,
+2015,ANOS_FINAIS,LP,PI,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2015,ANOS_FINAIS,LP,PI,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2015,ANOS_FINAIS,LP,PI,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2015,ANOS_FINAIS,LP,PI,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2015,ANOS_FINAIS,LP,PI,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2015,ANOS_FINAIS,LP,PI,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2015,ANOS_FINAIS,LP,PI,,referencia_alterada,aceito,
+2015,ANOS_FINAIS,MT,PR,,original,aceito,
+2015,ANOS_FINAIS,MT,PR,,ordem,aceito,
+2015,ANOS_FINAIS,MT,PR,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2015,ANOS_FINAIS,MT,PR,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2015,ANOS_FINAIS,MT,PR,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2015,ANOS_FINAIS,MT,PR,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2015,ANOS_FINAIS,MT,PR,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2015,ANOS_FINAIS,MT,PR,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2015,ANOS_FINAIS,MT,PR,,referencia_alterada,aceito,
+2015,ANOS_INICIAIS,LP,RJ,,original,aceito,
+2015,ANOS_INICIAIS,LP,RJ,,ordem,aceito,
+2015,ANOS_INICIAIS,LP,RJ,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2015,ANOS_INICIAIS,LP,RJ,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2015,ANOS_INICIAIS,LP,RJ,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2015,ANOS_INICIAIS,LP,RJ,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2015,ANOS_INICIAIS,LP,RJ,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2015,ANOS_INICIAIS,LP,RJ,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2015,ANOS_INICIAIS,LP,RJ,,referencia_alterada,aceito,
+2015,ANOS_INICIAIS,MT,RN,,original,aceito,
+2015,ANOS_INICIAIS,MT,RN,,ordem,aceito,
+2015,ANOS_INICIAIS,MT,RN,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2015,ANOS_INICIAIS,MT,RN,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2015,ANOS_INICIAIS,MT,RN,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2015,ANOS_INICIAIS,MT,RN,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2015,ANOS_INICIAIS,MT,RN,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2015,ANOS_INICIAIS,MT,RN,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2015,ANOS_INICIAIS,MT,RN,,referencia_alterada,aceito,
+2017,ANOS_FINAIS,LP,RO,,original,aceito,
+2017,ANOS_FINAIS,LP,RO,,ordem,aceito,
+2017,ANOS_FINAIS,LP,RO,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2017,ANOS_FINAIS,LP,RO,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2017,ANOS_FINAIS,LP,RO,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2017,ANOS_FINAIS,LP,RO,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2017,ANOS_FINAIS,LP,RO,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2017,ANOS_FINAIS,LP,RO,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2017,ANOS_FINAIS,LP,RO,,referencia_alterada,aceito,
+2017,ANOS_FINAIS,MT,RR,,original,aceito,
+2017,ANOS_FINAIS,MT,RR,,ordem,aceito,
+2017,ANOS_FINAIS,MT,RR,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2017,ANOS_FINAIS,MT,RR,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2017,ANOS_FINAIS,MT,RR,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2017,ANOS_FINAIS,MT,RR,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2017,ANOS_FINAIS,MT,RR,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2017,ANOS_FINAIS,MT,RR,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2017,ANOS_FINAIS,MT,RR,,referencia_alterada,aceito,
+2017,ANOS_INICIAIS,LP,RS,,original,aceito,
+2017,ANOS_INICIAIS,LP,RS,,ordem,aceito,
+2017,ANOS_INICIAIS,LP,RS,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2017,ANOS_INICIAIS,LP,RS,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2017,ANOS_INICIAIS,LP,RS,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2017,ANOS_INICIAIS,LP,RS,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2017,ANOS_INICIAIS,LP,RS,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2017,ANOS_INICIAIS,LP,RS,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2017,ANOS_INICIAIS,LP,RS,,referencia_alterada,aceito,
+2017,ANOS_INICIAIS,MT,SC,,original,aceito,
+2017,ANOS_INICIAIS,MT,SC,,ordem,aceito,
+2017,ANOS_INICIAIS,MT,SC,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2017,ANOS_INICIAIS,MT,SC,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2017,ANOS_INICIAIS,MT,SC,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2017,ANOS_INICIAIS,MT,SC,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2017,ANOS_INICIAIS,MT,SC,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2017,ANOS_INICIAIS,MT,SC,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2017,ANOS_INICIAIS,MT,SC,,referencia_alterada,aceito,
+2019,ANOS_FINAIS,LP,SE,,original,aceito,
+2019,ANOS_FINAIS,LP,SE,,ordem,aceito,
+2019,ANOS_FINAIS,LP,SE,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2019,ANOS_FINAIS,LP,SE,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2019,ANOS_FINAIS,LP,SE,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2019,ANOS_FINAIS,LP,SE,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2019,ANOS_FINAIS,LP,SE,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2019,ANOS_FINAIS,LP,SE,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2019,ANOS_FINAIS,LP,SE,,referencia_alterada,aceito,
+2019,ANOS_FINAIS,MT,SP,,original,aceito,
+2019,ANOS_FINAIS,MT,SP,,ordem,aceito,
+2019,ANOS_FINAIS,MT,SP,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2019,ANOS_FINAIS,MT,SP,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2019,ANOS_FINAIS,MT,SP,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2019,ANOS_FINAIS,MT,SP,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2019,ANOS_FINAIS,MT,SP,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2019,ANOS_FINAIS,MT,SP,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2019,ANOS_FINAIS,MT,SP,,referencia_alterada,aceito,
+2019,ANOS_INICIAIS,LP,TO,,original,aceito,
+2019,ANOS_INICIAIS,LP,TO,,ordem,aceito,
+2019,ANOS_INICIAIS,LP,TO,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2019,ANOS_INICIAIS,LP,TO,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2019,ANOS_INICIAIS,LP,TO,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2019,ANOS_INICIAIS,LP,TO,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2019,ANOS_INICIAIS,LP,TO,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2019,ANOS_INICIAIS,LP,TO,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2019,ANOS_INICIAIS,LP,TO,,referencia_alterada,aceito,
+2019,ANOS_INICIAIS,MT,AC,,original,aceito,
+2019,ANOS_INICIAIS,MT,AC,,ordem,aceito,
+2019,ANOS_INICIAIS,MT,AC,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2019,ANOS_INICIAIS,MT,AC,AL,duplicata,estrutura,Há duplicidade no grão analítico.
+2019,ANOS_INICIAIS,MT,AC,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2019,ANOS_INICIAIS,MT,AC,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2019,ANOS_INICIAIS,MT,AC,AL,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2019,ANOS_INICIAIS,MT,AC,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2019,ANOS_INICIAIS,MT,AC,,referencia_alterada,aceito,
+2021,ANOS_FINAIS,LP,AL,,original,aceito,
+2021,ANOS_FINAIS,LP,AL,,ordem,aceito,
+2021,ANOS_FINAIS,LP,AL,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2021,ANOS_FINAIS,LP,AL,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2021,ANOS_FINAIS,LP,AL,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2021,ANOS_FINAIS,LP,AL,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2021,ANOS_FINAIS,LP,AL,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2021,ANOS_FINAIS,LP,AL,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2021,ANOS_FINAIS,LP,AL,,referencia_alterada,aceito,
+2021,ANOS_FINAIS,MT,AM,,original,aceito,
+2021,ANOS_FINAIS,MT,AM,,ordem,aceito,
+2021,ANOS_FINAIS,MT,AM,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2021,ANOS_FINAIS,MT,AM,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2021,ANOS_FINAIS,MT,AM,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2021,ANOS_FINAIS,MT,AM,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2021,ANOS_FINAIS,MT,AM,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2021,ANOS_FINAIS,MT,AM,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2021,ANOS_FINAIS,MT,AM,,referencia_alterada,aceito,
+2021,ANOS_INICIAIS,LP,AP,,original,aceito,
+2021,ANOS_INICIAIS,LP,AP,,ordem,aceito,
+2021,ANOS_INICIAIS,LP,AP,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2021,ANOS_INICIAIS,LP,AP,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2021,ANOS_INICIAIS,LP,AP,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2021,ANOS_INICIAIS,LP,AP,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2021,ANOS_INICIAIS,LP,AP,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2021,ANOS_INICIAIS,LP,AP,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2021,ANOS_INICIAIS,LP,AP,,referencia_alterada,aceito,
+2021,ANOS_INICIAIS,MT,BA,,original,aceito,
+2021,ANOS_INICIAIS,MT,BA,,ordem,aceito,
+2021,ANOS_INICIAIS,MT,BA,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2021,ANOS_INICIAIS,MT,BA,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2021,ANOS_INICIAIS,MT,BA,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2021,ANOS_INICIAIS,MT,BA,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2021,ANOS_INICIAIS,MT,BA,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2021,ANOS_INICIAIS,MT,BA,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2021,ANOS_INICIAIS,MT,BA,,referencia_alterada,aceito,
+2023,ANOS_FINAIS,LP,CE,,original,aceito,
+2023,ANOS_FINAIS,LP,CE,,ordem,aceito,
+2023,ANOS_FINAIS,LP,CE,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2023,ANOS_FINAIS,LP,CE,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2023,ANOS_FINAIS,LP,CE,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2023,ANOS_FINAIS,LP,CE,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2023,ANOS_FINAIS,LP,CE,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2023,ANOS_FINAIS,LP,CE,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2023,ANOS_FINAIS,LP,CE,,referencia_alterada,aceito,
+2023,ANOS_FINAIS,MT,DF,,original,aceito,
+2023,ANOS_FINAIS,MT,DF,,ordem,aceito,
+2023,ANOS_FINAIS,MT,DF,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2023,ANOS_FINAIS,MT,DF,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2023,ANOS_FINAIS,MT,DF,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2023,ANOS_FINAIS,MT,DF,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2023,ANOS_FINAIS,MT,DF,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2023,ANOS_FINAIS,MT,DF,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2023,ANOS_FINAIS,MT,DF,,referencia_alterada,aceito,
+2023,ANOS_INICIAIS,LP,ES,,original,aceito,
+2023,ANOS_INICIAIS,LP,ES,,ordem,aceito,
+2023,ANOS_INICIAIS,LP,ES,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2023,ANOS_INICIAIS,LP,ES,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2023,ANOS_INICIAIS,LP,ES,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2023,ANOS_INICIAIS,LP,ES,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2023,ANOS_INICIAIS,LP,ES,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2023,ANOS_INICIAIS,LP,ES,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2023,ANOS_INICIAIS,LP,ES,,referencia_alterada,aceito,
+2023,ANOS_INICIAIS,MT,GO,,original,aceito,
+2023,ANOS_INICIAIS,MT,GO,,ordem,aceito,
+2023,ANOS_INICIAIS,MT,GO,,remocao,estrutura,Linhas Silver=971; esperado=972.
+2023,ANOS_INICIAIS,MT,GO,AC,duplicata,estrutura,Há duplicidade no grão analítico.
+2023,ANOS_INICIAIS,MT,GO,,dominio,estrutura,Há proficiência fora do domínio plausível 0–500.
+2023,ANOS_INICIAIS,MT,GO,,incremento,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2023,ANOS_INICIAIS,MT,GO,AC,troca,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2023,ANOS_INICIAIS,MT,GO,,linhagem,cotejo,Foram encontradas divergências Silver ↔ Bronze:
+2023,ANOS_INICIAIS,MT,GO,,referencia_alterada,aceito,

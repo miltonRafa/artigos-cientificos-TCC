@@ -6,6 +6,12 @@
 \usepackage{geometry}
 \usepackage{setspace}
 \usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage[section]{placeins}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\belowcaptionskip}{5pt}
 \usepackage{tabularx}
 \usepackage[hidelinks]{hyperref}
 \usepackage[alf]{abntex2cite}
@@ -24,20 +30,26 @@ Universidade do Estado de Minas Gerais, Unidade Ituiutaba\\
 \maketitle
 
 \begin{abstract}
-Este artigo avalia o que mecanismos de qualidade, proveniência, integridade e
-reexecução podem demonstrar em um pipeline de dados educacionais públicos. O
-caso analisado organiza controles desde a identificação dos insumos até a
-validação de tabelas dimensionais, mantendo verificações de software
-distintas das validações sobre dados reais. A evidência documentada inclui
-manifesto SHA-256, verificações de estrutura e valores entre camadas,
-checagens de grão e integridade referencial, além de uma comparação binária
-de Parquets em execuções anteriores. A suíte local do repositório do pipeline
-do TCC aprovou 181 testes no commit \texttt{87dfd0b}, em Windows com Python
-3.12.10; 228 subtestes permanecem reportados separadamente nos documentos do
-projeto. O artigo distingue identidade binária,
-conformidade com regras,
-equivalência semântica, repetibilidade e replicabilidade científica, e
-delimita o que as evidências disponíveis não permitem afirmar.
+Uma tabela pode ter todas as chaves esperadas e ainda atribuir a uma
+unidade federativa a proficiência de outra. Este estudo avalia o alcance
+dos controles de um pipeline educacional por meio de análise documental,
+reexecução local e ensaios sobre cópias de dados reais. Usamos as 972
+observações estaduais do Sistema de Avaliação da Educação Básica entre
+2007 e 2023. Em duas execuções do processamento dessas séries até a camada
+intermediária, os 11 arquivos correspondentes tiveram hashes idênticos.
+Aplicamos nove cenários a cada combinação de edição, etapa e disciplina.
+Das 216 alterações restritas à tabela processada, 108 foram detectadas
+pela estrutura e outras 108 pelo confronto com uma referência reconstruída
+da camada anterior. A troca de proficiências entre unidades preservou as
+estatísticas da distribuição e passou pelas regras estruturais.
+Quando alteramos a medida e sua referência em conjunto, os dois
+controles aceitaram os 36 casos. Implementamos então uma leitura
+direta dos arquivos estaduais. Ela detectou os 36 casos e outras 108
+alterações coordenadas de sigla, linha ou coluna de origem, mantendo
+a aceitação dos 72 controles intactos ou reordenados. Em ambiente
+isolado, a detecção interrompeu uma publicação simulada e preservou a
+versão anterior. Os resultados mostram como localizar erros compartilhados
+sem atribuir sua ocorrência aos dados publicados.
 \end{abstract}
 
 \noindent\textbf{Palavras-chave}: qualidade de dados; proveniência; validação
@@ -46,19 +58,26 @@ automatizada; repetibilidade computacional; software de pesquisa.
 \newpage
 \begin{otherlanguage}{english}
 \begin{abstract}
-This paper evaluates what data quality, provenance, integrity, and rerun
-mechanisms can demonstrate in a public educational data pipeline. The case
-organizes controls from input identification to dimensional-table validation,
-keeping software tests distinct from checks over real data. Documented
-evidence includes a SHA-256 manifest, structure and value checks across
-layers, grain and referential-integrity checks, and a binary comparison of
-Parquet outputs from earlier runs. A local run of the TCC pipeline
-repository passed 181 tests at commit
-\texttt{87dfd0b}, on Windows with Python 3.12.10; 228 subtests remain
-separately reported in project documents. The paper distinguishes binary
-identity, rule conformance, semantic equivalence, repeatability, and
-scientific replicability, and limits its claims to what the available
-evidence supports.
+A table can have the expected keys while assigning one state's score
+to another. This case study evaluates the scope of data controls in an
+educational pipeline through document analysis, local reruns and controlled
+changes to copies of actual records. We used 972 state-level observations
+from Brazil's basic education assessment between 2007 and 2023. Two local
+runs through the intermediate processing layer produced identical hashes
+for each of 11 corresponding files. We applied nine scenarios to each
+combination of year, school stage and subject. Of 216 changes confined to
+the processed table, structural checks detected 108 and a comparison with
+a reference reconstructed from the previous layer detected the other 108.
+Swapping scores between states preserved distribution statistics and
+passed structural checks. Both checks accepted all 36 trials in which
+the score and its reference were changed together. We then implemented
+a direct check against the original state-level files. It detected all
+36 cases and 108 additional coordinated changes to state identifiers,
+source rows or columns, while accepting all 72 unmodified or reordered
+controls. In an isolated environment, detection halted a simulated
+publication and preserved the previous version. These results show how
+to detect shared errors without implying that they occurred in the
+published data.
 \end{abstract}
 \noindent\textbf{Keywords}: data quality; provenance; automated validation;
 computational repeatability; research software.
@@ -73,12 +92,22 @@ se arquivos foram gravados. Em publicação de dados, qualidade se relaciona
 também a acesso, descrição, proveniência e condições de reúso
 \cite[p.~18--22]{andrade2023qualidade}.
 
-Este artigo pergunta: como mecanismos automatizados de validação,
-rastreabilidade e controle de integridade contribuem para a confiabilidade e
-a repetibilidade computacional de um pipeline de dados públicos
-educacionais? O objetivo é classificar os controles implementados, examinar
-as evidências reportadas e distinguir as propriedades efetivamente verificadas
-daquelas que permanecem fora do alcance dos experimentos documentados.
+O problema torna-se concreto quando duas unidades da Federação (UFs)
+trocam de posição em uma planilha e uma rotina continua a associar os
+valores às siglas na ordem antiga. As quantidades de linhas e de UFs
+permanecem corretas. A soma, a média e os extremos das proficiências
+também se conservam. Ainda assim, a conclusão sobre a trajetória de
+cada uma das UFs pode mudar.
+
+Perguntamos quais verificações distinguem um dado estruturalmente
+admissível de um dado fiel à origem e o que acrescenta repetir o
+processamento. Para responder, examinamos os registros de execução e
+submetemos as funções de validação a casos em que conhecemos a alteração
+introduzida. O primeiro objetivo é identificar em qual etapa cada caso
+é detectado. O segundo é explicitar as situações em que a concordância
+entre duas tabelas oferece uma garantia limitada. Por fim, avaliamos se
+uma leitura separada do arquivo oficial permite detectar um erro comum
+às duas tabelas antes de substituir a publicação em uso.
 
 A proveniência é tratada como registro de entidades, atividades e agentes
 envolvidos na produção, influência ou entrega de dados, útil para avaliar sua
@@ -113,7 +142,7 @@ Reprodutibilidade por outro grupo exigiria que terceiros obtivessem os
 insumos, instalassem o ambiente e executassem os procedimentos. Replicabilidade
 científica envolveria ainda a repetição do estudo e de suas conclusões a partir
 de dados ou condições independentes. Identidade binária é
-igualdade de bytes verificada por hash; não prova, isoladamente, correção
+igualdade dos bytes de dois arquivos, avaliada aqui pela coincidência dos hashes. Ela não demonstra correção
 semântica, validade dos dados de origem ou equivalência científica.
 
 A qualidade dos dados é multidimensional e depende também do uso. Wang e
@@ -125,30 +154,116 @@ caso, não uma taxonomia universal.
 
 \section{Método}
 
-Foi realizada uma análise documental e técnica de caso. As unidades de
-análise são: (1) controles de integridade da Raw; (2) validadores de dados
-Bronze, Silver e Gold; (3) testes automatizados de software; (4) manifestos e
-estados de execução; e (5) verificações do modelo Power BI descritas nos
-artefatos pós-banca. Cada evidência deve ser classificada pelo objeto
-verificado, resultado, método, versão e limite. A arquitetura dos controles e
-a distinção entre testes de software e validadores dos dados reais estão
-descritas no TCC do qual este caso deriva \cite[p.~53--54, 106--107]{garcia2026tcc}.
+\subsection{Desenho do estudo e fontes de evidência}
 
-O pipeline reporta 35 etapas no \texttt{full}, confirmado pela listagem do comando,
-além de uma verificação inicial da Raw. A suíte foi executada no repositório
-do pipeline do TCC, no commit \texttt{87dfd0b}, em Windows com Python 3.12.10:
-\texttt{python -m unittest discover -s tests -v} concluiu com 181 testes aprovados.
-Em seguida, um venv limpo recebeu as 105 versões de
-\texttt{requirements.lock}. O comando \texttt{full} concluiu 35 etapas de
-processamento, com 54/54 arquivos Raw íntegros e 19/19 controles aprovados
-(execução \texttt{0ceb844d}). A suíte automatizada também foi executada nesse venv: 181 testes passaram.
-A execução continua sendo local, sem reprodução independente por terceiros.
+A análise documental abrange o manifesto de insumos, os relatórios de
+execução, as funções de validação e a suíte de software. O trabalho de
+conclusão de curso (TCC) que deu origem ao projeto distingue os testes
+do código dos controles aplicados aos dados reais
+\cite[p.~53--54, 106--107]{garcia2026tcc}. Adotamos essa distinção ao
+separar três questões. A primeira é se o software se comporta como
+especificado nos testes. A segunda é se os arquivos de uma execução
+respeitam as regras. A terceira é se as regras conseguem detectar
+alterações conhecidas em dados já processados.
 
-Boas práticas para software científico recomendam asserções e testes
-automatizados de unidade, integração e regressão, com reexecução frequente.
-Esses testes verificam o comportamento codificado segundo as expectativas
-definidas; não substituem a validação dos dados reais nem a avaliação
-metodológica \cite[p.~4]{wilson2014bestpractices}.
+Para as duas primeiras questões, usamos os registros da execução integral
+\texttt{0ceb844d} e repetimos a suíte em Windows com Python 3.12.10. A
+configuração de referência corresponde à revisão \texttt{87dfd0b} com
+as dependências fixadas em \texttt{requirements.lock}. Os testes de
+unidade, integração e regressão seguem a recomendação de automatizar
+a verificação do software científico \cite[p.~4]{wilson2014bestpractices}.
+Para a terceira questão, acrescentamos um experimento delimitado ao
+Sistema de Avaliação da Educação Básica (SAEB). Essa fonte tem uma
+chave territorial explícita, uma medida quantitativa e um vínculo com
+a célula de origem que pode ser alterado sem mudar a medida.
+
+\subsection{Reexecução do processamento do SAEB}
+
+A camada Raw guarda os insumos, a Bronze conserva sua representação
+tabular, a Silver harmoniza as edições e a Gold disponibiliza tabelas
+analíticas. Para o teste de repetibilidade criamos dois diretórios
+temporários vazios. Em cada um copiamos os insumos do SAEB após identificar
+os arquivos no manifesto da publicação local \texttt{90d5f19b}. Verificamos
+seus hashes SHA-256 antes de processá-los. O código das etapas e o arquivo
+de dependências foram comparados com a revisão de referência.
+
+Em cada diretório executamos a ingestão e a validação dos arquivos
+históricos, a ingestão e a validação da planilha estadual de 2023 e,
+por fim, a transformação e a validação da Silver. Comparamos primeiro
+os conjuntos de caminhos relativos e depois os hashes dos arquivos
+correspondentes. A produção da Gold, os relatórios com horários de
+execução e os painéis de visualização ficaram fora dessa comparação.
+
+\subsection{Desenho dos ensaios com alterações controladas}
+
+A Silver do SAEB contém nove edições bienais de 2007 a 2023, duas etapas
+do Ensino Fundamental, duas disciplinas e 27 UFs. A rede pública é fixa.
+Em cada um dos $9\times2\times2=36$ grupos de edição, etapa e disciplina,
+selecionamos uma linha para cada cenário. Ordenamos os grupos por esses
+três campos e, dentro deles, as siglas alfabeticamente. No grupo de
+índice $k$, iniciado em zero, usamos a UF de índice $k\bmod 27$.
+Quando a alteração exigia uma segunda UF, selecionamos a primeira
+sigla com proficiência diferente da selecionada. O procedimento cobre
+as 27 siglas e permite reconstruir a escolha sem sorteio.
+
+Cada ensaio parte de uma cópia completa da Silver e de uma cópia da
+referência reconstruída diretamente da Bronze. Mantivemos a primeira
+cópia intacta em um cenário de controle. Em outro, deslocamos uma linha
+para o fim da tabela, mantendo as associações entre chaves e valores.
+Os seis cenários seguintes alteraram apenas a Silver. Removemos uma
+linha, substituímos uma linha por uma duplicata, introduzimos o valor
+501, somamos um ponto a uma proficiência, trocamos as proficiências de
+duas UFs ou incrementamos o número da linha de origem. Cada operação
+ocorreu em uma cópia nova.
+
+No último cenário, somamos um ponto à proficiência e atribuímos o novo
+valor também à célula correspondente da referência em memória. Trata-se
+de uma simulação de erro compartilhado. A Bronze em disco e os arquivos
+publicados permaneceram intactos. Essa intervenção é distinta de alterar
+somente o arquivo Silver e reexecutar o validador completo, que voltaria
+a construir a referência a partir da Bronze.
+
+Registramos a primeira rejeição ou a aceitação final. Cada cenário
+produziu 36 resultados, totalizando 324 aplicações. Os cenários e as
+posições são deliberados. As contagens descrevem as respostas a essas
+operações específicas e não estimam probabilidades de falha em produção.
+
+\subsection{Comparação com uma leitura direta da fonte}
+
+Após identificar o limite do confronto com a Bronze, acrescentamos
+uma leitura direta da Raw aos validadores da Silver e da Gold.
+Preservamos a revisão inicial para o primeiro experimento. A extensão
+usa as mesmas fontes e parte de regras explícitas para cada leiaute.
+Lê os arquivos XLSX com \texttt{openpyxl}, o XLSB de 2023 com
+\texttt{pyxlsb} e o CSV de 2011 com o módulo \texttt{csv} do Python.
+Nas planilhas, identifica cada UF pelo nome. Em 2011, usa a sigla e
+seleciona as séries 5 e 9, a rede 5 e os totais de localização e capital
+codificados como zero. Em 2023, lê a aba Estados do arquivo agregado.
+
+O leitor confere os cabeçalhos e identifica as posições das medidas
+sem consultar a linhagem declarada pela Silver. Para cada chave, gera
+o valor esperado e oito campos de origem. Compara todos esses campos
+na Silver e a chave e a proficiência na Gold, que não inclui os campos
+de origem. Mantivemos a tolerância de uma unidade no último lugar da
+representação binária do valor de referência. Cada validador relê a Raw
+durante o processamento. Nos ensaios em memória, reutilizamos a leitura
+entre os casos, sem modificá-la.
+
+Na segunda rodada, avaliamos as mesmas cópias antes e depois de incluir
+o confronto direto. Repetimos os dois cenários de controle e o acréscimo
+simultâneo de um ponto. Acrescentamos três intervenções, sempre na Silver
+e na referência extraída da Bronze. Trocamos as siglas de duas UFs
+com proficiências distintas, indicamos a coluna da outra disciplina
+da mesma etapa ou somamos uma unidade à linha de origem. Cada cenário
+usou as mesmas 36 posições do primeiro experimento. Assim, as 216
+comparações da segunda rodada incluem 108 casos repetidos da primeira.
+
+Em outro ensaio, processamos os dados em diretório temporário e
+registramos os hashes da publicação resultante. Iniciamos uma nova
+execução do comando \texttt{gold}. Depois de validar a Bronze e antes
+de validar a Silver, alteramos o mesmo valor nas duas cópias de trabalho.
+A intervenção nesse intervalo permitiu verificar se um erro coerente
+entre camadas impediria a substituição dos arquivos publicados.
 
 \section{Controles avaliados}
 
@@ -171,48 +286,198 @@ Execução & Comparação de caminhos e hashes de Parquet entre execuções & Re
 \legend{Fonte: elaboração própria a partir dos validadores e relatórios de execução do pipeline no commit \texttt{87dfd0b}.}
 \end{table}
 
-Os validadores de Bronze comparam a ingestão com os arquivos de origem. Na
-Silver, os contratos verificam recortes por indicador e a correspondência de
-observações com valores físicos identificáveis. Na Gold, verificam-se grãos,
-chaves e relações entre dimensões e fatos. O manifesto da Raw identifica os
-arquivos esperados por hash. O relatório técnico descreve quatro execuções
-anteriores e a comparação binária de 63 saídas \cite[p.~60--61]{garcia2026tcc}.
-Na revisão analisada, o comando
-\texttt{full} foi executado com os 54 arquivos Raw verificados, 35 etapas e
-19 controles de dados aprovados; a execução gerou novamente 63 Parquets.
-Os hashes das saídas históricas não estavam disponíveis para comparação
-binária com esta execução.
+A Tabela~\ref{tab:controles} organiza as verificações por objeto. Nos
+ensaios sobre a Silver, duas funções da revisão analisada foram chamadas
+em sequência. A primeira, \texttt{validar\_estrutura}, verifica o número
+de linhas, os domínios, a cobertura, a unicidade da chave e a presença
+de proficiências no intervalo fechado de 0 a 500. O intervalo é uma
+regra de plausibilidade implementada pelo projeto.
 
-\section{Resultados e discussão}
+Somente se essa verificação passar, \texttt{validar\_contra\_bronze}
+combina as observações com a referência. A junção externa exige uma
+correspondência um a um por ano, UF, etapa, rede e disciplina. Além da
+proficiência, compara rede, localização e capital originais, arquivo,
+aba, linha, coluna e granularidade. Para a proficiência, a tolerância
+relativa é zero e a tolerância absoluta corresponde ao espaçamento
+numérico do valor de referência em ponto flutuante. Assim, a decisão
+não depende de arredondar os valores para exibição em um painel.
 
-O principal resultado documental é a separação de três classes de
-verificação: testes de software, validadores de dados reais e auditorias
-metodológicas. A separação evita somar testes, subtestes, controles e etapas
-como se fossem unidades equivalentes. O projeto também registra uma
-verificação do SAEB 2023 na qual 108 médias escolares ponderadas não
-coincidiram com os agregados estaduais oficiais a duas casas decimais
-\cite[p.~61]{garcia2026tcc}. A
-decisão resultante foi preservar o agregado oficial no recorte da Gold; essa
-decisão é um controle de compatibilidade metodológica, não um teste de
-qualidade universal.
+\section{Resultados}
 
-Na execução local em \texttt{87dfd0b}, 181 testes automatizados foram
-aprovados. Os documentos do projeto também reportam 228 subtestes, contagem
-que não deve ser somada aos testes como se representasse a mesma unidade.
-A revisão pós-banca do TCC registra esses totais em outra revisão do
-repositório \cite[p.~61]{garcia2026tcc}; a execução analisada neste artigo é
-identificada separadamente pelo commit \texttt{87dfd0b}.
-A instalação e o pipeline completo também foram executados no venv limpo;
-isso não comprova portabilidade entre sistemas operacionais nem reprodução
-independente por terceiros. A execução validou 54/54 hashes Raw e 19/19
-controles.
+\subsection{Execução integral e repetibilidade local}
 
-Os hashes de Parquet respondem se dois arquivos são binariamente idênticos
-nas execuções comparadas. Já os validadores de dados respondem se certas
-regras de estrutura, domínio e correspondência foram satisfeitas. Mesmo em
-conjunto, esses mecanismos não demonstram que a metodologia de uma fonte
-oficial esteja livre de limitações, que os indicadores sejam comparáveis em
-todas as edições, ou que outro grupo tenha reproduzido os resultados.
+No ambiente limpo, a execução integral verificou os 54 insumos Raw e
+concluiu 35 etapas de processamento, com 19 controles de dados aprovados.
+Os 181 testes de software também passaram. Os 228 subtestes reportados
+pelo projeto são casos internos à suíte. Somá-los às 181 unidades de
+teste duplicaria a descrição de parte do trabalho realizado. O TCC
+registra esses totais em uma revisão anterior \cite[p.~61]{garcia2026tcc}.
+
+Em uma comparação histórica descrita no TCC, quatro execuções produziram
+um inventário de 63 arquivos Parquet \cite[p.~60--61]{garcia2026tcc}.
+A execução integral aqui documentada também produziu 63 arquivos.
+Sem os hashes individuais daquelas execuções, a igualdade de contagens
+permite afirmar apenas que os inventários têm o mesmo tamanho.
+
+Na comparação realizada especificamente para este artigo, as duas
+execuções do SAEB produziram os mesmos onze caminhos e onze pares de
+hashes iguais. Dez arquivos são da Bronze, incluindo o arquivo escolar
+e a planilha estadual de 2023, e um contém a série Silver consolidada.
+Essa evidência direta de repetibilidade local cobre um subconjunto
+delimitado do processamento. Não se estende aos demais arquivos da Gold.
+
+\subsection{Qual controle detectou cada alteração?}
+
+A Tabela~\ref{tab:ensaios} mostra o ponto em que cada execução terminou.
+Cada linha soma 36. Uma rejeição estrutural encerra o ensaio antes do
+confronto com a Bronze. Assim, um zero na coluna de confronto para uma
+linha inteiramente rejeitada na estrutura indica que essa etapa não
+chegou a ser executada.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Primeiro resultado decisivo das verificações da Silver do SAEB.}
+\label{tab:ensaios}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Rejeição}&\\
+\cmidrule(lr){2-3}
+Cenário & Estrutura & Confronto & Aceitação\\
+\midrule
+Dados originais & 0 & 0 & 36\\
+Uma linha deslocada para o fim & 0 & 0 & 36\\
+\midrule
+Remoção de uma observação & 36 & 0 & 0\\
+Substituição por uma linha duplicada & 36 & 0 & 0\\
+Proficiência igual a 501 & 36 & 0 & 0\\
+Acréscimo de um ponto & 0 & 36 & 0\\
+Troca de proficiências entre duas UFs & 0 & 36 & 0\\
+Acréscimo de uma unidade à linha de origem & 0 & 36 & 0\\
+\midrule
+Mesmo acréscimo na medida e na referência & 0 & 0 & 36\\
+\bottomrule
+\end{tabularx}
+\legend{Fonte: elaboração própria com as 324 execuções registradas em
+\texttt{ensaios\_saeb.csv}. O confronto usa uma referência reconstruída
+da Bronze. Apenas na última linha essa referência foi alterada em memória.}
+\end{table}
+
+As três primeiras alterações da Silver revelam diferenças entre controles
+estruturais. Remover uma linha reduz o conjunto a 971 registros. Criar uma
+duplicata por substituição conserva as 972 linhas e exige verificar a
+chave. Introduzir 501 conserva o número de registros e as chaves, mas
+viola o domínio. Em contraste, somar um ponto a uma proficiência observada
+manteve os valores dentro do intervalo nos 36 grupos. Nesse caso, o
+primeiro sinal da alteração apareceu na comparação dos valores.
+
+A alteração do número da linha de origem preservou inclusive o valor
+estadual correto. Em todos os 36 casos, porém, um auditor que seguisse a
+indicação de origem chegaria a outra posição. A rejeição desse cenário
+mostra o que se ganha ao conferir a localização física mesmo quando se
+dispõe dos mesmos valores de proficiência da tabela inicial.
+
+\subsection{Um erro invisível nos resumos estatísticos}
+
+No primeiro grupo, Língua Portuguesa dos Anos Finais de 2007, o ensaio
+trocou as proficiências do Acre e de Alagoas. Se os dois valores forem
+$x$ e $y$, a soma das contribuições para a média permanece $(x+y)/27$.
+A troca também conserva a lista ordenada de valores e, portanto, a
+mediana e a amplitude. Ao calcular a mudança entre 2007 e 2023 para a
+primeira UF, no entanto, o resultado passa de $z-x$ para $z-y$, em que
+$z$ é sua proficiência em 2023. O erro na variação é $x-y$.
+
+No arquivo analisado, o Acre tinha 223,80 pontos e Alagoas, 209,88
+em 2007. Com a proficiência de 251,93 pontos do Acre em 2023, a
+diferença observada é de 28,13 pontos. A substituição da base de
+comparação por 209,88 elevaria a diferença para 42,05 pontos. O erro
+de 13,92 pontos no cálculo para o Acre passaria despercebido em uma
+conferência restrita à média das UFs. Os valores trocados foram
+usados unicamente no ensaio.
+
+Esse caso explica por que o controle por chave rejeitou as 36 trocas,
+mas aceitou os 36 deslocamentos de linha. Na troca, muda a resposta
+à pergunta sobre qual valor pertence a cada UF. No deslocamento,
+apenas a ordem de leitura muda. Comparar linhas pela posição física
+na tabela processada confundiria essas duas situações.
+
+\newpage
+\subsection{Detecção de erros compartilhados e bloqueio da publicação}
+
+A Tabela~\ref{tab:direto} compara as decisões sobre cada conjunto de
+cópias. Os 36 acréscimos simultâneos que motivaram a extensão foram
+detectados. Na troca de siglas, a lista de chaves continua completa,
+pois uma UF assume a posição da outra nas duas tabelas. A leitura
+do nome ou da sigla no arquivo original desfaz essa associação indevida.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Rejeições nas mesmas cópias antes e depois do confronto direto com a Raw.}
+\label{tab:direto}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Cenário & Casos & Antes & Depois\\
+\midrule
+Dados originais & 36 & 0 & 0\\
+Reordenação de uma linha & 36 & 0 & 0\\
+\midrule
+Acréscimo de um ponto nas duas tabelas & 36 & 0 & 36\\
+Troca das siglas de duas UFs nas duas tabelas & 36 & 0 & 36\\
+Coluna da outra disciplina nas duas tabelas & 36 & 0 & 36\\
+Linha de origem incrementada nas duas tabelas & 36 & 0 & 36\\
+\bottomrule
+\end{tabularx}
+\legend{Fonte: elaboração própria com os registros de \texttt{confronto\_raw\_saeb.csv}.
+Antes, aplicaram-se a verificação estrutural e o confronto com a referência
+da Bronze. Depois, acrescentou-se a verificação direta contra a Raw.
+As duas primeiras linhas são controles em que se espera aceitação.}
+\end{table}
+
+Os 72 casos com linha ou coluna de origem incorreta ajudam a separar
+dois tipos de evidência. Todas as proficiências estavam corretas. Uma
+conferência apenas da Gold com os valores estaduais aceitaria esses
+registros. A Silver ainda conserva as coordenadas necessárias para
+verificar se alguém que seguisse a indicação chegaria à célula certa.
+
+No ensaio de publicação, o valor de Língua Portuguesa dos Anos Finais
+do Acre em 2007 passou de 223,80 para 224,80 nas cópias da Bronze e da
+Silver. A referência reconstruída da Bronze também devolveu 224,80.
+O novo controle encontrou 223,80 na linha 20, coluna 9, da aba
+\texttt{MEDIA\_ESTADOS}. A execução parou na Silver. Os dez arquivos
+Parquet e o manifesto da Gold anterior conservaram seus hashes.
+
+Sem intervenções, a execução integral da versão ampliada
+(\texttt{b2fda528}) aprovou os 19 controles, incluindo a conferência
+direta das 972 observações em cada camada. Os 63 arquivos Parquet
+coincidiram por SHA-256 com os da execução local \texttt{90d5f19b}.
+Os seis novos testes elevaram a suíte de 181 para 187 testes aprovados.
+Essa contagem descreve a versão ampliada e exclui os cenários experimentais.
+
+\section{Discussão}
+
+A comparação com uma referência acrescentou poder de detecção para as
+108 alterações da Silver que passaram pela verificação estrutural.
+Seu alcance depende da maneira como a referência é produzida. Nos
+36 casos de erro compartilhado, as chaves permaneceram corretas e os
+valores comparados concordaram. Esse resultado decorre da construção
+do cenário. Sua utilidade é mostrar por que a separação das rotinas de
+transformação e validação deve alcançar também as regras usadas para
+interpretar a fonte.
+
+A nova comparação muda a evidência exigida para aprovar a publicação.
+Por exemplo, duas rotinas podem concordar que um valor veio da coluna
+de Matemática. Ao verificar o cabeçalho e a posição diretamente na
+planilha, torna-se possível confrontar essa afirmação com o registro
+da fonte. A intervenção entre validações também mostra por que importa
+o momento da conferência. A aprovação inicial da Bronze descreve seu
+estado no instante em que foi examinada.
+
+Uma questão análoga surge na escolha da estatística a publicar. A
+comparação histórica do SAEB 2023 registrou divergências entre a
+reconstrução por médias escolares e a publicação estadual
+\cite[p.~61]{garcia2026tcc}. Um processamento pode produzir a mesma
+reconstrução em todas as execuções e ainda responder a uma pergunta
+diferente daquela que motivou a escolha da fonte. Cabe à revisão
+metodológica justificar qual agregado utilizar.
 
 A regra de unicidade depende da representação adotada. Na fusão de dados
 de mobilidade e educação de Curitiba, Bertucini et al. usaram restrições
@@ -231,34 +496,61 @@ No caso do Flash-X, Dhruv e Dubey documentam o ambiente e as dependências para 
 
 \section{Limitações e ameaças à validade}
 
-As evidências de execução são produzidas pelo próprio projeto e não incluem
-uma replicação por grupo externo. Os arquivos Raw e Gold foram obtidos e
-validados localmente, mas não são versionados junto ao manuscrito. Algumas
-dimensões de qualidade, como acurácia em relação a uma fonte independente,
-não são medidas integralmente. Um hash correto depende da correção do
-manifesto e da cadeia de aquisição. Mudanças metodológicas das fontes limitam
-a comparabilidade temporal mesmo quando as saídas passam nos contratos.
+Os cenários cobrem uma linha principal por combinação de edição, etapa
+e disciplina. Não se testaram todas as células, combinações de alterações
+ou mudanças em arquivos de entrada futuros. A aceitação dos controles
+sem alteração e com reordenação caracteriza dois comportamentos esperados,
+insuficientes para estimar uma taxa geral de falsos positivos. Os 36
+ensaios de cada cenário reutilizam a mesma base, de modo que a repetição
+não representa 36 conjuntos de dados independentes.
+
+As duas reexecuções usaram o mesmo computador e as mesmas versões de
+bibliotecas. Diferenças de plataforma ou de serialização podem exigir uma
+comparação por conteúdo além dos hashes. O novo leitor foi desenvolvido
+após observar o primeiro resultado e testado nas mesmas edições.
+A independência é relativa ao caminho de leitura. As rotinas compartilham
+bibliotecas, arquivos oficiais e a interpretação do recorte. Um erro
+na definição da rede pública adotado em ambas poderia persistir.
+Os ensaios não avaliam a alteração simultânea da Raw e do manifesto,
+a exatidão do dado fornecido pelo órgão produtor ou a frequência de
+erros reais. O bloqueio foi observado em uma intervenção específica.
 
 \section{Considerações finais}
 
-Os mecanismos analisados oferecem evidência de integridade de arquivos,
-fidelidade de ingestão, aplicação de regras de harmonização, rastreabilidade
-e coerência dimensional dentro do recorte implementado. A aprovação dos 181
-testes em uma execução local reforça evidência de comportamento do software
-na revisão e ambiente registrados. A execução integral acrescenta evidência
-de consistência para os dados verificados, mas não demonstra correção
-semântica universal nem replicabilidade externa. A instalação, o pipeline completo e a suíte de 181 testes foram verificados
-no venv limpo. O commit científico analisado está identificado
-abaixo.
+Os controles estruturais detectaram falhas de cobertura, unicidade e
+domínio. Comparar cada chave com uma referência permitiu localizar
+alterações de valor e de proveniência que preservavam a estrutura.
+O ensaio de troca entre UFs mostrou que até a distribuição completa
+de uma medida pode permanecer correta enquanto as trajetórias atribuídas
+às UFs estão erradas. Para auditar uma série territorial, a evidência
+relevante inclui, portanto, a associação entre chave, valor e origem.
+
+A igualdade dos onze pares de hashes documenta repetibilidade local no
+trecho reexecutado. A conferência direta detectou as 144 alterações
+coordenadas examinadas e preservou as 72 aceitações esperadas. O teste
+de publicação ligou a divergência em uma célula à decisão de conservar
+a versão anterior. Uma avaliação externa poderá verificar a interpretação
+das regras de cada edição e testar outros tipos de erro.
 
 \section*{Disponibilidade de dados e código}
+
+O script \texttt{experimento\_saeb.py} e os arquivos \texttt{ensaios\_saeb.csv}
+e \texttt{repeticao\_saeb.csv} documentam a rodada original. A extensão
+\texttt{reforco\_saeb.patch}, os resultados em \texttt{confronto\_raw\_saeb.csv}
+e o script \texttt{ensaio\_bloqueio.py} acompanham o material suplementar.
+Os hashes das duas execuções integrais estão em
+\texttt{inventario\_raw\_saeb.csv}. A extensão é posterior à revisão
+de referência e à versão do aplicativo indicada a seguir.
 
 Código e documentação: \href{https://github.com/miltonRafa/PipelineDadosEducacionais}{repositório do pipeline}.
 Commit científico analisado: \href{https://github.com/miltonRafa/PipelineDadosEducacionais/commit/87dfd0bd7fc33de6751ae29f0f2d8b0a29726c40}{\texttt{87dfd0b}}. Release do aplicativo: \href{https://github.com/miltonRafa/PipelineDadosEducacionais/releases/tag/v1.2.5}{v1.2.5} (tag no commit 76fe0ff, anterior ao commit analisado). DOI: [PENDENTE].
 Versão do TCC citada: PDF fixado no commit \href{https://github.com/miltonRafa/PipelineDadosEducacionais/blob/b1a9293a03524440810cf7f0a17f72c9a8ccd3cd/output/pdf/Template_TCC_UEMG_pos_banca_final.pdf}{\texttt{b1a9293}}, última revisão do arquivo. Referência institucional do TCC: [PENDENTE].
 
+\newpage
 \bibliographystyle{abntex2-alf}
 \begin{singlespace}
+\small
+\interlinepenalty=10000
 \bibliography{referencias}
 \end{singlespace}
 \end{document}

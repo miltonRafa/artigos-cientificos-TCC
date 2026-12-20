@@ -20,4 +20,4 @@ resultados e conclusões. Se dois artigos dependerem da mesma evidência e
 produzirem interpretações redundantes, restringir o escopo ou consolidar as
 contribuições em vez de artificialmente separar publicações.
 
-A comparação das três tabelas, dos resultados, das conclusões e dos trechos em comum com o TCC foi executada em 19/12/2026. Os resultados e o comando para repetir a análise estão na [auditoria de sobreposição](auditoria_final/auditoria_sobreposicao.md).
+A comparação das sete tabelas, das quatro figuras, dos resultados, das conclusões e dos trechos em comum com o TCC foi executada em 19/12/2026. Os resultados e o comando para repetir a análise estão na [auditoria de sobreposição](auditoria_final/auditoria_sobreposicao.md).

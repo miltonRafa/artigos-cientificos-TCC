@@ -1,0 +1,2 @@
+# O formato diff usa um espaço para representar linhas vazias de contexto.
+auditoria_final/reforco_saeb.patch -text whitespace=-blank-at-eol

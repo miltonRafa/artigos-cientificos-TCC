@@ -6,6 +6,12 @@
 \usepackage{geometry}
 \usepackage{setspace}
 \usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage[section]{placeins}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\belowcaptionskip}{5pt}
 \usepackage{tabularx}
 \usepackage[hidelinks]{hyperref}
 \usepackage[alf]{abntex2cite}
@@ -24,41 +30,45 @@ Universidade do Estado de Minas Gerais, Unidade Ituiutaba\\
 \maketitle
 
 \begin{abstract}
-Este artigo investiga padrões temporais e territoriais em indicadores
-educacionais da rede pública brasileira entre 2007 e 2023, com recorte
-agregado por Unidade da Federação e etapas iniciais e finais do Ensino
-Fundamental. São considerados IDEB, resultados do SAEB, taxas de aprovação,
-reprovação e abandono, e Taxa de Distorção Idade-Série (TDI). A análise é
-descritiva: preserva a periodicidade própria de cada indicador, distingue
-disciplinas e etapas do SAEB e interpreta médias estaduais como estatísticas
-do recorte, não como valores nacionais oficiais. Os fatos Gold foram gerados
-após conferência SHA-256 dos 54 insumos Raw e aprovação dos controles do
-pipeline. A análise reproduzível resume 190 combinações de indicador, ano,
-etapa e dimensão, confirmando a redução da média estadual da TDI nos Anos
-Iniciais de 27,30\% em 2007 para 9,94\% em 2023. A PND 2025 é excluída da
-série por representar outra população e outro objeto de avaliação.
+Este estudo examina como variaram o nível e a dispersão territorial de
+indicadores do Ensino Fundamental público entre 2007 e 2023. Analisamos
+5.130 observações de 27 unidades federativas (UFs), separando etapas,
+disciplinas e periodicidades. Para distinguir mudanças na média de
+mudanças ocorridas nas mesmas UFs, combinamos distribuições anuais e
+diferenças pareadas. A taxa de distorção idade-série caiu nas 27 UFs
+entre os extremos do período, nas duas etapas. Nos Anos Iniciais,
+a média passou de 27,30\% para 9,94\% e a amplitude interquartil diminuiu
+de 16,15 para 7,50 pontos percentuais. Já entre 2021 e 2023, dez UFs
+registraram aumento da taxa nessa etapa. Entre 2019 e 2023, o Índice
+de Desenvolvimento da Educação Básica aumentou enquanto a proficiência
+em Matemática diminuiu em dez UFs nos Anos Iniciais e em quinze nos
+Finais. As comparações atribuem o mesmo peso às UFs e descrevem
+trajetórias territoriais. Os resultados evidenciam a importância de
+distinguir o período de comparação, a distribuição dos valores e os
+componentes de cada indicador.
 \end{abstract}
 
 \noindent\textbf{Palavras-chave}: indicadores educacionais; IDEB; SAEB;
 desigualdades territoriais; análise descritiva.
 
+\newpage
 \begin{otherlanguage}{english}
 \begin{abstract}
-This paper examines temporal and territorial patterns in Brazilian public
-education indicators from 2007 to 2023, using federative units and the initial
-and final stages of elementary education as the aggregate scope. The analysis
-covers IDEB, SAEB results, approval, failure and dropout rates, and the
-age-grade distortion rate. It is descriptive: it preserves each indicator's
-periodicity, keeps SAEB subjects and stages separate, and interprets
-state-level averages as statistics of the selected data rather than official
-national values.
-The Gold fact tables were generated after SHA-256 verification of all 54 Raw
-inputs, and all pipeline data controls passed. The reproducible analysis
-summarizes 190 indicator-year-stage-dimension combinations and confirms a
-decline in the mean state-level age-grade distortion rate in the initial
-stage, from 27.30\% in 2007 to 9.94\% in 2023. The 2025 Prova Nacional
-Docente (PND) is excluded because it concerns a different population and
-assessment construct.
+We examine changes in the level and territorial dispersion of public
+school indicators in Brazil between 2007 and 2023. We analyzed 5,130
+observations for 27 federative units, distinguishing school stages,
+subjects and reporting intervals. We combined annual distributions
+with paired changes within each unit. Age-grade distortion declined
+in all units between the first and last years at both school stages.
+In the early grades, the mean fell from 27.30\% to 9.94\% and the
+interquartile range narrowed from 16.15 to 7.50 percentage points.
+However, ten units recorded increases in the early grades from 2021
+to 2023. From 2019 to 2023, the Basic Education Development Index rose
+while mathematics scores fell in ten units in the early grades and
+fifteen in the later grades. The comparisons give equal weight to
+each federative unit. The findings highlight the implications of
+the time window, the distribution of state values and the components
+of each indicator for interpreting territorial change.
 \end{abstract}
 \noindent\textbf{Keywords}: educational indicators; IDEB; SAEB; territorial
 inequalities; descriptive analysis.
@@ -66,19 +76,29 @@ inequalities; descriptive analysis.
 
 \section{Introdução}
 
-Indicadores agregados permitem acompanhar resultados educacionais em
-diferentes escalas, mas não tornam equivalentes as populações, os denominadores
-ou os métodos de produção dos dados. O IDEB reúne desempenho e fluxo escolar. As proficiências
-do SAEB e as taxas de rendimento e de distorção idade-série (TDI)
-permitem examinar separadamente aspectos dessas trajetórias.
+Uma redução da taxa média de distorção idade-série pode refletir uma
+queda disseminada pelos estados ou uma mudança concentrada em poucas
+redes. Mesmo que todas as unidades federativas melhorem, as diferenças
+entre elas podem crescer se as reduções forem maiores onde a taxa já
+era baixa. Por isso, o acompanhamento do Ensino Fundamental requer
+examinar tanto o nível dos indicadores como a distribuição territorial
+das mudanças.
 
-O problema de pesquisa é: quais padrões de evolução temporal e diferenças
-entre Unidades da Federação aparecem nos indicadores educacionais da rede
-pública brasileira entre 2007 e 2023? O objetivo é descrever trajetórias e
-dispersões por indicador e etapa, sem inferir efeitos causais. O recorte
-corresponde a 27 UFs, rede pública e Anos Iniciais e Finais do Ensino
-Fundamental. O IDEB e o SAEB têm edições bienais; Rendimento e TDI são anuais
-na série examinada.
+A interpretação se torna mais complexa quando se comparam medidas de
+natureza distinta. O Índice de Desenvolvimento da Educação Básica (IDEB)
+combina rendimento e desempenho. Uma proficiência por disciplina do
+Sistema de Avaliação da Educação Básica (SAEB) registra uma dimensão
+específica da aprendizagem avaliada. O movimento de um índice composto
+não determina a direção de cada medida que ajuda a formá-lo.
+
+O estudo aborda três perguntas sobre a rede pública dos 26 estados e
+do Distrito Federal, aqui denominados unidades da Federação (UFs).
+Como mudaram as médias de rendimento, distorção idade-série, IDEB e
+proficiências entre 2007 e 2023? Até que ponto a redução da Taxa de
+Distorção Idade-Série (TDI) atingiu as mesmas UFs e estreitou as
+distâncias entre elas? Nas três últimas edições bienais da série,
+em quantas UFs as mudanças do IDEB e da proficiência em Matemática
+tiveram direções diferentes?
 
 Diferenças entre agregados estaduais não identificam desigualdades
 individuais, socioeconômicas ou de acesso. Ernica et al. propõem o IDeA para
@@ -97,7 +117,7 @@ etapa coincidem com parte do nosso recorte, mas a unidade de análise é a escol
 
 \section{Dados e definições}
 
-As fontes são arquivos e séries oficiais do INEP. Para cada indicador, a
+A análise utiliza séries oficiais do Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep). Para cada indicador, a
 unidade analisada é a observação publicada por UF, etapa, ano e, quando
 aplicável, disciplina. Os dados usados são os já harmonizados no projeto; a
 interpretação depende dos contratos e recortes documentados. A análise não
@@ -117,48 +137,109 @@ em pontos percentuais.
 
 \section{Método}
 
-O delineamento é quantitativo e descritivo, com dados secundários agregados.
-As estatísticas foram calculadas pelo script \texttt{analisar\_series.py} a
-partir das tabelas de fatos da camada Gold de TDI, IDEB, SAEB e Rendimento. Para cada combinação
-de ano, etapa e, quando aplicável, indicador ou disciplina, o script calcula
-média, mediana, mínimo, máximo e amplitude entre as 27 UFs, com o mesmo peso
-para cada unidade. O arquivo \url{resultados_descritivos.csv} contém os 190
-resumos anuais. TDI e Rendimento têm observações anuais; IDEB e SAEB
-preservam as nove edições bienais de 2007 a 2023. A PND 2025 não integra
-esta análise.
+\subsection{Construção do painel e cobertura}
 
-A execução \texttt{full} do pipeline foi concluída no commit
-\texttt{87dfd0b}; os 54 arquivos Raw passaram pela verificação SHA-256 e os
-19 controles de dados foram aprovados. A publicação Gold usada tem o
-identificador \texttt{0ceb844df9e64a3e90d3584b09bff712}. As médias abaixo
-descrevem as UFs igualmente ponderadas e não são estimativas nacionais nem
-ponderadas por matrícula.
+A unidade territorial é a UF. Distinguimos os Anos Iniciais e os Anos
+Finais do Ensino Fundamental, correspondentes, nas avaliações do SAEB,
+ao 5º e ao 9º ano. As taxas de rendimento e de distorção são anuais
+e abrangem a etapa escolar. O IDEB e as proficiências em Língua
+Portuguesa e Matemática têm nove edições bienais. A presença das duas
+etapas nas fontes permite acompanhar o território em recortes sucessivos.
+Os estudantes avaliados em uma edição não constituem uma coorte que
+este estudo acompanhe até a seguinte.
+
+As tabelas analíticas do projeto fornecem 918 observações de TDI,
+2.754 de rendimento, 486 de IDEB e 972 de proficiência. O total de 5.130
+é uma contagem de medidas agregadas. A Prova Nacional Docente de 2025
+fica fora do período e se refere a outra população. Em cada combinação
+de ano, etapa e medida, exigimos uma observação de cada uma das 27 siglas,
+sem valores ausentes ou chaves repetidas. Obtivemos 190 distribuições
+completas. Não interpolamos os anos sem avaliação bienal.
+
+O script \texttt{analisar\_series.py} gerou os resumos da publicação
+Gold \texttt{0ceb844d}, após a conferência dos 54 insumos e dos 19
+controles da revisão \texttt{87dfd0b}. Para os cálculos adicionais
+usamos outra publicação local, \texttt{90d5f19b}. Verificamos os hashes
+das quatro tabelas e reproduzimos os 190 resumos do arquivo
+\texttt{resultados\_descritivos.csv} antes de efetuar os pareamentos.
+Essa concordância permite comparar as estatísticas agregadas. A
+identificação das UFs nas diferenças pareadas provém da segunda publicação.
+
+\subsection{Nível e dispersão entre UFs}
+
+Para uma etapa e uma medida fixas, seja $x_{ut}$ o valor da UF $u$
+no ano $t$. A média $\bar{x}_t=\sum_{u=1}^{27}x_{ut}/27$ atribui o
+mesmo peso a cada unidade territorial. Uma UF com mais matrículas tem
+a mesma influência que uma UF com menos matrículas. A pergunta é sobre
+a distribuição dos indicadores das UFs. Uma estimativa da experiência
+do estudante médio exigiria outros pesos e denominadores.
+
+Calculamos também a mediana e a amplitude total, definida pela diferença
+entre máximo e mínimo. Para a TDI, acrescentamos a amplitude interquartil
+(AIQ), dada por $Q_{3,t}-Q_{1,t}$. Ordenados os 27 valores, usamos
+interpolação linear, com o primeiro quartil no ponto médio entre o
+7º e o 8º valores e o terceiro entre o 20º e o 21º. A amplitude total
+responde aos dois extremos. A AIQ permite avaliar se a metade central
+da distribuição também se aproximou ou se afastou.
+
+\subsection{Comparações dentro de cada UF}
+
+Calculamos $\Delta_u=x_{u,t_1}-x_{u,t_0}$ para cada UF, mantendo a etapa
+e a medida constantes. Contamos variações negativas, nulas e positivas
+na precisão dos dados publicados. Um empate indica que os valores
+divulgados coincidem. Arredondamos os resumos apenas após o cálculo.
+Como o painel é completo e os pesos são iguais, a média de
+$\Delta_u$ equivale à diferença das médias. O número de UFs com queda
+e a mediana das mudanças exigem o pareamento.
+
+O intervalo 2007--2023 descreve o período completo. Para examinar a
+sensibilidade ao ano de referência, separamos 2019--2021, 2021--2023 e
+2019--2023, que abrangem as últimas três edições comuns a todas as
+medidas. Combinamos os sinais das variações de IDEB e Matemática dentro
+da mesma UF e etapa na última janela. Essa análise exploratória permite
+verificar se uma melhora no índice coincidiu com aumento na proficiência
+específica. Como análises de sensibilidade, repetimos a comparação da TDI a partir
+de 2010, após a oscilação inicial da série, e a do SAEB a partir de 2013,
+quando o agregado passa a explicitar a inclusão da rede federal. Também
+examinamos o efeito de desconsiderar quedas de até um ponto em Matemática
+na contagem de movimentos divergentes. Essas escolhas foram feitas após
+a exploração das séries. Não estimamos efeitos de políticas ou da pandemia.
 
 \section{Resultados}
+
+\subsection{Mudança entre a primeira e a última edição}
+
+A Tabela~\ref{tab:resultados} apresenta as 14 séries separadas por
+etapa. A aprovação aumentou e a reprovação e o abandono recuaram nas
+médias das duas etapas. Nos Anos Finais, o aumento de 15,72 pontos
+percentuais na aprovação veio acompanhado de quedas de 8,93 pontos na
+reprovação e 6,79 no abandono. As três taxas compartilham o denominador.
+Ler as variações em conjunto evita contar a redistribuição entre
+situações escolares como três resultados independentes.
 
 \begin{table}[htbp]
 \centering
 \caption{Médias não ponderadas e intervalos entre UFs nos anos inicial e final.}
 \label{tab:resultados}
-\scriptsize
+\footnotesize
 \begin{tabularx}{\linewidth}{Xrrrr}
 \toprule
-Indicador e etapa & Média 2007 & Média 2023 & Variação & Faixa entre UFs em 2023 \\
+Indicador e etapa & 2007 & 2023 & Variação & Faixa em 2023 \\
 \midrule
-TDI -- Anos Iniciais (\%) & 27,30\% & 9,94\% & $-17,35$ p.p. & 3,10--19,30\% \\
-TDI -- Anos Finais (\%) & 41,45\% & 22,11\% & $-19,34$ p.p. & 8,50--35,30\% \\
-IDEB -- Anos Iniciais & 3,86 & 5,59 & $+1,73$ & 4,80--6,50 \\
-IDEB -- Anos Finais & 3,37 & 4,63 & $+1,26$ & 3,70--5,40 \\
-Rendimento -- Anos Iniciais, aprovação (\%) & 82,99\% & 96,19\% & $+13,21$ p.p. & 92,30--99,80\% \\
-Rendimento -- Anos Iniciais, reprovação (\%) & 13,13\% & 3,41\% & $-9,71$ p.p. & 0,20--7,00\% \\
-Rendimento -- Anos Iniciais, abandono (\%) & 3,89\% & 0,39\% & $-3,50$ p.p. & 0,00--1,60\% \\
-Rendimento -- Anos Finais, aprovação (\%) & 76,65\% & 92,37\% & $+15,72$ p.p. & 79,80--98,70\% \\
-Rendimento -- Anos Finais, reprovação (\%) & 15,00\% & 6,07\% & $-8,93$ p.p. & 0,80--17,00\% \\
-Rendimento -- Anos Finais, abandono (\%) & 8,34\% & 1,56\% & $-6,79$ p.p. & 0,20--4,10\% \\
-SAEB -- Anos Iniciais, Língua Portuguesa & 166,90 & 203,29 & $+36,39$ & 185,22--225,51 \\
-SAEB -- Anos Iniciais, Matemática & 183,48 & 213,21 & $+29,73$ & 193,75--239,52 \\
-SAEB -- Anos Finais, Língua Portuguesa & 224,36 & 249,74 & $+25,38$ & 230,61--265,44 \\
-SAEB -- Anos Finais, Matemática & 235,28 & 246,86 & $+11,57$ & 230,17--264,71 \\
+TDI -- Anos Iniciais (\%) & 27,30\% & 9,94\% & $-17{,}35$ p.p. & 3,10--19,30\% \\
+TDI -- Anos Finais (\%) & 41,45\% & 22,11\% & $-19{,}34$ p.p. & 8,50--35,30\% \\
+IDEB -- Anos Iniciais & 3,86 & 5,59 & $+1{,}73$ & 4,80--6,50 \\
+IDEB -- Anos Finais & 3,37 & 4,63 & $+1{,}26$ & 3,70--5,40 \\
+Rendimento -- Anos Iniciais, aprovação (\%) & 82,99\% & 96,19\% & $+13{,}21$ p.p. & 92,30--99,80\% \\
+Rendimento -- Anos Iniciais, reprovação (\%) & 13,13\% & 3,41\% & $-9{,}71$ p.p. & 0,20--7,00\% \\
+Rendimento -- Anos Iniciais, abandono (\%) & 3,89\% & 0,39\% & $-3{,}50$ p.p. & 0,00--1,60\% \\
+Rendimento -- Anos Finais, aprovação (\%) & 76,65\% & 92,37\% & $+15{,}72$ p.p. & 79,80--98,70\% \\
+Rendimento -- Anos Finais, reprovação (\%) & 15,00\% & 6,07\% & $-8{,}93$ p.p. & 0,80--17,00\% \\
+Rendimento -- Anos Finais, abandono (\%) & 8,34\% & 1,56\% & $-6{,}79$ p.p. & 0,20--4,10\% \\
+SAEB -- Anos Iniciais, Língua Portuguesa & 166,90 & 203,29 & $+36{,}39$ & 185,22--225,51 \\
+SAEB -- Anos Iniciais, Matemática & 183,48 & 213,21 & $+29{,}73$ & 193,75--239,52 \\
+SAEB -- Anos Finais, Língua Portuguesa & 224,36 & 249,74 & $+25{,}38$ & 230,61--265,44 \\
+SAEB -- Anos Finais, Matemática & 235,28 & 246,86 & $+11{,}57$ & 230,17--264,71 \\
 \bottomrule
 \end{tabularx}
 \legend{Variação entre médias das UFs, calculada com valores não arredondados;
@@ -168,32 +249,158 @@ mostra o mínimo e o máximo estaduais em 2023. Para IDEB e SAEB, a frequência
 Gold da execução identificada no método.}
 \end{table}
 
-Para a TDI dos Anos Iniciais, a média dos 27 valores estaduais foi 27,30\% em
-2007 e 9,94\% em 2023, redução de 17,35 pontos percentuais no recorte. Esses valores confirmam, após arredondamento, a série registrada no TCC \cite[p.~70]{garcia2026tcc}, que reporta a redução de 27,3\% para 9,9\%. O TCC é um registro anterior do mesmo projeto, não validação independente. Ao
-calcular primeiro a média temporal de cada UF, a mediana das 27 médias foi
-18,71\%; a menor foi 4,88\% em São Paulo e a maior, 28,02\% no Pará. Nos Anos
-Finais, a média das 17 médias anuais estaduais foi 32,27\%. Essas
-estatísticas descrevem distribuições territoriais agregadas, não taxas
-nacionais oficiais.
+As médias de proficiência aumentaram nas quatro séries entre 2007 e
+2023. O ganho médio em Matemática foi 29,73 pontos no 5º ano e 11,57
+no 9º. Na segunda série, quatro UFs terminaram o período abaixo do valor
+inicial, enquanto as demais 23 ficaram acima. Ao restringir a comparação a 2013--2023, a variação média do 9º ano
+em Matemática foi de $+8{,}42$ pontos, com queda em três UFs. Assim,
+o contraste entre alta média e queda em parte das UFs permanece no
+período com composição de rede mais próxima.
 
-Nos Anos Iniciais, as três últimas edições bienais mostram trajetórias
-distintas. A média das UFs em Matemática no SAEB passou de 216,67 pontos
-em 2019 para 205,00 em 2021 e 213,21 em 2023, abaixo do valor de 2019.
-Nos mesmos anos, o IDEB médio foi 5,52, 5,37 e 5,59, respectivamente.
-A amplitude da TDI, de 39,90 pontos percentuais em 2007, caiu para
-14,40 em 2021 e voltou a subir para 16,20 em 2023. Assim, entre
-2021 e 2023 a média da TDI diminuiu enquanto a distância entre os
-extremos estaduais aumentou. Essas comparações descritivas não
-isolam efeitos da pandemia ou de mudanças na cobertura das edições.
+\subsection{A queda da distorção foi disseminada?}
+
+A TDI média dos Anos Iniciais passou de 27,30\% para 9,94\%, redução
+de 17,35 pontos percentuais. O trabalho de conclusão de curso (TCC) de origem já registrava a passagem
+de 27,3\% para 9,9\% \cite[p.~70]{garcia2026tcc}. O pareamento acrescenta
+uma informação sobre o alcance territorial dessa queda. Entre 2007 e
+2023, as 27 UFs registraram redução, com magnitudes de 3,00 a 32,80
+pontos percentuais e mediana de 18,10. Nos Anos Finais, a redução
+também alcançou as 27 UFs, com magnitudes de 1,10 a 38,50 pontos
+e mediana de 20,00.
+
+\begin{figure}[htbp]
+\centering
+\caption{Distribuição anual da taxa de distorção idade-série entre as 27 UFs.}
+\label{fig:tdi}
+\includegraphics[width=.99\linewidth]{fig_tdi.pdf}
+\legend{Fonte: elaboração própria com os dados de TDI do Inep, 2007--2023.
+A faixa representa a metade central da distribuição territorial em cada ano.
+Os dois painéis usam a mesma escala.}
+\end{figure}
+
+A Figura~\ref{fig:tdi} mostra que a queda também ocorreu no centro da
+distribuição. Nos Anos Iniciais, a mediana caiu de 26,60\% para 9,90\%
+e a AIQ de 16,15 para 7,50 pontos percentuais. Nos Anos Finais, a
+mediana passou de 39,40\% para 22,90\% e a AIQ de 20,30 para 11,90
+pontos. Mesmo após a redução, o primeiro quartil dos Anos Finais em 2023
+(15,85\%) ainda excedia o terceiro quartil dos Anos Iniciais (13,70\%).
+A diferença entre etapas alcançava, portanto, a parte central das duas
+distribuições.
+
+O traçado também chama atenção para a passagem de 2007 a 2008. A
+média dos Anos Finais caiu de 41,45\% para 32,34\% e voltou a 36,46\%
+em 2010. Quando tomamos 2010 como base, a queda até 2023 alcança
+26 UFs nos Anos Finais e as 27 nos Iniciais. A redução generalizada
+persiste, mas a afirmação de que todas as UFs tiveram queda nas duas
+etapas depende do ano inicial.
+
+A amplitude total dos Anos Iniciais, de 39,90 pontos percentuais em
+2007, passou de 14,40 em 2021 para 16,20 em 2023. No último intervalo,
+a AIQ cresceu apenas de 7,40 para 7,50 pontos. O aumento de 1,80 ponto
+na distância entre extremos foi maior que a mudança na dispersão central.
+A média de 10,19\% em 2021 caiu para 9,31\% em 2022 e voltou a 9,94\%
+em 2023. Das 27 UFs, 17 registraram queda líquida entre 2021 e 2023 e
+dez registraram alta. Nos Anos Finais, a taxa caiu nas 27 UFs nesse
+mesmo intervalo.
+
+\subsection{A recuperação recente depende do ano de referência}
+
+Nos Anos Iniciais, a média das UFs em Matemática passou de 216,67
+pontos em 2019 para 205,00 em 2021 e 213,21 em 2023. Todas as UFs
+registraram queda no primeiro intervalo e alta no segundo. Apenas
+seis terminaram 2023 acima de 2019. O resultado muda de sentido ao
+trocar o ponto de partida, mesmo mantendo as mesmas UFs e a mesma
+disciplina.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Mudanças pareadas nas 27 UFs de 2019 a 2023, por etapa e indicador.}
+\label{tab:pares}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Variação por UF}&\multicolumn{3}{c}{Número de UFs}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Etapa & Indicador & Média & Mediana & Queda & Igual & Alta\\
+\midrule
+Iniciais & IDEB & $+0{,}07$ & $+0{,}10$ & 8 & 3 & 16\\
+ & Língua Portuguesa & $-0{,}52$ & $+0{,}07$ & 13 & 0 & 14\\
+ & Matemática & $-3{,}45$ & $-3{,}18$ & 21 & 0 & 6\\
+ & Aprovação & $+2{,}86$ & $+2{,}70$ & 0 & 0 & 27\\
+\midrule
+Finais & IDEB & $+0{,}17$ & $+0{,}20$ & 3 & 4 & 20\\
+ & Língua Portuguesa & $-0{,}24$ & $-0{,}06$ & 14 & 0 & 13\\
+ & Matemática & $-4{,}93$ & $-5{,}79$ & 22 & 0 & 5\\
+ & Aprovação & $+4{,}82$ & $+4{,}50$ & 1 & 0 & 26\\
+\bottomrule
+\end{tabular*}
+\legend{Fonte: elaboração própria, \texttt{variacoes\_pareadas.csv}. A unidade é o
+ponto da respectiva escala para IDEB e proficiências e o ponto percentual para
+aprovação. A mediana refere-se às 27 diferenças individuais entre as edições.}
+\end{table}
+
+A Tabela~\ref{tab:pares} mostra outro contraste em Língua Portuguesa
+nos Anos Iniciais. Mesmo com 14 UFs em alta e mediana de variação
+ligeiramente positiva, a média recuou 0,52 ponto. A frequência das
+altas não leva em conta a magnitude de cada mudança. Em Matemática
+nos Anos Finais, tanto a média quanto a mediana das diferenças foram
+negativas, e a queda atingiu 22 das 27 UFs.
+
+A aprovação também variou dentro do intervalo. Em 2019, 2020 e 2023,
+as médias foram, respectivamente, 93,34\%, 98,68\% e 96,19\% nos Anos
+Iniciais e 87,55\%, 97,29\% e 92,37\% nos Finais. Assim, os valores
+finais superaram os de 2019 e ficaram abaixo dos de 2020 nas duas etapas.
+
+\subsection{Quando o IDEB e a Matemática seguem direções diferentes}
+
+Nos Anos Iniciais, a média do IDEB foi 5,52 em 2019, 5,37 em 2021 e
+5,59 em 2023. O cruzamento por UF revela que, entre as 16 unidades em
+que o IDEB subiu de 2019 a 2023, dez apresentaram queda em Matemática.
+Nos Anos Finais, a combinação ocorreu em 15 das 20 UFs com alta do IDEB.
+As demais UFs com aumento do índice também tiveram aumento em Matemática
+nas respectivas etapas.
+
+\begin{figure}[htbp]
+\centering
+\caption{Variação da proficiência em Matemática e direção da mudança do IDEB por UF, 2019--2023.}
+\label{fig:pares}
+\includegraphics[width=.94\linewidth]{fig_mudancas.pdf}
+\legend{Fonte: elaboração própria, \texttt{mudancas\_uf.csv}. A posição horizontal
+indica a diferença de proficiência entre 2023 e 2019. A forma do marcador identifica
+o sinal da variação do IDEB na mesma UF. A proximidade de zero indica pequena diferença
+na escala de Matemática.}
+\end{figure}
+
+\FloatBarrier
+A Figura~\ref{fig:pares} mostra a magnitude dessas diferenças. Nos Anos Iniciais, Goiás teve alta de 0,10
+no IDEB e variação de $-0{,}02$ ponto em Matemática. No Espírito Santo,
+o IDEB subiu 0,20 e a proficiência caiu 1,68 ponto.
+Para verificar quanto a contagem depende de diferenças pequenas,
+repetimos a descrição considerando apenas quedas superiores a um ponto
+em Matemática. Ainda houve alta simultânea do IDEB em nove UFs nos Anos
+Iniciais e em treze nos Finais. O corte é uma verificação de sensibilidade
+descritiva, sem interpretação de relevância pedagógica ou significância
+estatística.
 
 \section{Discussão}
 
-As séries recalculadas mostram evolução distinta entre indicadores, etapas e
-disciplinas, bem como amplitude entre as UFs em 2023. Na TDI dos Anos
-Iniciais, por exemplo, os valores estaduais variam de 3,10\% a 19,30\%;
-essa dispersão não é representada apenas pela média de 9,94\%. Comparações
-entre 2007 e 2023 resumem extremos observados e não descrevem, por si sós,
-toda a trajetória ou os mecanismos associados às mudanças.
+As duas janelas de observação respondem a perguntas diferentes.
+De 2007 a 2023, a queda da TDI alcançou todas as UFs e foi acompanhada
+de redução da dispersão central. No intervalo de 2021 a 2023, o mesmo
+indicador apresentou trajetórias opostas entre as UFs nos Anos Iniciais.
+Uma avaliação baseada apenas no primeiro e no último ano deixaria de
+registrar a inflexão entre 2022 e 2023. Por outro lado, tomar apenas
+essa inflexão como tendência inverteria o sentido da mudança observada
+no período mais longo.
+
+A coexistência de alta do IDEB e queda em Matemática é compatível com
+a composição do índice, que também incorpora o rendimento e o desempenho
+em Língua Portuguesa \cite[p.~1--4]{inep2007notatecnicaideb}. A taxa de
+aprovação da etapa exibida na Tabela~\ref{tab:pares} contextualiza o fluxo
+escolar. Ela não substitui o cálculo do componente de rendimento do IDEB,
+que considera as taxas por série. Para atribuir a variação do índice a cada
+componente seria necessário reconstituir o cálculo com os insumos e as
+normalizações correspondentes em cada UF. As diferenças apresentadas
+aqui não fornecem essa decomposição.
 
 Diferenças territoriais agregadas não devem ser interpretadas como diferenças
 entre indivíduos ou como efeitos de políticas. O IDeA de Ernica et al. mede
@@ -227,16 +434,24 @@ para redes, níveis ou populações não incluídos.
 
 \section{Considerações finais}
 
-Entre 2007 e 2023, a média da TDI nos Anos Iniciais caiu 17,35 pontos
-percentuais. A redução da média não implica que as UFs se aproximem em
-todas as edições. De 2021 a 2023, por exemplo, a amplitude aumentou
-1,80 ponto percentual. No mesmo intervalo, o IDEB médio dos Anos Iniciais
-superou o patamar de 2019, enquanto a proficiência média em Matemática
-ficou abaixo dele. Esses resultados descrevem as 27 UFs com peso igual
-e preservam as diferenças de definição entre os indicadores.
+A queda da distorção idade-série entre 2007 e 2023 combinou redução nas
+27 UFs e estreitamento da metade central das distribuições nas duas
+etapas. Entre 2021 e 2023, porém, a queda da média nos Anos Iniciais
+coexistiu com aumento da taxa em dez UFs. O acompanhamento territorial
+ganha precisão quando a média vem acompanhada da distribuição das
+mudanças ocorridas dentro de cada unidade.
 
-\clearpage
+O mesmo princípio se aplica à leitura conjunta do IDEB e das
+proficiências. Entre 2019 e 2023, dez UFs nos Anos Iniciais e quinze
+nos Finais apresentaram alta do índice e queda em Matemática.
+Distinguir o índice composto, as disciplinas e os intervalos de
+observação evita atribuir a cada componente a trajetória do conjunto.
+
 \section*{Disponibilidade de dados e código}
+
+Os scripts \texttt{analisar\_series.py} e \texttt{analisar\_pares.py}, os
+resumos, as diferenças pareadas e as séries que originaram as figuras
+acompanham o manuscrito.
 
 Código e documentação: \href{https://github.com/miltonRafa/PipelineDadosEducacionais}{repositório do pipeline}.
 Commit científico analisado: \href{https://github.com/miltonRafa/PipelineDadosEducacionais/commit/87dfd0bd7fc33de6751ae29f0f2d8b0a29726c40}{\texttt{87dfd0b}}. Release do aplicativo: \href{https://github.com/miltonRafa/PipelineDadosEducacionais/releases/tag/v1.2.5}{v1.2.5} (tag no commit 76fe0ff, anterior ao commit analisado). DOI: [PENDENTE].
@@ -244,6 +459,8 @@ Referência institucional do TCC: [PENDENTE].
 
 \bibliographystyle{abntex2-alf}
 \begin{singlespace}
+\small
+\interlinepenalty=10000
 \bibliography{referencias}
 \end{singlespace}
 \end{document}

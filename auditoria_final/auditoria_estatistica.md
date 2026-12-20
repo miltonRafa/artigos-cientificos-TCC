@@ -42,3 +42,9 @@ As médias e amplitudes foram extraídas de `resultados_descritivos.csv`, sempre
 A amplitude da TDI aumentou 1,80 ponto percentual entre 2021 e 2023, enquanto a média caiu. Na comparação de 2023 com 2019, a média do IDEB superou o valor anterior e a de Matemática do SAEB permaneceu abaixo dele. A comparação não identifica efeitos da pandemia.
 
 O reteste do SAEB a partir da Raw gerou 972 observações Silver. Agrupando-as por ano, etapa e disciplina, foram recuperados os 36 resumos correspondentes no CSV do Artigo 3. Em todos os grupos coincidiram média, mediana, mínimo, máximo, amplitude e as listas de UFs nos dois extremos. As comparações numéricas respeitaram a precisão de oito casas do CSV. Os resultados vêm das mesmas fontes do projeto.
+
+## Verificação da análise ampliada
+
+Em `analisar_pares.py` a publicação `90d5f19b` forneceu os quatro arquivos de fatos após validação de seus hashes e reprodução dos 190 resumos. A Tabela 2 tem oito linhas com média da diferença, mediana da diferença e três contagens, somando 40 números. Com os 70 da Tabela 1, são 110 números verificados por `test_consistencia.py`. A AIQ é a diferença entre quartis interpolados. A série inclui 34 distribuições de TDI e 62 comparações de intervalos entre todas as medidas, incluindo análises de sensibilidade.
+
+A janela 2007–2023 indica queda da TDI nas duas etapas nas 27 UFs. Ao deslocar o início para 2010, a contagem nos Anos Finais passa a 26. A comparação de 2013 com 2023 mantém queda em Matemática em três UFs nos Anos Finais. Os 54 pares de UF e etapa na Figura 2 provêm de `mudancas_uf.csv`. A escolha dos intervalos adicionais e do corte de um ponto em Matemática ocorreu após examinar os dados.

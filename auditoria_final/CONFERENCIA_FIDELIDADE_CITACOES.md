@@ -73,3 +73,7 @@ A paginação da cartilha **Taxas de rendimento escolar** foi corrigida na seç�
 | A2, ambiente computacional | Dhruv e Dubey, v2, pp. 2–5, descrevem versões, ambiente e estrutura de um experimento Flash-X. Os resultados do teste no Windows provêm dos relatórios do projeto. |
 | A3, comparações territoriais | A Tabela 2 de Buranello et al. mostra redução de 2018 a 2021 em cada uma das cinco regiões. A p. 1 de Venâncio et al. delimita o IDEB de 2005 a 2023 e a p. 38 retoma a comparação com as metas do ES. Nenhuma das fontes valida numericamente a média das 27 UFs. |
 | A3, PISA | Na edição publicada de Cito e Marôco, a p. 1 descreve a hierarquia estudante–escola–estado e a p. 23 localiza a ressalva sobre amostragem estadual. |
+
+## Ajustes da versão ampliada
+
+A discussão do Artigo 3 remete às pp. 1–4 da nota do Inep. A p. 2 apresenta o desempenho em Português e Matemática e as páginas seguintes explicitam a padronização e o rendimento por série. A leitura dos dois componentes em conjunto não atribui causalidade às mudanças observadas. Os novos cálculos dos três manuscritos estão vinculados às respectivas matrizes de evidências. O confronto por chave em cópias da Silver e as variações pareadas por UF são análises da versão ampliada, sem atribuição desses resultados ao TCC.

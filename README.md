@@ -44,4 +44,8 @@ O [relatório final](auditoria_final/relatorio_final.md) liga os resultados às 
 
 ## Verificação local
 
-Na raiz, execute `python -B auditoria_final/test_consistencia.py -v` para conferir os vínculos entre consultas, triagem, fichas, DOI, citações e a tabela estatística. A checagem usa a biblioteca padrão do Python e os arquivos versionáveis. Ela não repete consultas às bases nem avalia o mérito científico das referências.
+Na raiz, execute `python -B auditoria_final/test_consistencia.py -v` para conferir os vínculos entre consultas, triagem, fichas, DOI, citações, ensaios e as duas tabelas estatísticas. A checagem usa a biblioteca padrão do Python e os arquivos versionáveis. Ela não repete consultas às bases nem avalia o mérito científico das referências.
+
+## Análises e figuras
+
+As versões ampliadas incluem sete tabelas e quatro figuras. Os três gráficos vetoriais em PDF estão nas pastas dos manuscritos. O diagrama do Artigo 1 é compilado com TikZ. Para conferir os ensaios, gerar as figuras novamente ou repetir o processamento sobre dados locais, consulte o [roteiro dos cálculos](auditoria_final/REPRODUZIR_ANALISES.md).

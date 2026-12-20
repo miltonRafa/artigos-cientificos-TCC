@@ -6,6 +6,14 @@
 \usepackage{geometry}
 \usepackage{setspace}
 \usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage[section]{placeins}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\belowcaptionskip}{5pt}
 \usepackage{tabularx}
 \usepackage[hidelinks]{hyperref}
 \usepackage[alf]{abntex2cite}
@@ -24,46 +32,45 @@ Universidade do Estado de Minas Gerais, Unidade Ituiutaba\\
 \maketitle
 
 \begin{abstract}
-Bases públicas educacionais brasileiras são publicadas em formatos,
-granularidades e esquemas que variam entre indicadores e edições. Este artigo
-descreve uma arquitetura automatizada para integrar fontes do Instituto
-Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (INEP) e
-disponibilizá-las para análise dimensional. O estudo de caso organiza a
-aquisição, a preservação de insumos, a ingestão, a harmonização e a publicação
-em camadas Raw, Bronze, Silver e Gold. A documentação e o código registram
-exemplos de mudanças de posição de colunas, categorias, periodicidade e
-granularidade, além de decisões específicas para não substituir agregados
-oficiais por reconstruções incompatíveis. A documentação da versão examinada
-registra 54 insumos, 35 etapas no comando completo, 63 arquivos Parquet e
-cinco fatos com cinco dimensões. Uma execução local do pipeline no commit
-\texttt{87dfd0b} validou os 54 insumos e aprovou os 19 controles de dados. A
-contribuição examinada é a combinação situada de regras explícitas
-de integração, preservação da origem e organização analítica, não o emprego
-isolado de uma tecnologia.
+Uma coluna de uma planilha educacional pode representar etapas de ensino
+distintas em edições consecutivas. Investigamos como integrar séries do
+Inep preservando o vínculo entre a observação analítica e a fonte. O estudo
+combina inspeção de código, reexecução local e confronto de agregados
+para quatro indicadores da rede pública das 27 unidades federativas, de
+2007 a 2023. Identificamos as mudanças de posição e de categoria em
+rendimento e distorção idade-série e comparamos o uso de nomes técnicos e
+de posições na leitura do IDEB e do SAEB. A transformação produziu 5.130
+observações históricas. Para o SAEB 2023, confrontamos as proficiências
+oficiais com médias de escolas ponderadas pelo número de presentes. Das
+108 reconstruções, 104 ficaram acima do valor publicado. A diferença
+absoluta média foi de 1,39 ponto. O caso mostra como a escolha da fonte
+de agregação afeta o valor publicado mesmo depois de resolvidas as
+diferenças de formato. A arquitetura mantém os agregados oficiais nas
+tabelas analíticas e conserva a informação de origem na etapa de tratamento.
 \end{abstract}
 
 \noindent\textbf{Palavras-chave}: engenharia de dados; integração de dados
 públicos; harmonização histórica; modelagem dimensional; indicadores
 educacionais.
 
+\newpage
 \begin{otherlanguage}{english}
 \begin{abstract}
-Brazilian public education datasets are released in formats, granularities,
-and schemas that vary across indicators and editions. This paper describes an
-automated architecture to integrate data from Brazil's National Institute for
-Educational Studies and Research (INEP) and prepare it for dimensional
-analysis. The case study separates acquisition, source preservation,
-ingestion, harmonization, and publication into Raw, Bronze, Silver, and Gold
-layers. The code and technical documentation record changes in column
-positions, categories, periodicity, and granularity, as well as decisions to
-preserve official aggregates instead of replacing them with incompatible
-reconstructions. The examined pipeline revision contains 54 verified Raw
-inputs, 35 stages in the full command, 63 Parquet files, and five fact tables
-with five dimensions. In a local execution at commit \texttt{87dfd0b}, the 54
-input hashes and all 19 data controls passed. The contribution under
-investigation is the situated combination of explicit integration rules,
-source traceability, and analytical organization, rather than the isolated
-use of a particular technology.
+The same spreadsheet column can represent different school grades in
+successive data releases. We examine how to integrate Brazilian educational
+indicators while retaining a link between analytical records and source
+data. We inspected code, reran the pipeline locally and compared aggregates
+for four public education indicators covering Brazil's 27 federative units
+from 2007 to 2023. We traced changes in column positions and categories
+for school outcomes and age-grade distortion and examined how technical
+names and positions identify IDEB and SAEB measures. The historical
+tables contain 5,130 records. For the 2023 SAEB assessment, we compared
+official state scores with school means weighted by the number of students
+present. Of 108 reconstructed scores, 104 exceeded the official value.
+The mean absolute difference was 1.39 points. Resolving changes in file
+format still leaves a consequential decision about the source of the
+aggregate. The pipeline retains official aggregates for analysis and
+records their origin during transformation.
 \end{abstract}
 \noindent\textbf{Keywords}: data engineering; public data integration;
 historical harmonization; dimensional modeling; educational indicators.
@@ -71,27 +78,32 @@ historical harmonization; dimensional modeling; educational indicators.
 
 \section{Introdução}
 
-Indicadores educacionais públicos permitem acompanhar diferentes dimensões da
-Educação Básica, mas sua disponibilidade não implica que bases de diferentes
-anos possam ser concatenadas sem auditoria. As fontes do INEP utilizadas pelo
-projeto incluem planilhas e arquivos tabulares que variam em leiaute,
-categorias e granularidade. A análise depende, portanto, de decisões
-explícitas que preservem o significado do dado durante a integração.
+Em 2007, a coluna 15 da planilha de rendimento escolar contém a taxa de
+aprovação dos Anos Iniciais do Ensino Fundamental. Na edição seguinte, a
+mesma posição contém a aprovação dos Anos Finais. Um programa que continue
+a ler a coluna 15 pode devolver uma porcentagem válida, associada à etapa
+errada. Esse exemplo ilustra uma dificuldade de trabalhar com séries
+históricas publicadas em arquivos anuais.
 
-O problema investigado é: como uma arquitetura automatizada de Engenharia de
-Dados pode integrar e harmonizar historicamente bases públicas educacionais
-heterogêneas, mantendo correspondência semântica e disponibilizando estruturas
-adequadas ao consumo analítico? O objetivo deste artigo é descrever e avaliar
-as decisões de arquitetura e transformação implementadas no pipeline do
-projeto. O recorte histórico compreende IDEB, SAEB, Rendimento Escolar e TDI
-entre 2007 e 2023; a PND 2025 é tecnicamente processada em fluxo separado.
+Outra dificuldade surge quando duas fontes permitem construir uma medida
+com o mesmo rótulo. No Sistema de Avaliação da Educação Básica (SAEB), a
+proficiência de uma Unidade da Federação (UF) pode ser consultada na
+planilha estadual. Também é possível calcular uma média das escolas da UF.
+Para decidir qual valor incorporar à série é preciso explicitar a unidade
+de observação e examinar se os dois procedimentos coincidem.
+
+Investigamos como automatizar essas escolhas nas séries do Instituto Nacional
+de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep). O recorte reúne
+o Índice de Desenvolvimento da Educação Básica (IDEB), o SAEB, as taxas de
+rendimento e a Taxa de Distorção Idade-Série (TDI), de 2007 a 2023.
+A Prova Nacional Docente (PND) de 2025 entra apenas no inventário técnico.
 
 Há antecedentes diretamente relacionados à integração de dados educacionais
-brasileiros. Wanderley et al. descrevem uma solução de BI com ETL e painéis
+brasileiros. Wanderley et al. descrevem uma solução de inteligência de negócios (BI) com extração, transformação e carga (ETL) e painéis
 para indicadores e séries históricas municipais do Acre, incluindo avaliação
 de usabilidade \cite[p.~369--372, 373--378, 383--384]{wanderley2021rttc}.
 Branco, Dias Júnior e Jezine descrevem o Ecoedu.PB, ecossistema
-estadual que integra bases do INEP e do IBGE, aplica modelagem dimensional e
+estadual que integra bases do INEP e do Instituto Brasileiro de Geografia e Estatística (IBGE), aplica modelagem dimensional e
 disponibiliza painéis em escalas intra e interestadual
 \cite[p.~8--17]{branco2024ecoedu}. Ilha desenvolve um
 Data Warehouse com indicadores do INEP para apoiar a gestão escolar municipal
@@ -103,47 +115,55 @@ sintéticos \cite[p.~302--305]{soares2026panorama}. Mais recentemente,
 Rodrigues et al. articulam ETL, orquestração,
 persistência em camadas, rastreabilidade e consumo analítico no DataIF, estudo
 de caso com microdados da Plataforma Nilo Peçanha
-\cite[p.~1--3, 9--16]{rodrigues2026dataif}. Em conjunto, esses trabalhos
-mostram que integração educacional, arquitetura em camadas, DW e visualização
-territorial já possuem antecedentes; suas fontes, unidades de análise e
-objetivos diferem do recorte deste artigo.
-O presente estudo delimita-se às regras por edição para quatro séries
-escolares nacionais, à separação da PND, à preservação do grão e da origem e à
-execução validada do pipeline. Essa delimitação descreve o artefato examinado;
-não estabelece superioridade nem pioneirismo.
+\cite[p.~1--3, 9--16]{rodrigues2026dataif}.
 
 \section{Fundamentação e trabalhos correlatos}
 
-A harmonização não é apenas a combinação de arquivos: Cheng et al. discutem
-dimensões sintáticas, estruturais e semânticas, além de decisões e trade-offs
-que afetam a comparabilidade dos dados \cite[p.~2--8]{cheng2024harmonization}. Neste
-estudo, integração designa o fluxo de ingestão e organização; harmonização
-designa as regras explícitas que preservam ou tornam comparáveis os
-significados entre edições. A modelagem dimensional exige que cada fato tenha
-grão definido antes da agregação e que dimensões forneçam contexto de
-filtragem \cite{microsoft2025fabricfatos}. A comparação dos antecedentes e
-candidatos lidos está resumida na matriz de trabalhos correlatos; ela delimita
-as diferenças documentadas e não pretende ser uma revisão sistemática
-exaustiva.
+Uma forma de comparar essas soluções é perguntar qual informação precisa
+sobreviver à transformação. Para o usuário de um painel municipal importa
+recuperar o município e o período a que se refere uma medida. Para quem
+audita a série nacional também importa descobrir de qual linha e de qual
+edição veio a medida, sobretudo quando o produtor mudou o leiaute. A
+matriz de trabalhos correlatos que acompanha este estudo situa os casos
+por fonte, unidade e forma de validação. A seleção é dirigida ao problema
+de integração e não pretende cobrir toda a produção sobre o tema.
 
-O pipeline analisado separa quatro camadas de dados. A Raw identifica e
-preserva os arquivos de origem; a Bronze converte as fontes para uma
-representação tabular preservando valores e metadados; a Silver aplica
-seleções e harmonizações específicas; e a Gold organiza os dados em fatos e
-dimensões para o Power BI. A camada de consumo não é confundida com a camada
-de processamento. O conceito de grão e a separação entre medidas e dimensões
-são centrais para interpretar essa organização \cite{microsoft2025fabricfatos}.
+Cheng et al. discutem dimensões sintáticas, estruturais e semânticas
+da harmonização \cite[p.~2--8]{cheng2024harmonization}. No recorte
+educacional, converter uma vírgula decimal é uma decisão sintática.
+Transformar colunas anuais em linhas é uma decisão estrutural. Já a
+interpretação da categoria de rede pública depende das dependências
+administrativas incluídas na fonte. A resolução dos dois primeiros
+problemas ainda deixa aberta a questão da população representada.
+
+O grão de uma tabela de fatos define o que uma linha representa. As
+dimensões fornecem o contexto de filtragem e as medidas registram os
+valores a analisar \cite{microsoft2025fabricfatos}. É esse princípio
+que orienta a separação entre a tabela de indicadores anuais e a de
+proficiências por disciplina. Padronizar uma chave territorial facilita
+o uso de um filtro comum, mas não assegura uma relação de um para um
+entre as linhas das duas tabelas.
 
 \section{Metodologia}
 
-O estudo é um estudo de caso documental e aplicado sobre um artefato de
-software já desenvolvido. A unidade de análise compreende os scripts de
-ingestão e transformação, os validadores, os manifestos, a documentação do
-modelo dimensional e os registros de execução do repositório. O PDF definitivo
-do TCC e seus arquivos LaTeX são fontes secundárias internas para localizar
-decisões e resultados previamente reportados
-\cite[p.~53--54, 106--107]{garcia2026tcc}. A atribuição
-de um desenho formal de Design Science Research não é feita retrospectivamente.
+O estudo de caso acompanha a transformação de uma medida publicada em
+uma observação das tabelas de fatos. O trabalho de conclusão de curso (TCC)
+documenta a arquitetura inicial e seus controles
+\cite[p.~53--54, 106--107]{garcia2026tcc}. Para esta análise, inspecionamos
+seis módulos de ingestão, cinco de transformação intermediária e seis de
+construção de fatos e dimensões na revisão \texttt{87dfd0b}. A seleção
+abrange a passagem dos arquivos de origem ao modelo analítico. Consultas
+e filtros aplicados posteriormente pelos usuários dos painéis ficam fora
+do objeto analisado.
+
+Para cada série identificamos a periodicidade, a forma de localizar o
+campo, os filtros de população, a chave da observação e o local em que a
+origem fica registrada. Agrupamos edições consecutivas quando as regras
+apresentadas eram iguais. Em seguida calculamos quantas linhas deveriam
+resultar do produto das dimensões e confrontamos esse total com os
+arquivos gerados. O teste de agregação foi restrito ao SAEB de 2023, para
+o qual o acervo contém simultaneamente o arquivo escolar e a planilha
+estadual. Essa escolha permite comparar as duas rotas na mesma edição.
 
 As regras de seleção e harmonização foram confrontadas com a documentação por
 indicador e com os scripts correspondentes. A contagem de etapas foi
@@ -174,14 +194,71 @@ organizadas em cinco fatos e cinco dimensões; a PND inclui dimensões próprias
 de área e município. Essas características de arquitetura e controle são
 descritas no TCC \cite[p.~53--54, 106--107]{garcia2026tcc}.
 
-\subsection{Exemplos de harmonização histórica}
+\begin{figure}[htbp]
+\centering
+\caption{Caminhos do resultado estadual e dos dados escolares do SAEB 2023.}
+\label{fig:fluxo}
+\begin{tikzpicture}[font=\sffamily\footnotesize,
+ caixa/.style={draw=teal!70!black,fill=teal!5,rounded corners=2pt,align=center,
+ text width=2.95cm,minimum height=1.4cm,inner sep=3pt},
+ liga/.style={-{Stealth[length=2mm]},thick,teal!65!black}]
+\foreach \x/\nome in {0/Raw,4/Bronze,8/Silver,12/Gold}{
+\node[font=\sffamily\small\bfseries] at (\x,1.15) {\nome};}
+\node[caixa] (r) at (0,0) {Planilha oficial\\aba Estados};
+\node[caixa] (b) at (4,0) {Tabela estadual\\1.553 linhas};
+\node[caixa] (s) at (8,0) {Rede pública\\27 UFs, 4 medidas};
+\node[caixa] (g) at (12,0) {108 observações\\estaduais de 2023};
+\node[caixa] (e) at (0,-2.25) {Arquivo de escolas\\CSV};
+\node[caixa] (f) at (4,-2.25) {Registros escolares\\e cabeçalho};
+\node[caixa,draw=orange!70!black,fill=orange!7] (v) at (8,-2.25) {Médias ponderadas\\por presentes};
+\node[caixa,draw=orange!70!black,fill=orange!7] (z) at (12,-2.25) {Comparação com\\o valor oficial};
+\draw[liga] (r)--(b);\draw[liga] (b)--(s);\draw[liga] (s)--(g);\draw[liga] (e)--(f);
+\draw[liga,dashed] (f)--(v);\draw[liga,dashed] (v)--(z);
+\draw[liga,dashed] (r.south east) -- (1.95,-1.12) -| (z.north);
+\end{tikzpicture}
+\legend{Fonte: elaboração própria. Setas contínuas indicam o processamento dos dados.
+As tracejadas representam a auditoria auxiliar, externa à produção das tabelas Silver e Gold.}
+\end{figure}
 
-Nas planilhas de Rendimento, a configuração de transformação associa a taxa
-de aprovação dos Anos Iniciais à coluna 15 em 2007, à coluna 14 entre 2008 e
-2010 e à coluna 6 entre 2011 e 2015. A implementação registra o mapeamento
-por ano e conserva a posição de origem, em vez de presumir um cabeçalho
-constante; a tabela do TCC registra os mapeamentos físicos por período
-\cite[p.~86]{garcia2026tcc}.
+\subsection{Posição, categoria e nome técnico}
+
+A Tabela~\ref{tab:posicao} explicita por que se mantêm configurações
+distintas para arquivos do mesmo ano. Em 2015, a TDI deslocou a posição
+da UF e das duas medidas. O rendimento manteve as posições do ano anterior,
+mas mudou a categoria usada para reconhecer a rede pública. Um ajuste global
+para todas as planilhas de 2015 corrigiria uma fonte à custa da outra.
+O TCC documenta os deslocamentos do rendimento \cite[p.~86]{garcia2026tcc}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Colunas físicas da UF, da aprovação e da TDI por edição.}
+\label{tab:posicao}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrl@{}}
+\toprule
+& \multicolumn{3}{c}{Rendimento} & \multicolumn{3}{c}{TDI} & Rede nas duas fontes\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Edição & UF & AI & AF & UF & AI & AF & Categoria normalizada\\
+\midrule
+2007       &3&15&16&3&15&16& publico\\
+2008--2010 &2&14&15&3&15&16& publico\\
+2011--2014 &2&6&7&3&7&8& publico\\
+2015       &2&6&7&4&8&9& publica\\
+2016       &3&7&8&3&7&8& publica\\
+2017--2023 &2&6&7&2&6&7& publica\\
+\bottomrule
+\end{tabular*}
+\legend{Fonte: configurações dos transformadores Silver, revisão \texttt{87dfd0b}.
+A contagem começa em 1. AI e AF indicam Anos Iniciais e Finais. Em Rendimento
+mostram-se apenas as colunas de aprovação. Os rótulos seguem a grafia após normalização.}
+\end{table}
+
+No IDEB, cada etapa chega à Silver em uma tabela própria e as edições
+ocupam colunas. Para cada ano o transformador exige uma ocorrência do campo
+\texttt{VL\_OBSERVADO\_} seguido do ano. Se o campo estiver ausente ou
+duplicado, o processamento é interrompido. A busca pelo identificador
+permite distinguir o resultado observado de outros valores apresentados
+na planilha. Ao converter a tabela para o formato longo, o ano deixa
+de fazer parte do nome do campo e passa a compor a chave da linha.
 
 No SAEB, o formato do cabeçalho determina como localizar a proficiência.
 Em 2011, o código procura os nomes \texttt{MEDIA\_LP} e \texttt{MEDIA\_MT}
@@ -192,16 +269,22 @@ edição estão descritos no TCC \cite[p.~90]{garcia2026tcc}. Na reexecução
 local, o validador confrontou as 972 observações da Silver com a Bronze
 das nove edições e confirmou a origem de cada valor.
 
-Uma decisão relevante de integração foi não reconstruir o agregado estadual
-oficial do SAEB 2023 a partir de médias escolares ponderadas pelo número de
-presentes. A reexecução local comparou 108 médias: nenhuma coincidiu com o
-resultado oficial após arredondamento a duas casas decimais; o erro absoluto
-médio foi 1,39 ponto. O pipeline preserva o agregado oficial para a fato
-correspondente. Esse resultado não demonstra a causa das diferenças nem
-invalida os dados escolares; delimita a população estatística que o pipeline
-afirma representar. O TCC registra o mesmo confronto, com estatísticas
-descritivas adicionais, sem identificar a causa das diferenças
-\cite[p.~61]{garcia2026tcc}.
+\subsection{Como localizar uma observação}
+
+Considere a proficiência de Matemática dos Anos Iniciais em Minas Gerais
+em 2023. Na tabela de fatos, a combinação de ano, UF, rede, etapa e
+disciplina localiza o valor 224,05. A mesma chave na Silver permite chegar
+à linha de origem 734 e à coluna \texttt{col\_011} da aba Estados. Nessa
+linha, a dependência administrativa abrange as redes federal, estadual e
+municipal, e os campos de localização e capital indicam o total. Os filtros
+são necessários porque a aba também apresenta recortes parciais da UF.
+
+Em 2011, o mesmo recorte de etapa e disciplina para Minas Gerais conduz à
+linha 2.729 do arquivo CSV, à coluna 11 e ao valor 225,70. A igualdade das
+posições é circunstancial. Naquele arquivo, o código 5 identifica a rede
+pública e os códigos 0 selecionam todas as localizações e categorias de
+capital. Assim, uma consulta que recupere apenas o número da coluna perde
+a regra que selecionou a linha.
 
 \subsection{Grão e modelo dimensional}
 
@@ -214,67 +297,121 @@ etapa; área e município qualificam a PND. As médias exibidas pelo painel são
 não ponderadas salvo quando explicitamente documentadas. O grão, o conjunto de
 fatos e as dimensões estão documentados no TCC \cite[p.~59--60]{garcia2026tcc}.
 
-\section{Resultados documentados}
+\section{Resultados}
+
+\subsection{Cobertura das séries e risco de duplicação}
+
+A execução \texttt{0ceb844d} gerou 48 arquivos Parquet na Bronze, cinco
+na Silver e dez na Gold. A Tabela~\ref{tab:inventario} decompõe o total
+histórico da Gold. Cada edição contribui com 54 combinações de UF e etapa.
+A quantidade de medidas dentro de cada combinação explica a diferença
+entre as tabelas de fatos.
 
 \begin{table}[htbp]
-\centering
-\caption{Inventário reportado para a versão técnica examinada.}
+\centering\small
+\caption{Formação das 5.130 observações históricas da rede pública.}
 \label{tab:inventario}
-\begin{tabularx}{\linewidth}{lX}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrlr@{}}
 \toprule
-Item & Evidência documentada \\
+Série & Edições & UFs $\times$ etapas & Medidas por combinação & Linhas\\
 \midrule
-Insumos oficiais Raw & 54 arquivos no manifesto \\
-Etapas do comando \texttt{full} & 35 (12 Bronze, 10 Silver e 13 Gold) \\
-Saídas Parquet & 48 Bronze, 5 Silver e 10 Gold; total 63 \\
-Fatos históricos & 5.130 observações em quatro fatos \\
-Modelo Gold & cinco fatos e cinco dimensões \\
-Cobertura histórica & 2007--2023, 27 UFs e duas etapas, com periodicidades próprias \\
+TDI & 17 & 54 & Uma taxa & 918\\
+Rendimento & 17 & 54 & Três situações escolares & 2.754\\
+IDEB & 9 & 54 & Um índice & 486\\
+SAEB & 9 & 54 & Duas disciplinas & 972\\
 \bottomrule
-\end{tabularx}
-\legend{Fonte: execução \texttt{0ceb844d} no commit \texttt{87dfd0b}; README,
-relatório de execução e TCC, pp.~59--60, registram o inventário e o modelo
-documentado \cite{garcia2026tcc}.}
+\end{tabular*}
+\legend{Fonte: elaboração própria com os arquivos Gold do projeto. Para o inventário
+anterior, ver \cite[p.~59--60]{garcia2026tcc}. Excluem-se as 759.140 linhas da PND 2025.}
 \end{table}
 
-As contagens da tabela descrevem o escopo do caso, não uma medida de
-desempenho comparativa entre arquiteturas. A cardinalidade das tabelas de fatos depende
-do indicador e do número de medidas por unidade de observação. O projeto
-também registra 759.140 linhas analíticas da PND 2025, população que não deve
-ser adicionada às séries escolares. A execução local foi vinculada ao
-manifesto Raw e à publicação Gold; os dados não são versionados junto ao
-manuscrito.
+A granularidade condiciona também a análise conjunta das séries. Em uma
+edição bienal, uma UF e uma etapa correspondem a três linhas de rendimento
+e duas de proficiência. Uma junção apenas por ano, UF, rede e etapa
+produziria seis pares. Cada proficiência apareceria três vezes, e cada
+taxa, duas. Embora algumas médias possam permanecer invariantes sob
+repetição uniforme, as contagens deixam de representar observações de
+origem. Uma alternativa é selecionar previamente a situação escolar e a
+disciplina que interessam à pergunta de pesquisa e testar a unicidade das
+duas tabelas antes da junção.
+
+\subsection{Consequências da escolha da fonte de agregação}
+
+A Figura~\ref{fig:fluxo} distingue a publicação estadual da reconstrução
+escolar. Na aba Estados, selecionamos a rede pública e os totais de
+localização e capital. Na Bronze escolar, restringimos a análise às
+escolas públicas com média disponível e número de presentes positivo
+na etapa. Para cada UF $u$ e medida $m$, calculamos a média candidata
+$\widehat{P}_{um}$ e a diferença $d_{um}$ em relação ao valor oficial $P_{um}$:
+\[
+\widehat{P}_{um}=\frac{\sum_{i\in E_{um}} n_{im}\,p_{im}}{\sum_{i\in E_{um}} n_{im}},
+\qquad d_{um}=\widehat{P}_{um}-P_{um}.
+\]
+O conjunto $E_{um}$ contém as escolas elegíveis, $p_{im}$ é a proficiência
+média da escola e $n_{im}$ é o número de presentes na etapa. O peso tem
+função descritiva neste exercício. A fórmula não pretende reproduzir a
+metodologia de estimação do Inep. Comparamos os valores arredondados a
+duas casas para contar coincidências e usamos a precisão original para
+resumir as diferenças.
+
+Em Minas Gerais, 4.079 escolas contribuíram para a reconstrução de
+Matemática dos Anos Iniciais. Os pesos somaram 193.343 presentes. A
+estimativa de 224,88 pontos ficou 0,83 ponto acima dos 224,05 publicados.
+Nas 108 comparações, nenhuma coincidiu a duas casas, resultado também
+registrado no TCC \cite[p.~61]{garcia2026tcc}. A diferença absoluta média
+foi 1,39 ponto. A distribuição por etapa e disciplina permite examinar a
+direção e a extensão das discrepâncias.
+
+\begin{figure}[htbp]
+\centering
+\caption{Diferença entre a reconstrução escolar e o agregado oficial do SAEB em 2023.}
+\label{fig:dif}
+\includegraphics[width=.98\linewidth]{fig_diferencas.pdf}
+\legend{Fonte: cálculo próprio com a planilha estadual e a Bronze escolar. Cada ponto
+representa uma UF. O deslocamento vertical separa pontos próximos. As siglas identificam
+a maior diferença positiva de cada série.}
+\end{figure}
+
+\FloatBarrier
+Em cada uma das quatro linhas da Figura~\ref{fig:dif}, a reconstrução
+superou a publicação em 26 UFs. Alagoas apresentou as quatro diferenças
+negativas. As diferenças absolutas médias em Língua Portuguesa e Matemática
+foram, respectivamente, 0,94 e 1,01 ponto nos Anos Iniciais e 1,82 e 1,79
+nos Finais. A maior distância ocorreu no Rio Grande do Sul em Matemática
+dos Anos Finais, com 261,33 pontos reconstruídos e 255,18 oficiais.
+A predominância de um sinal orienta a investigação das regras de agregação,
+mas os dados disponíveis não permitem atribuí-la a um componente específico.
 
 \section{Discussão}
 
-O caso mostra que a harmonização não se reduz a renomear colunas. As regras
-dependem de posição, edição, categoria, rede e granularidade da fonte. A
+A
 preservação de identificadores de origem na Silver permite inspecionar
 transformações sem projetar todos os metadados de auditoria na camada de
-consumo. A decisão de conservar um agregado oficial quando a reconstrução a
-partir de outra granularidade diverge também explicita que duas estatísticas
-derivadas de populações distintas não são intercambiáveis.
+consumo. No caso de Minas Gerais, a coluna e a linha ajudam a localizar
+o valor publicado. A lista de escolas e os pesos respondem a outra
+questão, a de como foi construída a alternativa. Preservar os dois
+percursos permite investigar a diferença sem substituir o dado de origem.
 
-Wanderley et al. articulam ETL, um banco relacional e painéis de indicadores
-municipais, com séries de 2013 a 2019 e avaliação de usabilidade
-\cite[p.~369--372, 373--378, 383--384]{wanderley2021rttc}. O Ecoedu.PB integra
-indicadores da educação básica paraibana, usa modelagem dimensional e oferece
-painéis intra e interestaduais \cite[p.~8--17]{branco2024ecoedu}; o Data
-Warehouse de Ilha organiza indicadores do INEP para gestão escolar municipal
-\cite[p.~87--89]{ilha2021dissertacao}. Barros et al. documentam workflow e
-metadados para bases de educação e população \cite[p.~3--6 do PDF]{barros2024workflow}. Soares et al. integram
-estatísticas e indicadores sintéticos em plataforma municipal
-\cite[p.~302--305]{soares2026panorama}. DataIF, por sua vez, combina
-extração automatizada da Plataforma Nilo Peçanha, orquestração, persistência em
-camadas e rastreabilidade, mas relata validação funcional em um recorte
-institucional e aponta a curadoria semântica como trabalho em evolução
-\cite[p.~1--3, 9--16]{rodrigues2026dataif}. Esses antecedentes tornam
-inadequado reivindicar como novidade a integração educacional, o uso de camadas
-ou a visualização por si sós. O recorte que este estudo documenta é a
-harmonização por edição de quatro séries nacionais por UF, a manutenção do
-grão declarado e a validação executável dos insumos e das saídas. A matriz
-resume diferenças observadas nas fontes; não representa comparação
-experimental nem busca exaustiva.
+A distinção entre aspectos estruturais e semânticos proposta por Cheng
+et al. \cite[p.~2--8]{cheng2024harmonization} ajuda a interpretar os
+dois testes. O mapa de colunas resolve uma mudança estrutural quando o
+conceito permanece estável. Já a mudança de cobertura da rede ou do nível
+de agregação exige decidir se a população descrita pela medida mudou.
+Em 2007 e 2009, por exemplo, o agregado do SAEB reúne redes estadual e
+municipal. De 2013 a 2023, o rótulo inclui também a federal. A categoria
+analítica comum facilita a consulta, mas a categoria original é necessária
+para qualificar a comparação.
+
+Barros et al. documentam tratamento de variáveis e metadados em bases
+educacionais \cite[p.~3--6 do PDF]{barros2024workflow}. A experiência
+do DataIF acrescenta a dificuldade da curadoria semântica em um processo
+orquestrado \cite[p.~13--16]{rodrigues2026dataif}. Neste caso, a manutenção
+da série requer decisões em dois momentos. Ao receber uma edição, verifica-se
+se o campo e a população ainda correspondem à definição anterior. Ao
+publicá-la, verifica-se se cada linha tem a granularidade anunciada.
+A tabela de posições e a comparação estadual deixam registros distintos
+dessas decisões e permitem revisar uma delas sem presumir que a outra
+também tenha sido resolvida.
 
 \section{Limitações e ameaças à validade}
 
@@ -287,21 +424,29 @@ a correção semântica de todas as fontes oficiais. A inspeção de código abr
 
 \section{Considerações finais}
 
-O artigo apresenta uma arquitetura em camadas que separa preservação de
-insumos, ingestão, harmonização e consumo dimensional, com mapeamentos por
-edição e grãos declarados. As evidências documentadas indicam que o pipeline
-integra fontes com layouts heterogêneos e mantém séries analíticas
-especificadas, sem tratar diferenças entre níveis de agregação como
-equivalência automática. Os resultados apresentados estão vinculados à
-execução local e ao commit do pipeline declarados. A reprodução por outra equipe permitiria verificar se ela obtém o mesmo inventário a partir dos insumos identificados.
+Nos quatro conjuntos históricos, a integração dependeu de vincular
+cada campo à edição, ao estrato da população e à chave analítica. O
+deslocamento das colunas de aprovação poderia trocar etapas sem produzir
+um valor inválido. Já no SAEB 2023, mesmo após a identificação dos campos
+e a seleção de escolas públicas, 104 das 108 reconstruções excederam a
+proficiência oficial. A decisão foi conservar o resultado estadual como
+fonte da série e usar o arquivo escolar para examinar a divergência.
+Uma extensão do estudo exigiria confrontar as regras de elegibilidade
+e de ponderação com documentação específica de cada edição.
 
 \section*{Disponibilidade de dados e código}
+
+As 108 comparações e as contagens de escolas e presentes por medida
+constam de \texttt{comparacao\_saeb.csv}. O script \texttt{experimento\_saeb.py}
+recalcula esses valores.
 
 Código e documentação: \href{https://github.com/miltonRafa/PipelineDadosEducacionais}{repositório do pipeline}.
 Commit científico analisado: \href{https://github.com/miltonRafa/PipelineDadosEducacionais/commit/87dfd0bd7fc33de6751ae29f0f2d8b0a29726c40}{\texttt{87dfd0b}}. Release do aplicativo: \href{https://github.com/miltonRafa/PipelineDadosEducacionais/releases/tag/v1.2.5}{v1.2.5} (tag no commit 76fe0ff, anterior ao commit analisado). O PDF do TCC citado está fixado no commit \texttt{b1a9293}; DOI: [PENDENTE].
 
 \bibliographystyle{abntex2-alf}
 \begin{singlespace}
+\small
+\interlinepenalty=10000
 \bibliography{referencias}
 \end{singlespace}
 \end{document}

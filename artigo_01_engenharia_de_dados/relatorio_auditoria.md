@@ -41,3 +41,9 @@ a comparação experimental entre artefatos não foi feita.
 
 Não afirmar novidade, superioridade, generalização para outros domínios ou
 equivalência de agregados. A inspeção de 19/12 cobriu os módulos citados. A validação do SAEB conferiu os 972 registros Silver nas nove edições e distinguiu a seleção por nome em 2011 da seleção por posição em 2013/2015. Ver [auditoria técnica](../auditoria_final/auditoria_tecnica.md). Não houve avaliação por grupo externo nem comparação binária com arquivos históricos indisponíveis. A busca estruturada de 19/12 tem cobertura delimitada pelo protocolo.
+
+## Análise complementar da versão ampliada
+
+O mapeamento das colunas e a composição das 5.130 observações aparecem em tabelas próprias. As figuras distinguem o caminho da fonte oficial da reconstrução por escolas e mostram as diferenças nas 108 combinações de UF, etapa e disciplina. Os valores oficiais de Minas Gerais de 2011 e 2023 foram localizados nos registros Silver.
+
+Os comandos de reprodução constam do [roteiro de análise](../auditoria_final/REPRODUZIR_ANALISES.md).

@@ -1,0 +1,410 @@
+diff --git a/src/gold/saeb/validar_fato_saeb.py b/src/gold/saeb/validar_fato_saeb.py
+index c192976..6322bdd 100644
+--- a/src/gold/saeb/validar_fato_saeb.py
++++ b/src/gold/saeb/validar_fato_saeb.py
+@@ -1,8 +1,13 @@
++import sys
+ from pathlib import Path
+ 
+ import numpy as np
+ import pandas as pd
+ 
++if not __package__:  # Execução direta pelo pipeline.
++    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
++from src.referencia_raw_saeb import ler_raw, validar_contra_raw
++
+ 
+ SILVER_FILE = Path(
+     "data/silver/saeb/saeb_2007_2023.parquet"
+@@ -462,7 +467,7 @@ def main():
+         )
+ 
+     print(
+-        "1/4 Lendo e validando a Gold..."
++        "1/5 Lendo e validando a Gold..."
+     )
+ 
+     gold = pd.read_parquet(
+@@ -474,13 +479,13 @@ def main():
+     )
+ 
+     print(
+-        "2/4 Reconstruindo referência diretamente da Silver..."
++        "2/5 Reconstruindo referência diretamente da Silver..."
+     )
+ 
+     referencia = carregar_referencia_silver()
+ 
+     print(
+-        "3/4 Comparando Gold ↔ Silver..."
++        "3/5 Comparando Gold ↔ Silver..."
+     )
+ 
+     comparar_com_silver(
+@@ -489,13 +494,17 @@ def main():
+     )
+ 
+     print(
+-        "4/4 Validando integridade referencial com as dimensões..."
++        "4/5 Validando integridade referencial com as dimensões..."
+     )
+ 
+     validar_integridade_dimensional(
+         gold
+     )
+ 
++    print("5/5 Conferindo Gold diretamente com as fontes estaduais Raw...")
++    total_raw = validar_contra_raw(gold, ler_raw(), camada="Gold")
++    print(f"Registros Gold conferidos com a Raw: {total_raw}")
++
+     print()
+     print(
+         f"Arquivo Gold: {GOLD_FILE}"
+diff --git a/src/pipeline.py b/src/pipeline.py
+index eb48867..4f7bfd6 100644
+--- a/src/pipeline.py
++++ b/src/pipeline.py
+@@ -137,7 +137,7 @@ VALIDATION_CATALOG = {
+     ),
+     "src/silver/saeb/validar_silver_saeb.py": (
+         "Os resultados oficiais do SAEB selecionados na Silver.",
+-        "Compara os registros com a Bronze e valida domínio, grão, recorte e rastreabilidade.",
++        "Valida domínio e grão e confere valores, recorte e rastreabilidade com a Bronze e diretamente com a Raw.",
+     ),
+     "src/silver/pnd/validar_silver_pnd.py": (
+         "A população analítica da PND 2025 na Silver.",
+@@ -161,7 +161,7 @@ VALIDATION_CATALOG = {
+     ),
+     "src/gold/saeb/validar_fato_saeb.py": (
+         "A fato analítica de SAEB na Gold.",
+-        "Compara proficiências oficiais com a Silver e confere estrutura, grão e integridade dimensional.",
++        "Compara as proficiências com a Silver e diretamente com a Raw e confere estrutura, grão e integridade dimensional.",
+     ),
+     "src/gold/pnd/validar_fato_pnd.py": (
+         "A fato analítica da PND 2025 na Gold.",
+diff --git a/src/referencia_raw_saeb.py b/src/referencia_raw_saeb.py
+new file mode 100644
+index 0000000..7bba38e
+--- /dev/null
++++ b/src/referencia_raw_saeb.py
+@@ -0,0 +1,155 @@
++"""Referência estadual independente da Bronze e da transformação do SAEB."""
++import csv
++import math
++from itertools import product
++from pathlib import Path
++
++import openpyxl
++import pandas as pd
++import pyxlsb
++
++UFS = {
++    "Acre": "AC", "Alagoas": "AL", "Amapá": "AP", "Amazonas": "AM",
++    "Bahia": "BA", "Ceará": "CE", "Distrito Federal": "DF", "Espírito Santo": "ES",
++    "Goiás": "GO", "Maranhão": "MA", "Mato Grosso": "MT", "Mato Grosso do Sul": "MS",
++    "Minas Gerais": "MG", "Pará": "PA", "Paraíba": "PB", "Paraná": "PR",
++    "Pernambuco": "PE", "Piauí": "PI", "Rio de Janeiro": "RJ",
++    "Rio Grande do Norte": "RN", "Rio Grande do Sul": "RS", "Rondônia": "RO",
++    "Roraima": "RR", "Santa Catarina": "SC", "São Paulo": "SP", "Sergipe": "SE",
++    "Tocantins": "TO",
++}
++ETAPAS = ("ANOS_INICIAIS", "ANOS_FINAIS")
++DISCIPLINAS = ("LP", "MT")
++CHAVE = ["ANO", "UF", "ETAPA", "REDE", "DISCIPLINA"]
++ORIGEM = ["REDE_ORIGEM", "LOCALIZACAO_ORIGEM", "CAPITAL_ORIGEM", "ARQUIVO_ORIGEM",
++          "ABA_ORIGEM", "LINHA_ORIGEM_BRONZE", "COLUNA_ORIGEM", "GRANULARIDADE_ORIGEM"]
++# Posições na fonte (base 1): LP e MT dos anos iniciais, seguidas das dos finais.
++PLANILHAS = {
++    2007: ("MEDIA_UF_2007.xlsx", "MEDIA_ESTADOS", (7, 8, 9, 10)),
++    2009: ("MEDIA_UF_2009.xlsx", "MEDIA_ESTADOS", (7, 8, 9, 10)),
++    2013: ("TS_UF_2013.xlsx", "UF", (5, 6, 7, 8)),
++    2015: ("TS_UF_2015.xlsx", "UFs", (5, 6, 7, 8)),
++    2017: ("TS_UF_2017.xlsx", "TS_UF", (6, 7, 8, 9)),
++    2019: ("TS_UF_2019.xlsx", "Estados", (8, 9, 10, 11)),
++    2021: ("TS_UF_2021.xlsx", "Estados", (8, 9, 10, 11)),
++    2023: ("Resultados_Saeb_2023_Brasil_Estados_Municipios.xlsb", "Estados", (10, 11, 14, 15)),
++}
++
++
++def _linhas(arquivo, aba, limite):
++    if arquivo.suffix == ".xlsb":
++        with pyxlsb.open_workbook(str(arquivo)) as livro, livro.get_sheet(aba) as folha:
++            for linha in folha.rows():
++                yield tuple(c.v for c in linha[:limite])
++    else:
++        livro = openpyxl.load_workbook(arquivo, read_only=True, data_only=True)
++        try:
++            yield from livro[aba].iter_rows(values_only=True, max_col=limite)
++        finally:
++            livro.close()
++
++
++def _planilha(ano, linhas, colunas):
++    rede = ("Total - Estadual e Municipal" if ano < 2011
++            else "Total - Federal, Estadual e Municipal")
++    recorte = (rede, "Total", "Total")
++    if ano in (2013, 2015):
++        for _ in range(3 if ano == 2013 else 2):
++            next(linhas)
++        topo, etapas, materias = next(linhas), next(linhas), next(linhas)
++        if (topo[:4] != ("UF", "REDE", "LOCALIZAÇÃO", "CAPITAL")
++                or etapas[4:8:2] != ("ANOS INICIAIS - 5º ANO", "ANOS FINAIS - 9º ANO")
++                or materias[4:8] != ("LÍNGUA PORTUGUESA", "MATEMÁTICA") * 2):
++            raise RuntimeError(f"SAEB Raw {ano}: cabeçalho hierárquico inesperado.")
++        inicio, nome = (7 if ano == 2013 else 6), 0
++    else:
++        cab = next(linhas)
++        inicio, nome = 2, cab.index("NO_UF")
++        series = (4, 8) if ano < 2011 else (5, 9)
++        medidas = tuple(f"MEDIA_{s}_{d}" for s, d in product(series, DISCIPLINAS))
++        if (cab[nome+1:nome+4] != ("DEPENDENCIA_ADM", "LOCALIZACAO", "CAPITAL")
++                or tuple(cab[i-1] for i in colunas) != medidas):
++            raise RuntimeError(f"SAEB Raw {ano}: colunas de origem inesperadas.")
++    for numero, linha in enumerate(linhas, inicio):
++        if linha[nome+1:nome+4] != recorte:
++            continue
++        if ano in (2007, 2009, 2023) and linha[0] != ano:
++            raise RuntimeError(f"SAEB Raw {ano}: ano divergente na linha {numero}.")
++        uf = UFS[linha[nome]]
++        for (etapa, disciplina), pos in zip(product(ETAPAS, DISCIPLINAS), colunas, strict=True):
++            yield uf, etapa, disciplina, linha[pos-1], recorte, numero, pos
++
++
++def _csv_2011(linhas):
++    # Dicionário TS_RESULTADO_UF de 2011: rede 5 e totais 0 em ambas as dimensões.
++    if next(linhas)[:11] != [
++        "ID_SAEB", "ID_REGIAO", "SIGLA_UF", "ID_UF", "ID_SERIE", "ID_TIPO_REDE",
++        "ID_LOCALIZACAO", "ID_CAPITAL", "NU_PARTICIPANTES", "MEDIA_LP", "MEDIA_MT",
++    ]:
++        raise RuntimeError("SAEB Raw 2011: cabeçalho inesperado.")
++    for numero, linha in enumerate(linhas, 2):
++        if linha[5:8] != ["5", "0", "0"] or linha[4] not in ("5", "9"):
++            continue
++        if linha[0] != "2011":
++            raise RuntimeError(f"SAEB Raw 2011: ano divergente na linha {numero}.")
++        etapa = ETAPAS[0] if linha[4] == "5" else ETAPAS[1]
++        for pos, disciplina in enumerate(DISCIPLINAS, 10):
++            yield linha[2], etapa, disciplina, linha[pos-1].replace(",", "."), linha[5:8], numero, pos
++
++
++def _registros(pasta):
++    for ano, (arquivo, aba, colunas) in PLANILHAS.items():
++        linhas = _linhas(pasta / arquivo, aba, max(colunas))
++        for registro in _planilha(ano, linhas, colunas):
++            yield ano, arquivo, aba, registro
++    arquivo = "TS_RESULTADO_UF_2011.csv"
++    with (pasta / arquivo).open(encoding="utf-8-sig", newline="") as entrada:
++        for registro in _csv_2011(csv.reader(entrada, delimiter=";")):
++            yield 2011, arquivo, None, registro
++
++
++def ler_raw(pasta=Path("data/raw/saeb")):
++    referencia = {}
++    for ano, arquivo, aba, registro in _registros(pasta):
++        uf, etapa, disciplina, valor, recorte, linha, coluna = registro
++        chave = (ano, uf, etapa, "PUBLICA", disciplina)
++        if chave in referencia:
++            raise RuntimeError(f"SAEB Raw: chave repetida {chave}.")
++        if valor is None or not 0 <= float(valor) <= 500 or (ano == 2015 and float(valor) == 0):
++            raise RuntimeError(f"SAEB Raw: proficiência inválida em {chave}.")
++        referencia[chave] = (float(valor), *recorte, arquivo, aba, linha, f"col_{coluna:03}", "UF")
++    esperado = set(product(range(2007, 2024, 2), UFS.values(), ETAPAS, ["PUBLICA"], DISCIPLINAS))
++    if referencia.keys() != esperado:
++        exemplos = sorted(esperado ^ referencia.keys())[:3]
++        raise RuntimeError(f"SAEB Raw: cobertura divergente. Exemplos: {exemplos}")
++    return referencia
++
++
++class DivergenciaRaw(RuntimeError):
++    """Diferença observada no confronto com uma referência Raw já verificada."""
++
++
++def validar_contra_raw(tabela, referencia, *, camada):
++    if camada not in ("Silver", "Gold"):
++        raise ValueError(camada)
++    campos = ["PROFICIENCIA"] + (ORIGEM if camada == "Silver" else [])
++    vistos = set()
++    for linha in tabela[CHAVE + campos].itertuples(index=False, name=None):
++        chave = linha[:5]
++        if chave not in referencia or chave in vistos:
++            raise DivergenciaRaw(f"SAEB {camada}: chave ausente na Raw ou repetida {chave}.")
++        vistos.add(chave)
++        esperado = referencia[chave]
++        for campo, atual, valor in zip(campos, linha[5:], esperado[:len(campos)], strict=True):
++            if campo == "PROFICIENCIA":
++                igual = pd.notna(atual) and abs(float(atual) - valor) <= math.ulp(valor)
++            else:
++                igual = pd.isna(atual) if valor is None else pd.notna(atual) and atual == valor
++            if not igual:
++                raise DivergenciaRaw(
++                    f"SAEB {camada} {chave}: {campo}={atual!r}, Raw={valor!r} "
++                    f"em {esperado[4]}, aba {esperado[5]}, linha {esperado[6]}, {esperado[7]}."
++                )
++    if vistos != referencia.keys():
++        raise DivergenciaRaw(f"SAEB {camada}: falta a chave {min(referencia.keys() - vistos)}.")
++    return len(vistos)
+diff --git a/src/silver/saeb/validar_silver_saeb.py b/src/silver/saeb/validar_silver_saeb.py
+index 8f60e35..a587e93 100644
+--- a/src/silver/saeb/validar_silver_saeb.py
++++ b/src/silver/saeb/validar_silver_saeb.py
+@@ -1,8 +1,13 @@
++import sys
+ from pathlib import Path
+ 
+ import numpy as np
+ import pandas as pd
+ 
++if not __package__:  # Execução direta pelo pipeline.
++    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
++from src.referencia_raw_saeb import ler_raw, validar_contra_raw
++
+ 
+ BRONZE_DIR = Path("data/bronze/saeb")
+ SILVER_FILE = Path(
+@@ -1029,32 +1034,36 @@ def main():
+         )
+ 
+     print(
+-        "1/4 Lendo Silver..."
++        "1/5 Lendo Silver..."
+     )
+     silver = pd.read_parquet(
+         SILVER_FILE
+     )
+ 
+     print(
+-        "2/4 Validando estrutura e grão..."
++        "2/5 Validando estrutura e grão..."
+     )
+     validar_estrutura(
+         silver
+     )
+ 
+     print(
+-        "3/4 Reconstruindo referência diretamente das Bronzes..."
++        "3/5 Reconstruindo referência diretamente das Bronzes..."
+     )
+     referencia = construir_referencia_bronze()
+ 
+     print(
+-        "4/4 Comparando valores e rastreabilidade Silver ↔ Bronze..."
++        "4/5 Comparando valores e rastreabilidade Silver ↔ Bronze..."
+     )
+     comparados = validar_contra_bronze(
+         silver,
+         referencia,
+     )
+ 
++    print("5/5 Conferindo Silver diretamente com as fontes estaduais Raw...")
++    total_raw = validar_contra_raw(silver, ler_raw(), camada="Silver")
++    print(f"Registros Silver conferidos com a Raw: {total_raw}")
++
+     print()
+     print(
+         f"Arquivo Silver: {SILVER_FILE.name}"
+diff --git a/tests/test_referencia_raw_saeb.py b/tests/test_referencia_raw_saeb.py
+new file mode 100644
+index 0000000..421406a
+--- /dev/null
++++ b/tests/test_referencia_raw_saeb.py
+@@ -0,0 +1,100 @@
++"""Casos mínimos das nove edições, sem depender dos arquivos locais do INEP."""
++import math
++import unittest
++from unittest.mock import patch
++
++import pandas as pd
++
++from src import referencia_raw_saeb as raw
++
++# Células conferidas nas tabelas estaduais. AC, anos finais, Língua Portuguesa.
++AMOSTRAS = {
++    2007: (20, 9, 223.80), 2009: (20, 9, 233.23), 2011: (300, 10, 232.01),
++    2013: (57, 7, 240.39), 2015: (119, 7, 244.69), 2017: (115, 8, 251.81),
++    2019: (108, 10, 253.09), 2021: (100, 10, 248.54), 2023: (50, 14, 251.93),
++}
++
++
++def amostra(ano):
++    numero, pos, nota = AMOSTRAS[ano]
++    if ano == 2011:
++        cab = ("ID_SAEB ID_REGIAO SIGLA_UF ID_UF ID_SERIE ID_TIPO_REDE ID_LOCALIZACAO "
++               "ID_CAPITAL NU_PARTICIPANTES MEDIA_LP MEDIA_MT").split()
++        linha = "2011 1 AC 12 9 5 0 0 8368 232,01 237,33".split()
++        return raw._csv_2011(iter([cab] + [[]] * (numero - 2) + [linha]))
++    rede = "Total - Federal, Estadual e Municipal"
++    if ano in (2013, 2015):
++        inicio = [()] * (3 if ano == 2013 else 2) + [
++            ("UF", "REDE", "LOCALIZAÇÃO", "CAPITAL"),
++            (None,) * 4 + ("ANOS INICIAIS - 5º ANO", None, "ANOS FINAIS - 9º ANO", None),
++            (None,) * 4 + ("LÍNGUA PORTUGUESA", "MATEMÁTICA") * 2,
++        ]
++        linha = ["Acre"]
++    else:
++        cab = ["CO_UF", "NO_UF", "DEPENDENCIA_ADM", "LOCALIZACAO", "CAPITAL"]
++        linha = [12, "Acre"]
++        if ano in (2007, 2009, 2023):
++            cab.insert(0, "ANO_SAEB")
++            linha.insert(0, ano)
++        if ano < 2011:
++            rede = "Total - Estadual e Municipal"
++            cab += "MEDIA_4_LP MEDIA_4_MT MEDIA_8_LP MEDIA_8_MT".split()
++        else:
++            if ano == 2023:
++                cab.append("PC_ALFABETIZADO")
++            if ano >= 2019:
++                cab += ["MEDIA_2_LP", "MEDIA_2_MT"]
++            cab += ["MEDIA_5_LP", "MEDIA_5_MT"]
++            if ano == 2023:
++                cab += ["MEDIA_5_CH", "MEDIA_5_CN"]
++            cab += ["MEDIA_9_LP", "MEDIA_9_MT"]
++        inicio = [tuple(cab)]
++    linha += [rede, "Total", "Total"]
++    linha += [100] * (pos - len(linha) - 1) + [nota, 200]
++    linhas = inicio + [()] * (numero - len(inicio) - 1) + [tuple(linha)]
++    return raw._planilha(ano, iter(linhas), raw.PLANILHAS[ano][2])
++
++
++class ReferenciaSaeb(unittest.TestCase):
++    def setUp(self):
++        chave = (2007, "AC", "ANOS_FINAIS", "PUBLICA", "LP")
++        valor = (223.8, "Total - Estadual e Municipal", "Total", "Total",
++                 "MEDIA_UF_2007.xlsx", "MEDIA_ESTADOS", 20, "col_009", "UF")
++        self.ref = {chave: valor}
++        self.tabela = pd.DataFrame([chave + valor], columns=raw.CHAVE + ["PROFICIENCIA"] + raw.ORIGEM)
++
++    def test_celulas_conhecidas(self):
++        for ano, (linha, coluna, nota) in AMOSTRAS.items():
++            with self.subTest(ano=ano):
++                registro, = [r for r in amostra(ano) if r[:3] == ("AC", "ANOS_FINAIS", "LP")]
++                self.assertEqual((registro[5], registro[6], float(registro[3])), (linha, coluna, nota))
++
++    def test_cobertura_incompleta_ou_duplicada(self):
++        dado = (2007, "arquivo", "aba", next(amostra(2007)))
++        for linhas, motivo in (([dado], "cobertura"), ([dado, dado], "repetida")):
++            with patch.object(raw, "_registros", return_value=linhas), self.assertRaisesRegex(RuntimeError, motivo):
++                raw.ler_raw()
++
++    def test_duplicata_ou_omissao(self):
++        for tabela in (pd.concat([self.tabela] * 2), self.tabela.iloc[:0]):
++            with self.assertRaises(raw.DivergenciaRaw):
++                raw.validar_contra_raw(tabela, self.ref, camada="Silver")
++
++    def test_origem_e_chave(self):
++        for campo, valor in (("UF", "AL"), ("LINHA_ORIGEM_BRONZE", 21), ("COLUNA_ORIGEM", "col_010"),
++                             ("ABA_ORIGEM", None), ("REDE_ORIGEM", "Estadual")):
++            with self.subTest(campo=campo), self.assertRaises(raw.DivergenciaRaw):
++                raw.validar_contra_raw(self.tabela.assign(**{campo: valor}), self.ref, camada="Silver")
++
++    def test_mesmo_erro_em_silver_e_gold(self):
++        for camada in ("Silver", "Gold"):
++            with self.subTest(camada=camada), self.assertRaisesRegex(raw.DivergenciaRaw, "PROFICIENCIA"):
++                raw.validar_contra_raw(self.tabela.assign(PROFICIENCIA=224.8), self.ref, camada=camada)
++
++    def test_limite_de_um_ulp(self):
++        vizinho = math.nextafter(223.8, math.inf)
++        self.assertEqual(raw.validar_contra_raw(self.tabela.assign(PROFICIENCIA=vizinho),
++                                               self.ref, camada="Gold"), 1)
++        for valor in (math.nextafter(vizinho, math.inf), float("nan")):
++            with self.assertRaises(raw.DivergenciaRaw):
++                raw.validar_contra_raw(self.tabela.assign(PROFICIENCIA=valor), self.ref, camada="Gold")

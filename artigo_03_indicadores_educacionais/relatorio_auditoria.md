@@ -74,4 +74,10 @@ está atual em relação aos insumos.
   triagem estão registrados na matriz; não foram usados para fundamentar
   afirmações do manuscrito.
 
-Em 19/12/2026, a segunda publicação Gold local reproduziu integralmente os 190 registros versionados, e os 70 valores da tabela foram conferidos. Ver [auditoria estatística](../auditoria_final/auditoria_estatistica.md).
+Em 19/12/2026, a segunda publicação Gold local reproduziu integralmente os 190 registros versionados, e os 70 valores da primeira tabela foram conferidos. Ver [auditoria estatística](../auditoria_final/auditoria_estatistica.md).
+
+## Análise complementar da versão ampliada
+
+A versão ampliada usa a Gold `90d5f19b` para os quartis e pareamentos. Os quatro hashes foram verificados e os 190 resumos anteriores foram reproduzidos antes da análise. As tabelas apresentam 70 e 40 valores verificados. As figuras mostram o intervalo entre quartis da TDI e as mudanças de Matemática e IDEB por UF.
+
+Os comandos de reprodução constam do [roteiro de análise](../auditoria_final/REPRODUZIR_ANALISES.md).

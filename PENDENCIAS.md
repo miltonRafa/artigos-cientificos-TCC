@@ -26,7 +26,7 @@
       commit `87dfd0b` (35 etapas e 19/19 controles aprovados).
 - [x] Reexecutar as estatísticas do Artigo 3 com script versionado e registrar
       os resumos em `resultados_descritivos.csv`.
-- [x] Conferir os 70 valores da tabela do Artigo 3 e os recortes intermediários. Reexecutar as verificações de Bronze e Silver do SAEB nas nove edições.
+- [x] Conferir os 110 valores das duas tabelas do Artigo 3, as figuras e os recortes intermediários. Reexecutar as verificações de Bronze e Silver do SAEB nas nove edições.
 - [x] Conferir as estatísticas de TDI com o TCC após arredondamento e vincular
       a nova execução ao manifesto Raw e à publicação Gold.
 - [x] Conferir no Artigo 3 as autocitações ao TCC com páginas específicas,
@@ -40,6 +40,8 @@
       et al. (2026) com páginas e limitações; registrar as candidatas excluídas.
 - [x] Executar as consultas dos Artigos 1–3 no recorte registrado e triar os resultados exportados. Limites de cobertura e de ranking estão explícitos no protocolo.
 - [ ] Avaliação científica e metodológica dos artigos e da seleção bibliográfica por pessoa externa.
+- [x] Ampliar os métodos, resultados e discussões dos três artigos. Documentar a reconstrução do SAEB, os 324 ensaios em cópias, os pareamentos por UF e os [procedimentos de reprodução](auditoria_final/REPRODUZIR_ANALISES.md).
+- [x] Implementar e testar a conferência direta do SAEB com a Raw, verificar o bloqueio em ambiente isolado e documentar a comparação antes e depois na Tabela 3 do Artigo 2.
 - [x] Compilar os três manuscritos com as ferramentas LaTeX disponíveis.
 - [x] Configurar as citações autor-data em caixa mista e compilar usando o estilo
       ABNT versionado no repositório.

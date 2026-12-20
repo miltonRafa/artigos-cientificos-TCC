@@ -39,3 +39,17 @@ Uma rodada exploratória independente no OpenAlex incluiu de Visser et al.
 Não afirmar reprodução por terceiros, identidade binária com as execuções
 históricas, equivalência entre sistemas operacionais ou correção semântica
 global. A instalação limpa foi validada. Em 19/12 a busca estruturada incorporou os estudos sobre restrições SHACL em Curitiba, linhagem no projeto Céos e ambiente do Flash-X. A referência do artigo sobre fluxos FAIR passou a incluir Anna Niehues. A tabela identifica a fonte dos controles. A execução por terceiro permanece aberta.
+
+## Análise complementar da versão ampliada
+
+O experimento complementar isolou a Silver do SAEB. A reexecução gerou onze pares de arquivos idênticos por SHA-256. As 324 aplicações de cenários estão discriminadas por UF, grupo, alteração e resultado em `ensaios_saeb.csv`. Trata-se de evidência local adicional, separada dos 181 testes do pipeline e da comparação histórica de 63 saídas.
+
+Os comandos de reprodução constam do [roteiro de análise](../auditoria_final/REPRODUZIR_ANALISES.md).
+
+## Validação direta e tentativa de publicação
+
+A segunda rodada está em [confronto_raw_saeb.csv](confronto_raw_saeb.csv). A Tabela 3 compara as mesmas 216 cópias nas duas configurações. As 144 alterações coordenadas passaram pela estrutura e pelo confronto com a referência alterada em memória. A leitura direta rejeitou todas e manteve as 72 aceitações esperadas. As 36 alterações de proficiência e os 72 controles repetem cenários do experimento anterior.
+
+O processamento integral isolado `b2fda5281165498b90ec5ecbb09fc26a` aprovou os 19 controles, incluindo a verificação inicial dos 54 insumos. A conferência direta foi incorporada às validações do SAEB já existentes. A versão ampliada passou nos 187 testes de software. O [inventário](inventario_raw_saeb.csv) permite comparar os 48 Parquets Bronze, cinco Silver e dez Gold com os de `90d5f19ba0a84b5e9d02d23d06bad800`. Todos os pares coincidiram.
+
+Em outro diretório temporário, o teste de publicação mudou 223,80 para 224,80 na Bronze e na Silver após a validação da Bronze. A conferência identificou a divergência no arquivo `MEDIA_UF_2007.xlsx`, aba MEDIA_ESTADOS, linha 20, coluna 9. A tentativa de publicação parou antes de substituir a Gold. Os hashes dos dez Parquets e do manifesto permaneceram iguais. São intervenções deliberadas, sem evidência de ocorrência na publicação de origem.
