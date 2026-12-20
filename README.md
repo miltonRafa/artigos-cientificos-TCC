@@ -1,11 +1,6 @@
 # Produção dos artigos científicos
 
-Este diretório contém os manuscritos derivados do TCC e seus registros de
-pesquisa. O trabalho é preliminar: cada afirmação técnica deve ser ligada a
-uma evidência do repositório. Uma rodada exploratória independente no OpenAlex
-foi registrada, mas não equivale a revisão sistemática ou a busca exaustiva.
-O pipeline completo foi reexecutado com os insumos Raw oficiais verificados,
-e as estatísticas do Artigo 3 foram recalculadas a partir da Gold.
+Este portfólio reúne três estudos derivados do mesmo TCC. Em 19/12/2026 foram atualizados os manuscritos e as matrizes, concluída a busca estruturada no recorte declarado e conferidas as referências, a sobreposição com o TCC e a apresentação dos PDFs. O fechamento para submissão depende da avaliação independente e das decisões do autor e do veículo.
 
 ## Artigos
 
@@ -35,36 +30,18 @@ Em shells Unix, defina a variável antes de compilar:
 export BSTINPUTS="..:${BSTINPUTS}"
 ```
 
-Os PDFs foram compilados localmente e revisados visualmente página a página;
-os logs finais não registram avisos de diagramação. A revisão editorial ABNT
-e a adequação a periódico/evento ainda precisam ser feitas.
+## Versão revisada em 19/12/2026
 
-## Regras de leitura
+| Manuscrito | Questão central | PDF |
+|---|---|---|
+| Engenharia de dados | Quais regras permitem harmonizar fontes e preservar o grão por edição? | [Artigo 1](artigo_01_engenharia_de_dados/main.pdf) |
+| Qualidade e reprodutibilidade | Que propriedades os controles realmente testam? | [Artigo 2](artigo_02_qualidade_reprodutibilidade/main.pdf) |
+| Indicadores educacionais | Como variam as distribuições estaduais dos indicadores de 2007 a 2023? | [Artigo 3](artigo_03_indicadores_educacionais/main.pdf) |
 
-- Resultados do Artigo 3 foram recalculados por script versionado e
-  confrontados com os valores do TCC; consulte o CSV anual e a auditoria.
-- Contagens do pipeline foram verificadas na execução `0ceb844d` do commit
-  `87dfd0b`; não implicam reprodução por grupo externo.
-- O procedimento para uma pessoa externa executar o app em outro computador
-  está em [Instruções de reprodução independente](auditoria_final/INSTRUCOES_REPRODUCAO_INDEPENDENTE.md).
-- As novas referências estão registradas nas matrizes e nos logs de busca.
-  Algumas fontes tiveram seções pertinentes consultadas, mas a conferência
-  bibliográfica completa e a triagem exaustiva seguem pendentes.
-- Commit científico e release do aplicativo foram identificados nos manuscritos;
-  DOI, endereço institucional do TCC, coautoria e periódico/evento permanecem
-  pendentes.
-- Nenhum código-fonte do pipeline, aplicativo ou TCC foi alterado. Os dados
-  Raw e as saídas geradas permanecem no diretório de dados ignorado pelo Git
-  do repositório do pipeline.
+A execução científica continua vinculada ao commit `87dfd0b` do pipeline. A conferência adicional do Artigo 3 em outra publicação Gold local recuperou os mesmos 190 registros do CSV. A PND 2025 fica fora da série escolar. A busca nas duas bases produziu 217 registros distintos por identificador; o protocolo distingue consultas com exportação integral e consultas limitadas por relevância.
 
-## Estado desta etapa
+O [relatório final](auditoria_final/relatorio_final.md) liga os resultados às evidências. O [checklist](PENDENCIAS.md) identifica as decisões do autor, a reprodução externa e a avaliação metodológica independente que permanecem abertas. O [roteiro para execução externa](auditoria_final/INSTRUCOES_REPRODUCAO_INDEPENDENTE.md) acompanha os manuscritos.
 
-O branch `artigos-cientificos` contém rascunhos substantivos, matrizes
-atualizadas e comparações com trabalhos correlatos. O pipeline passou com
-54/54 hashes Raw, 19/19 controles e a suíte com 181 testes; as estatísticas
-do Artigo 3 foram recalculadas. A reprodução por pessoa externa ainda está
-pendente; o roteiro para realizá-la está disponível. Busca bibliográfica
-exaustiva e auditoria metodológica externa continuam pendentes. A instalação limpa
-do lock, o pipeline completo e a suíte de 181 testes foram executados e estão
-registrados em `../PipelineDadosEducacionais/docs/VALIDACAO_REQUIREMENTS_LOCK.md`. Consulte
-`PENDENCIAS.md` e `auditoria_final/relatorio_final.md`.
+## Verificação local
+
+Na raiz, execute `python -B auditoria_final/test_consistencia.py -v` para conferir os vínculos entre consultas, triagem, fichas, DOI, citações e a tabela estatística. A checagem usa a biblioteca padrão do Python e os arquivos versionáveis. Ela não repete consultas às bases nem avalia o mérito científico das referências.

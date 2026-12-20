@@ -1,0 +1,52 @@
+consulta,artigo,base,expressao,total_indice,exportados,erro,data,ids_novos,repeticoes,incluidos_agora,ja_citados,excluidos_apos_consulta_texto,excluidos_triagem
+Crossref01,1,Crossref,data engineering public data integration harmonization,3711742,5,,2026-12-19,5,0,0,0,0,5
+Crossref02,1,Crossref,schema evolution data pipelines historical data,1558983,5,,2026-12-19,5,0,0,0,0,5
+Crossref03,1,Crossref,educational data pipeline Brazil,1546602,5,,2026-12-19,5,0,0,0,0,5
+Crossref04,1,Crossref,open government data integration data quality,2409079,5,,2026-12-19,5,0,0,0,0,5
+Crossref05,1,Crossref,medallion architecture layered architecture data pipeline,1367225,5,,2026-12-19,5,0,0,0,0,5
+Crossref06,1,Crossref,engenharia de dados integração de dados públicos,3036808,5,,2026-12-19,5,0,0,0,0,5
+Crossref07,1,Crossref,harmonização histórica indicadores educacionais,23319,5,,2026-12-19,5,0,0,0,0,5
+Crossref08,2,Crossref,data provenance automated validation data pipeline,1423334,5,,2026-12-19,5,0,0,0,0,5
+Crossref09,2,Crossref,computational reproducibility research software data,4691676,5,,2026-12-19,5,0,1,0,0,4
+Crossref10,2,Crossref,data quality dimensions public data validation,2449114,5,,2026-12-19,5,0,0,0,0,5
+Crossref11,2,Crossref,research software repeatability reproducibility,3377502,5,,2026-12-19,5,0,0,0,0,5
+Crossref12,2,Crossref,proveniência linhagem de dados validação automatizada,3033326,5,,2026-12-19,5,0,0,0,0,5
+Crossref13,2,Crossref,reprodutibilidade computacional software de pesquisa,3177175,5,,2026-12-19,5,0,0,0,0,5
+Crossref14,2,Crossref,qualidade de dados completude consistência dados públicos,3035399,5,,2026-12-19,4,1,1,0,0,3
+Crossref15,3,Crossref,Brazil educational indicators state inequalities IDEB,1127655,5,,2026-12-19,5,0,0,0,1,4
+Crossref16,3,Crossref,Brazil SAEB learning outcomes regional disparities,2225167,5,,2026-12-19,5,0,0,0,0,5
+Crossref17,3,Crossref,school flow indicators Brazil age-grade distortion,1080482,5,,2026-12-19,5,0,0,0,0,5
+Crossref18,3,Crossref,educational outcomes Brazil COVID-19 SAEB descriptive,2042970,5,,2026-12-19,5,0,0,0,0,5
+Crossref19,3,Crossref,desigualdades educacionais regionais Brasil IDEB SAEB,103270,5,,2026-12-19,5,0,0,0,3,2
+Crossref20,3,Crossref,aprovação abandono escolar Brasil desigualdades estaduais,121007,5,,2026-12-19,5,0,0,0,0,5
+Crossref21,3,Crossref,distorção idade-série Brasil unidades federativas,108658,5,,2026-12-19,5,0,1,0,1,3
+OpenAlex01,1,OpenAlex,"""data engineering"" AND public data AND (integration OR harmonization)",48783,5,,2026-12-19,5,0,0,0,0,5
+OpenAlex02,1,OpenAlex,"""schema evolution"" AND data pipelines AND historical data",1393,5,,2026-12-19,5,0,0,0,0,5
+OpenAlex03,1,OpenAlex,educational data pipeline AND Brazil,15270,5,,2026-12-19,5,0,0,0,0,5
+OpenAlex04,1,OpenAlex,"""open government data"" AND integration AND data quality",5112,5,,2026-12-19,5,0,0,0,0,5
+OpenAlex05,1,OpenAlex,"(""medallion architecture"" OR layered architecture) AND data pipeline",535041,5,,2026-12-19,1,4,0,0,0,1
+OpenAlex06,1,OpenAlex,engenharia de dados AND integração de dados públicos,60869,5,,2026-12-19,3,2,0,0,0,3
+OpenAlex07,1,OpenAlex,harmonização histórica AND indicadores educacionais,2021,5,,2026-12-19,5,0,1,1,0,3
+OpenAlex08,2,OpenAlex,"""data provenance"" AND automated validation AND data pipeline",8666,5,,2026-12-19,5,0,0,0,0,5
+OpenAlex09,2,OpenAlex,"""computational reproducibility"" AND research software AND data",4735,5,,2026-12-19,5,0,0,0,0,5
+OpenAlex10,2,OpenAlex,"""data quality dimensions"" AND public data AND validation",1266,5,,2026-12-19,5,0,0,0,0,5
+OpenAlex11,2,OpenAlex,"""research software"" AND repeatability AND reproducibility",1922,5,,2026-12-19,5,0,0,0,0,5
+OpenAlex12,2,OpenAlex,proveniência AND linhagem de dados AND validação automatizada,45,5,,2026-12-19,5,0,1,0,0,4
+OpenAlex13,2,OpenAlex,reprodutibilidade computacional AND software de pesquisa,3413,5,,2026-12-19,5,0,0,0,0,5
+OpenAlex14,2,OpenAlex,qualidade de dados AND completude AND consistência AND dados públicos,4382,5,,2026-12-19,5,0,0,0,0,5
+OpenAlex15,3,OpenAlex,Brazil educational indicators AND state inequalities AND IDEB,257,5,,2026-12-19,4,1,0,0,0,4
+OpenAlex16,3,OpenAlex,Brazil SAEB learning outcomes AND regional disparities,137,5,,2026-12-19,5,0,0,1,0,4
+OpenAlex17,3,OpenAlex,school flow indicators AND Brazil AND age-grade distortion,1196,5,,2026-12-19,5,0,0,0,0,5
+OpenAlex18,3,OpenAlex,educational outcomes Brazil COVID-19 SAEB descriptive,118,5,,2026-12-19,4,1,0,0,0,4
+OpenAlex19,3,OpenAlex,desigualdades educacionais regionais Brasil IDEB SAEB,1683,5,,2026-12-19,5,0,0,0,0,5
+OpenAlex20,3,OpenAlex,aprovação abandono escolar Brasil desigualdades estaduais,6544,5,,2026-12-19,5,0,0,1,0,4
+OpenAlex21,3,OpenAlex,distorção idade-série Brasil unidades federativas,2767,5,,2026-12-19,4,1,0,0,0,4
+Focal01,1,OpenAlex,"from_publication_date:2022-01-01,to_publication_date:2026-12-19,title_and_abstract.search:""INEP"",title_and_abstract.search:""data warehouse""",1,1,,2026-12-19,1,0,0,0,0,1
+Focal02,1,OpenAlex,"from_publication_date:2022-01-01,to_publication_date:2026-12-19,title_and_abstract.search:""INEP"",title_and_abstract.search:""workflow""",1,1,,2026-12-19,1,0,0,1,0,0
+Focal03,1,OpenAlex,"from_publication_date:2022-01-01,to_publication_date:2026-12-19,title_and_abstract.search:""indicadores educacionais"",title_and_abstract.search:""ETL""",0,0,,2026-12-19,0,0,0,0,0,0
+Focal04,2,OpenAlex,"from_publication_date:2022-01-01,to_publication_date:2026-12-19,title_and_abstract.search:""data pipeline"",title_and_abstract.search:""automated validation"",title_and_abstract.search:""provenance""",1,1,,2026-12-19,1,0,0,0,0,1
+Focal05,2,OpenAlex,"from_publication_date:2022-01-01,to_publication_date:2026-12-19,title_and_abstract.search:""proveniência"",title_and_abstract.search:""validação"",title_and_abstract.search:""pipeline""",6,6,,2026-12-19,6,0,0,0,0,6
+Focal06,2,OpenAlex,"from_publication_date:2022-01-01,to_publication_date:2026-12-19,title_and_abstract.search:""research software"",title_and_abstract.search:""repeatability"",title_and_abstract.search:""provenance""",5,5,,2026-12-19,5,0,0,0,0,5
+Focal07,3,OpenAlex,"from_publication_date:2022-01-01,to_publication_date:2026-12-19,title_and_abstract.search:""distorção idade-série"",title_and_abstract.search:""série histórica"",title_and_abstract.search:""ensino fundamental""",1,1,,2026-12-19,0,1,0,0,0,0
+Focal08,3,OpenAlex,"from_publication_date:2022-01-01,to_publication_date:2026-12-19,title_and_abstract.search:""IDEB"",title_and_abstract.search:""SAEB"",title_and_abstract.search:""unidades federativas""",2,2,,2026-12-19,2,0,0,0,0,2
+Focal09,3,OpenAlex,"from_publication_date:2022-01-01,to_publication_date:2026-12-19,title_and_abstract.search:""Brazil"",title_and_abstract.search:""age-grade distortion"",title_and_abstract.search:""states"",title_and_abstract.search:""trend""",1,1,,2026-12-19,1,0,0,0,0,1

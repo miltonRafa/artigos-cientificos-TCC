@@ -2,14 +2,14 @@ import unittest
 
 import pandas as pd
 
-from analisar_series import resumir_grupo
+from analisar_series import UFS, resumir_grupo
 
 
 class ResumirGrupoTests(unittest.TestCase):
     def setUp(self):
         self.grupo = pd.DataFrame(
             {
-                "UF": [f"UF{i:02d}" for i in range(27)],
+                "UF": sorted(UFS),
                 "TDI": list(range(1, 28)),
             }
         )
@@ -27,14 +27,15 @@ class ResumirGrupoTests(unittest.TestCase):
         self.assertEqual(resultado["N_UFS"], 27)
         self.assertEqual(resultado["MEDIA_UF"], 14)
         self.assertEqual(resultado["MEDIANA_UF"], 14)
-        self.assertEqual(resultado["UF_MINIMO"], "UF00")
-        self.assertEqual(resultado["UF_MAXIMO"], "UF26")
+        self.assertEqual(resultado["UF_MINIMO"], "AC")
+        self.assertEqual(resultado["UF_MAXIMO"], "TO")
         self.assertEqual(resultado["AMPLITUDE_UF"], 26)
 
     def test_rejects_missing_or_duplicate_federative_units(self):
         grupos = (
             self.grupo.iloc[:-1],
             pd.concat([self.grupo.iloc[:-1], self.grupo.iloc[[0]]]),
+            self.grupo.replace({"UF": {"DF": "BR"}}),
         )
         for grupo in grupos:
             with self.subTest(rows=len(grupo)):
@@ -62,8 +63,8 @@ class ResumirGrupoTests(unittest.TestCase):
             subgrupo="",
         )
 
-        self.assertEqual(resultado["UF_MINIMO"], "UF00; UF01")
-        self.assertEqual(resultado["UF_MAXIMO"], "UF25; UF26")
+        self.assertEqual(resultado["UF_MINIMO"], "AC; AL")
+        self.assertEqual(resultado["UF_MAXIMO"], "SP; TO")
 
 
 if __name__ == "__main__":

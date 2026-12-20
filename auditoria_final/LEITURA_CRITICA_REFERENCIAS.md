@@ -1,4 +1,8 @@
-# Leitura crítica das referências — cobertura parcial concluída
+# Leitura crítica das referências
+
+Em 19/12, as decisões sobre candidatos, a versão publicada de Cito e a conferência de páginas foram consolidadas no [diário](DIARIO_LEITURA_INTEGRAL.md) e na [auditoria bibliográfica](auditoria_bibliografica.md). A seção final reúne as verificações posteriores à etapa exploratória.
+
+## Registro de 18/12/2026
 
 Esta rodada não concluiu a leitura de toda a bibliografia. Extração de texto,
 download e abertura de PDF não equivalem a leitura. Os textos extraídos em
@@ -44,16 +48,17 @@ O inventário registra hashes para evitar contar cópias repetidas como novas fo
    com apoio nas pp. 4–6 da cartilha. Essa leitura não comprova que a TNR foi
    medida no conjunto Gold; a ausência dessa avaliação deve ser assumida.
 
-## Pendências de leitura e verificação
+## Conferência visual e decisões de 19/12/2026
 
-Fontes que ainda requerem leitura integral: dissertação Silva (2025), candidata
-Dias et al. (2026), candidata Leal (2025), TCC Garcia (2026), Ernica et al.
-(2025), além de fontes não citadas
-dos inventários dos Artigos 1 e 2. As leituras concluídas nesta rodada constam
-em `DIARIO_LEITURA_INTEGRAL.md`. A leitura textual não equivale à inspeção
-visual das figuras/tabelas; essa inspeção também permanece pendente.
+A inspeção das páginas renderizadas complementou a leitura das passagens utilizadas. A coluna de objetivo e as demais colunas da matriz bibliográfica de cada artigo formam a ficha da obra. As referências não selecionadas permanecem na triagem com seu motivo de exclusão. O exame por passagens relevantes não pressupõe uma segunda leitura linear de toda obra.
 
-Dias e Leal seguem candidatas, ainda sem decisão de inclusão. Foi baixada e
-lida a versão publicada de Cito e Marôco; o preprint não é usado como substituto.
-A auditoria integral de toda bibliografia e correspondência entre afirmações e
-fontes permanece aberta até leitura das pendentes acima.
+| Fonte | Elementos conferidos e consequência para o manuscrito |
+|---|---|
+| Branco et al. | As figuras 4 e 5, pp. 14–15, organizam os indicadores. As figuras 6 e 7, pp. 16–17, mostram mapas e painéis de TDI para estados e para municípios da Paraíba. Mantida a comparação em ambas as escalas. |
+| Soares et al. | A figura 1, p. 304, mostra quatro módulos. A p. 305 descreve séries temporais e comparações municipais. A contribuição distintiva do Artigo 3 é a distribuição entre UFs. |
+| Andrade e Andrade | Tabelas 1–4 e figuras 1–2, pp. 24–29. As 545 escolas urbanas e 238 rurais correspondem às 783 da amostra. Os gráficos separam disciplinas e localização. O texto restringe a comparação à unidade escolar e ao ano da avaliação. |
+| Ernica et al. | Tabelas 1 e 3, pp. 18 e 27, e 8–13, pp. 33–37. Os níveis de aprendizagem e de desigualdade usam distribuições e grupos no município. A amplitude entre UFs não mede a mesma propriedade. |
+| Bertucini et al. | Figuras 4 e 5, p. 9 do PDF. As mensagens mostram violações em classes de transporte e educação. O tratamento de equivalência de indivíduos é descrito no parágrafo anterior às figuras. |
+| Silva et al. | Figuras 4 e 5, p. 640. A tela de qualidade e o painel de linhagem documentam recursos diferentes. Não se infere identidade binária da visibilidade do fluxo. |
+
+A dissertação de Silva sobre vocabulários de metadados, Dias et al. e Leal foram excluídos por escopo. O artigo de Silva et al. sobre o projeto Céos é uma obra distinta. Para Cito e Marôco vale a paginação da versão publicada. O cotejo de Garcia inclui as páginas citadas e a comparação dos corpos dos textos no [relatório de sobreposição](auditoria_sobreposicao.md). A cartilha de rendimento fundamenta o denominador adotado. A taxa de não resposta não foi estimada.

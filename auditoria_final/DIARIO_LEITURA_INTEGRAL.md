@@ -16,7 +16,7 @@ Resultados: 17 painéis, filtros e comparações intra e interestaduais (pp. 13�
 É antecedente pertinente à integração de indicadores e à visualização no
 Artigo 1. Não demonstra impacto causal na educação nem comparação experimental
 de desempenho com este pipeline. Não afirmar que trabalha somente dentro da
-Paraíba: também apresenta comparações entre estados. Figuras ainda a conferir.
+Paraíba: também apresenta comparações entre estados. Figuras conferidas em 19/12, conforme a leitura crítica.
 
 ### Sousa (2025), AutoMicroETL
 
@@ -205,3 +205,20 @@ imprecisão de dados/séries curtas. A versão publicada acrescenta três autore
 oficial permitiu leitura integral, embora o endpoint de download direto tenha
 retornado HTML nesta sessão; a cópia anterior do TCC está arquivada na pasta de
 referências como apoio de consulta, não como a versão citada.
+
+## Fichamentos consolidados em 19/12/2026
+
+| Fonte e localização | Objetivo, método, achado e limite para uso nos artigos |
+|---|---|
+| Garcia, TCC, caps. 4–6, apêndices A e D e controles nas pp. 106–107 | Caso aplicado que documenta arquitetura, execução, painel e testes. A p. 70 traz os resultados de TDI retomados pelo Artigo 3. Os resultados da revisão pós-banca têm outra proveniência que os da reexecução local. As tabelas e conclusões foram cotejadas na auditoria de sobreposição. |
+| Ernica, Rodrigues e Soares, pp. 2, 5–8, 17–27 e 30–38 | Propõem o IDeA municipal para distinguir nível de aprendizagem e sua distribuição por grupo. Constroem medidas a partir de distribuições de proficiência e analisam trajetórias por etapa e disciplina. Uma melhoria da média pode coexistir com maior desigualdade. Uma média estadual simples não permite reproduzir o estimando do IDeA. |
+| Silva, caps. 5–7 | Mapeamento de elementos de Dublin Core, DataCite e DDI em relação a PROV-O; quadros distinguem correspondência exata, relativa e ausente. A síntese nas pp. 143–146 explicita a baixa correspondência de DDI. A dissertação foi excluída da bibliografia citada porque seu resultado diz respeito a vocabulários de repositório. |
+| Dias et al., artigo e262210; Leal, monografia da UFOP | As duas decisões do Artigo 3 ficam encerradas por escopo. Dias discute interpretação e metas do IDEB. Leal discute causas, permanência e mitigação da distorção nos anos finais. Esses objetos não fornecem os resumos por UF ou a fórmula oficial usada no manuscrito. |
+| Dhruv e Dubey, arXiv v2, 6 p. | Registro necessário para reconstruir um experimento de simulação em HPC. As pp. 2–5 descrevem composição do ambiente, configuração e arquivamento, com exemplos do Flash-X. A contribuição para o Artigo 2 é um caso concreto de documentação. |
+| Bertucini et al., PDF da SBC, pp. 5–9 | Aplicam restrições SHACL a dados conectados de educação e mobilidade após fusão. A equivalência indicada por owl:sameAs muda a interpretação de duplicatas. O Artigo 2 delimita o alcance da unicidade por chave. |
+| Silva et al., SBBD, pp. 634–641 | O projeto Céos registra metadados da coleta e transformação de licitações. As tabelas e os painéis permitem localizar recursos e processos. A avaliação preliminar não comprova repetibilidade de arquivos. |
+| Buranello et al., Tabela 2 e discussão | Série ecológica de TDI de 2018–2021. A queda em todas as regiões é diretamente observável. As correlações com IDH e matrícula dependem das unidades agregadas e da janela; o Artigo 3 usa apenas a comparação descritiva. |
+| Venâncio, Monte e Gomes, pp. 1 e 38 | Estudo quantitativo e comparativo de metas do plano do ES em períodos distintos por eixo. O IDEB dos anos iniciais atingiu a meta reportada. A contribuição para o manuscrito é distinguir o confronto a metas da dispersão entre UFs. |
+| Cito e Marôco, PDF Springer, 27 p. | O modelo relaciona alunos, escolas e estados. A seção de limitações, p. 23, delimita as inferências por UF permitidas pelo desenho amostral do PISA. A paginação dos dois suportes foi distinguida no inventário. |
+
+O quadro registra passagens e decisões verificáveis. As fontes de triagem excluídas não são contadas como obras citadas ou como leituras linha a linha.

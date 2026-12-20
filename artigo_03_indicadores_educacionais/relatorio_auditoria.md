@@ -59,17 +59,19 @@ está atual em relação aos insumos.
   cita essa página como resultado anterior do mesmo projeto e apresenta
   separadamente o recálculo atual (27,30% e 9,94%). Não é validação externa.
 - A Nota Técnica do IDEB sustenta sua composição (p. 1); a publicação do Inep
-  sobre rendimento sustenta definições/cálculos das taxas (pp. 1-2); o
+  sobre rendimento sustenta definições/cálculos das taxas (pp. 3–6); o
   Dicionário de Indicadores define atraso para a TDI (p. 17); e a página do
   SAEB é citada por seção, pois não tem paginação.
 - Ernica et al. sustentam a distinção conceitual sobre desigualdades dentro
   dos municípios (pp. 2, 5-8). Cito e Marôco são citados quanto ao desenho
   descrito e à cautela explícita para inferências estaduais com amostras pequenas
-  (pp. 1, 14, 23-24);
+  (versão publicada, pp. 1 e 23);
   não são transportados coeficientes, tamanhos de amostra nem resultados cuja
   apresentação tenha divergência interna. Soares et al. sustentam a descrição
   da plataforma municipal (pp. 302-305); Andrade e Andrade sustentam o recorte
-  escolar do RN/SAEB 2023 (pp. 23-24).
+  escolar do RN/SAEB 2023 (pp. 23–27).
 - Dias et al. (2026) e Leal (2025) não são citados nesta versão. Os motivos da
   triagem estão registrados na matriz; não foram usados para fundamentar
   afirmações do manuscrito.
+
+Em 19/12/2026, a segunda publicação Gold local reproduziu integralmente os 190 registros versionados, e os 70 valores da tabela foram conferidos. Ver [auditoria estatística](../auditoria_final/auditoria_estatistica.md).

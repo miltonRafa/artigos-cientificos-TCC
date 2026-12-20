@@ -11,7 +11,7 @@
 \usepackage[alf]{abntex2cite}
 \geometry{margin=2.5cm}
 \onehalfspacing
-\newcommand{\legend}[1]{\par\begin{minipage}{\linewidth}\footnotesize#1\end{minipage}}
+\newcommand{\legend}[1]{\par\vspace{4pt}\begin{minipage}{\linewidth}\footnotesize#1\end{minipage}}
 
 \title{Evolução dos indicadores educacionais da rede pública brasileira entre 2007 e 2023: análise descritiva das diferenças entre unidades federativas\\[0.5em]
 \large Evolution of Brazilian Public Education Indicators from 2007 to 2023: A Descriptive Analysis of Territorial Differences Across Federative Units}
@@ -68,10 +68,9 @@ inequalities; descriptive analysis.
 
 Indicadores agregados permitem acompanhar resultados educacionais em
 diferentes escalas, mas não tornam equivalentes as populações, os denominadores
-ou os métodos de produção dos dados. O IDEB combina desempenho e fluxo
-escolar; o SAEB publica proficiências em disciplinas e etapas distintas; as
-taxas de rendimento e a TDI descrevem outros aspectos da trajetória escolar
-\cite[p.~1]{inep2007notatecnicaideb}; \cite[pp.~1--2]{inepcartilharendimento}; \cite[sec.~Matrizes e escalas]{inep2020saebmatrizes}; \cite[p.~17]{inep2004dicionario}.
+ou os métodos de produção dos dados. O IDEB reúne desempenho e fluxo escolar. As proficiências
+do SAEB e as taxas de rendimento e de distorção idade-série (TDI)
+permitem examinar separadamente aspectos dessas trajetórias.
 
 O problema de pesquisa é: quais padrões de evolução temporal e diferenças
 entre Unidades da Federação aparecem nos indicadores educacionais da rede
@@ -84,18 +83,17 @@ na série examinada.
 Diferenças entre agregados estaduais não identificam desigualdades
 individuais, socioeconômicas ou de acesso. Ernica et al. propõem o IDeA para
 medir distribuições de aprendizagem e desigualdades entre grupos sociais
-dentro dos municípios, enquanto Cito e Marôco analisam resultados do PISA
+dentro dos municípios \cite[p.~2, 5]{ernica2025desigualdades}. Cito e Marôco analisam resultados do PISA
 2022 entre UFs com modelo multinível e ressaltam limitações amostrais para
-estimativas estaduais \cite[pp.~2, 5]{ernica2025desigualdades}; \cite[pp.~1, 14, 23--24]{cito2026beyondaverage}.
+estimativas estaduais \cite[p.~1, 23]{cito2026beyondaverage}.
 Soares et al. descrevem uma plataforma integrada de estatísticas e
-indicadores em escala municipal \cite[pp.~302--305]{soares2026panorama}. Esses objetos
+indicadores em escala municipal \cite[p.~302--305]{soares2026panorama}. Esses objetos
 distinguem-se do recorte descritivo de séries por UF aqui proposto; em
 particular, este estudo não mede desigualdades intramunicipais nem
 socioeconômicas. Um estudo descritivo de escolas urbanas e rurais do Rio
 Grande do Norte analisa escolas públicas no 5º ano em 2023; esse ano e essa
 etapa coincidem com parte do nosso recorte, mas a unidade de análise é a escola
-\cite[pp.~23--24]{de2026desigualdades}. Como a busca bibliográfica foi exploratória,
-este artigo delimita uma pergunta complementar sem afirmar lacuna ou novidade.
+\cite[p.~23--24]{de2026desigualdades}.
 
 \section{Dados e definições}
 
@@ -106,20 +104,22 @@ interpretação depende dos contratos e recortes documentados. A análise não
 recalcula o IDEB nacional pela média das UFs e não combina Língua Portuguesa
 e Matemática ou Anos Iniciais e Finais em uma única proficiência.
 
-IDEB é tratado como índice divulgado pelo INEP, não como média estadual
-ponderada reconstruída. No SAEB, as proficiências permanecem separadas por
-disciplina e etapa, e a frequência bienal é mantida. As taxas de Rendimento
-são percentuais de aprovação, reprovação e abandono. A TDI também é expressa
-em percentual; diferenças entre duas taxas são descritas em pontos
-percentuais. Os conceitos e as ressalvas de comparabilidade devem ser
-conferidos com a documentação oficial de cada edição
-\cite[p.~1]{inep2007notatecnicaideb}; \cite[pp.~1--2]{inepcartilharendimento}; \cite[sec.~Matrizes e escalas]{inep2020saebmatrizes}; \cite[p.~17]{inep2004dicionario}.
+O IDEB combina o desempenho em avaliações padronizadas com o rendimento
+escolar \cite[p.~1]{inep2007notatecnicaideb}. Para o SAEB, preservam-se
+as escalas por disciplina e etapa \cite[seção~Matrizes e escalas]{inep2020saebmatrizes}
+e a periodicidade bienal. As taxas de aprovação, reprovação e abandono
+usam como denominador a soma das matrículas nessas três situações
+\cite[p.~3--6]{inepcartilharendimento}. A análise não avalia a taxa de
+não resposta. Na definição histórica do Inep, a TDI é o percentual
+de estudantes com dois anos ou mais acima da idade recomendada para a série
+\cite[p.~17]{inep2004dicionario}. As diferenças entre taxas são expressas
+em pontos percentuais.
 
 \section{Método}
 
 O delineamento é quantitativo e descritivo, com dados secundários agregados.
 As estatísticas foram calculadas pelo script \texttt{analisar\_series.py} a
-partir das fatos Gold de TDI, IDEB, SAEB e Rendimento. Para cada combinação
+partir das tabelas de fatos da camada Gold de TDI, IDEB, SAEB e Rendimento. Para cada combinação
 de ano, etapa e, quando aplicável, indicador ou disciplina, o script calcula
 média, mediana, mínimo, máximo e amplitude entre as 27 UFs, com o mesmo peso
 para cada unidade. O arquivo \url{resultados_descritivos.csv} contém os 190
@@ -164,7 +164,7 @@ SAEB -- Anos Finais, Matemática & 235,28 & 246,86 & $+11,57$ & 230,17--264,71 \
 \legend{Variação entre médias das UFs, calculada com valores não arredondados;
 p.p. = pontos percentuais. A faixa
 mostra o mínimo e o máximo estaduais em 2023. Para IDEB e SAEB, a frequência
-é bienal. Fonte: cálculo do script \texttt{analisar\_series.py} sobre as fatos
+é bienal. Fonte: cálculo do script \texttt{analisar\_series.py} sobre as tabelas de fatos
 Gold da execução identificada no método.}
 \end{table}
 
@@ -176,10 +176,15 @@ Finais, a média das 17 médias anuais estaduais foi 32,27\%. Essas
 estatísticas descrevem distribuições territoriais agregadas, não taxas
 nacionais oficiais.
 
-Não foram produzidos testes de mudança associados à pandemia, estimativas
-inferenciais de tendência ou modelos explicativos. Os anos de 2020 e 2021
-devem ser contextualizados pelas mudanças registradas nas fontes oficiais,
-sem atribuir causalidade às diferenças temporais.
+Nos Anos Iniciais, as três últimas edições bienais mostram trajetórias
+distintas. A média das UFs em Matemática no SAEB passou de 216,67 pontos
+em 2019 para 205,00 em 2021 e 213,21 em 2023, abaixo do valor de 2019.
+Nos mesmos anos, o IDEB médio foi 5,52, 5,37 e 5,59, respectivamente.
+A amplitude da TDI, de 39,90 pontos percentuais em 2007, caiu para
+14,40 em 2021 e voltou a subir para 16,20 em 2023. Assim, entre
+2021 e 2023 a média da TDI diminuiu enquanto a distância entre os
+extremos estaduais aumentou. Essas comparações descritivas não
+isolam efeitos da pandemia ou de mudanças na cobertura das edições.
 
 \section{Discussão}
 
@@ -194,20 +199,20 @@ Diferenças territoriais agregadas não devem ser interpretadas como diferenças
 entre indivíduos ou como efeitos de políticas. O IDeA de Ernica et al. mede
 distribuições de proficiência entre grupos de nível socioeconômico, raça e
 sexo no interior dos municípios; médias estaduais deste estudo não substituem
-essa análise de equidade. A análise de PISA 2022 de Cito e Marôco, por sua
+essa análise de equidade \cite[p.~2, 5]{ernica2025desigualdades}. A análise de PISA 2022 de Cito e Marôco, por sua
 vez, usa dados de estudantes e escolas em modelo multinível e registra
 limitações de amostragem para algumas estimativas estaduais; seus resultados
 não são diretamente comparáveis à série agregada 2007--2023
-\cite[pp.~2, 5]{ernica2025desigualdades}; \cite[pp.~1, 14, 23--24]{cito2026beyondaverage}. Soares et al. oferecem
+\cite[p.~1, 23]{cito2026beyondaverage}. Soares et al. oferecem
 outro antecedente próximo ao integrar estatísticas e indicadores em uma
 plataforma municipal que também apresenta séries históricas e comparações
 entre municípios \cite[p. 302--305]{soares2026panorama}. Andrade
 e Andrade descrevem diferenças entre escolas urbanas e rurais do Rio Grande do
 Norte no SAEB 2023, usando escolas públicas do 5º ano como unidade em um
 único ano, enquanto aqui se analisam agregados por UF ao longo de 2007--2023
-\cite[p. 23--24]{de2026desigualdades}. Esse estudo e o presente artigo não identificam
-efeitos causais. Como a busca bibliográfica foi exploratória, este artigo
-delimita uma pergunta descritiva complementar sem afirmar lacuna ou novidade.
+\cite[p.~23--27]{de2026desigualdades}. Esse estudo e o presente artigo não identificam
+efeitos causais. Buranello et al. observaram queda da distorção idade-série nas cinco
+macrorregiões entre 2018 e 2021 \cite[Tabela~2]{buranello2025}. A unidade territorial e a janela temporal diferem das 27 séries estaduais deste estudo. Venâncio, Monte e Gomes compararam o Espírito Santo às macrorregiões e ao Brasil, considerando o IDEB de 2005 a 2023 e as metas do plano estadual \cite[p.~1, 38]{venancio2025}. Essas metas respondem a uma pergunta distinta da dispersão observada entre as UFs.
 
 \section{Limitações e ameaças à validade}
 
@@ -216,19 +221,21 @@ pipeline, mas ainda não houve reprodução por grupo externo. A análise
 agregada por UF não permite inferências individuais; as médias não ponderadas
 atribuem o mesmo peso a cada unidade. As séries variam em periodicidade e
 podem ter mudanças de cobertura ou definição, especialmente no SAEB. As
-edições de 2007 e 2009 têm ressalvas de composição da rede registradas no
-projeto. Os resultados não sustentam afirmações causais nem generalizações
+edições de 2007 e 2009 agregam as redes estadual e municipal. De 2013
+a 2023, o agregado também inclui a rede federal. Os resultados não sustentam afirmações causais nem generalizações
 para redes, níveis ou populações não incluídos.
 
 \section{Considerações finais}
 
-Os resultados apresentam diferenças temporais e territoriais nos indicadores
-educacionais do recorte público de 2007 a 2023. A redução da média não
-ponderada da TDI nos Anos Iniciais é confirmada pela reexecução, ao lado de
-variações nos demais indicadores, etapas e disciplinas. A interpretação
-permanece descritiva e limitada às UFs, às edições e às definições observadas;
-não equivale a uma avaliação independente por terceiros.
+Entre 2007 e 2023, a média da TDI nos Anos Iniciais caiu 17,35 pontos
+percentuais. A redução da média não implica que as UFs se aproximem em
+todas as edições. De 2021 a 2023, por exemplo, a amplitude aumentou
+1,80 ponto percentual. No mesmo intervalo, o IDEB médio dos Anos Iniciais
+superou o patamar de 2019, enquanto a proficiência média em Matemática
+ficou abaixo dele. Esses resultados descrevem as 27 UFs com peso igual
+e preservam as diferenças de definição entre os indicadores.
 
+\clearpage
 \section*{Disponibilidade de dados e código}
 
 Código e documentação: \href{https://github.com/miltonRafa/PipelineDadosEducacionais}{repositório do pipeline}.

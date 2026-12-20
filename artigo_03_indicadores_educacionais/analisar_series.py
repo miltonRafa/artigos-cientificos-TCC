@@ -4,6 +4,11 @@ from pathlib import Path
 import pandas as pd
 
 
+UFS = frozenset(
+    "AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO".split()
+)
+
+
 COLUNAS_RESULTADO = [
     "INDICADOR",
     "VARIAVEL",
@@ -29,10 +34,12 @@ def resumir_grupo(grupo, *, indicador, variavel, ano, etapa, subgrupo):
     valores = pd.to_numeric(grupo[variavel], errors="raise")
     if valores.isna().any():
         raise ValueError("A variável analisada contém valores ausentes.")
-    if grupo["UF"].nunique() != 27:
+    observadas = set(grupo["UF"])
+    if observadas != UFS:
         raise ValueError(
-            f"{indicador} {ano} {etapa}: esperadas 27 UFs; "
-            f"encontradas {grupo['UF'].nunique()}."
+            f"{indicador} {ano} {etapa}: cobertura de UFs divergente. "
+            f"Ausentes: {sorted(UFS - observadas)}. "
+            f"Inesperadas: {sorted(map(str, observadas - UFS))}."
         )
 
     minimo = float(valores.min())
@@ -50,7 +57,7 @@ def resumir_grupo(grupo, *, indicador, variavel, ano, etapa, subgrupo):
         "ANO": int(ano),
         "ETAPA": etapa,
         "SUBGRUPO": subgrupo,
-        "N_UFS": 27,
+        "N_UFS": len(observadas),
         "MEDIA_UF": float(valores.mean()),
         "MEDIANA_UF": float(valores.median()),
         "MINIMO_UF": minimo,

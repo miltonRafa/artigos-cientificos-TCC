@@ -1,0 +1,230 @@
+consulta,ordem,id,titulo,ano
+Crossref01,1,10.54414/xofo8878,Harmonization and Integration of Azerbaijan National GeneBank Passport Data into Genesys,2026
+Crossref01,2,10.2139/ssrn.5223349,"Harmonization, Standardization and Integration of Food &amp; Nutrient Database in Korea: Open Government Data at the Public Data Portal",2025
+Crossref01,3,10.64898/2026.05.04.722831,geneSync: Gene Symbol Harmonization for Large-scale RNA-seq Data Integration,2026
+Crossref01,4,10.71426/jcdt.v2.i1.pp131-139,An Artificial Intelligence-Based Data Integration Framework for Real-Time Cross-Source Data Harmonization,2026
+Crossref01,5,10.33774/coe-2024-fnr1r,Scaling and Harmonization in Early Factor Analysis with Public Sociological Data,2024
+Crossref02,1,10.32614/cran.package.data.checker,data.checker: Data Checker for Validating Data Frames Against Defined Schema,2026
+Crossref02,2,10.1109/icdsinc66221.2025.11448159,AI-Guided Schema Evolution and Real-Time Data Quality Enhancement in Multi-Source Pipelines,2025
+Crossref02,3,10.2139/ssrn.7548998,Data Contract Enforcement in Streaming Pipelines: A Kafka Schema Registry Case Study,2026
+Crossref02,4,10.1109/is71416.2026.11727340,LLM-Augmented Data Engineering Agents for Schema Evolution Handling in Streaming and Batch Pipelines,2026
+Crossref02,5,10.1109/southeastcon63549.2026.11476417,Automated Schema Enforcement and Stateless Deduplication in Distributed Data Pipelines: A Contract-Driven Approach,2026
+Crossref03,1,10.3102/0013189x221075767,A Call for Data on the Principal Pipeline,2022
+Crossref03,2,10.70767/jmetp.v2i11.883,Research on Privacy Protection and Data Security Mechanisms in the Big Data Processing Pipeline,2026
+Crossref03,3,10.1109/cog60054.2024.10645573,Open Game Data: Defining a Pipeline and Standards for Educational Data Mining and Learning Analytics with Video Game Data,2024
+Crossref03,4,10.48072/2447-2069.rpl.2025.5349,Monitoring of the bolivia-brazil gas pipeline with ai-based land use change detection and high-resolution imagery,2025
+Crossref03,5,10.48072/2447-2069.rpl.2025.5394,"Coastal morphodynamics off the north coast of rio grande do norte state, brazil, at a pipeline shore approach",2025
+Crossref04,1,10.2139/ssrn.5701930,Public data openness and high-quality economic development: Evidence from the government data open platform,2025
+Crossref04,2,10.1063/5.0184421,Evaluation of data format quality of open government data portals in Southern EU countries,2023
+Crossref04,3,10.2139/ssrn.6477797,"An Operational Open-Data Digital Twin for Power Systems: Hybrid Forecasting, Data Quality Integration, and Real-Time Bidirectional Feedback",2026
+Crossref04,4,10.53832/evidence-fund.0039,Empowering Thailand's Digital Government with Open Data,2024
+Crossref04,5,10.5772/intechopen.100465,"Open Government Data: Development, Practice, and Challenges",2022
+Crossref05,1,10.52783/jisem.v10i62s.13557,The Medallion Architecture in Data Engineering: A Layered Approach to Data Quality and Governance,2025
+Crossref05,2,10.62951/ijies.v3i2.353,Designing a Scalable ELT Pipeline for Airbnb Analytics Using Medallion Architecture and Cloud-Based Data Engineering,2026
+Crossref05,3,10.1007/979-8-8688-1754-0_23,Medallion Architecture,2025
+Crossref05,4,10.1109/iceca70594.2026.11789926,Designing Scalable Medallion Architecture for Modern Healthcare Data Analytics,2026
+Crossref05,5,10.21203/rs.3.rs-11430714/v1,Cloud-Native Architecture and Pipeline Optimization for Built-Environment Data,2026
+Crossref06,1,10.29327/5785877.1-3,Aplicação de Engenharia de Dados na Captura e Processamento de Dados Públicos da Saúde no Brasil,2026
+Crossref06,2,10.29327/5785877.2-3,Aplicação de Engenharia de Dados na Captura e Processamento de Dados Públicos da Saúde no Brasil,2026
+Crossref06,3,10.22478/ufpb.2595-0622.2022v6n1.60315,IO Data Bus: Um Barramento de Troca de Dados para a Integração de Serviços Públicos Digitais,2022
+Crossref06,4,10.29327/xxxi_simpep.875578,A UTILIZAÇÃO DE DADOS PÚBLICOS PARA A ANÁLISE DE DADOS: UMA PESQUISA BIBLIOGRÁFICA COM A UTILIZAÇÃO DE DADOS GOVERNAMENTAIS EM FORMATO ABERTO,2025
+Crossref06,5,10.14488/enegep2026_tce_000_0000_52612,"Adoção de Tecnologias de Visualização de Dados no Gerenciamento de Projetos: Padronização, Integração e Agilidade na Tomada de Decisão",2026
+Crossref07,1,10.36311/2025.978-65-5954-601-5.p13-14,Prefácio,2025
+Crossref07,2,10.5380/jpe.v16i1.87074,ANÁLISE DA TRAJETÓRIA HISTÓRICA DA EDUCAÇÃO DE JOVENS E ADULTOS NAS POLÍTICAS EDUCACIONAIS BRASILEIRAS,2022
+Crossref07,3,10.36311/2025.978-65-5954-601-5.p7-12,Apresentação,2025
+Crossref07,4,10.5216/ia.v49i1.74706,EDUCAÇÃO ESPECIAL DO/NO CAMPO: INDICADORES EDUCACIONAIS DA PARAÍBA,2024
+Crossref07,5,10.18593/r.v48.30739,Análise do ensino médio brasileiro com base em  indicadores educacionais,2023
+Crossref08,1,10.65527/cn8nk-dq132,An automated Wikibase deployment pipeline for research data management,2022
+Crossref08,2,10.65527/w56t8-8w811,An automated Wikibase deployment pipeline for research data management,2022
+Crossref08,3,10.26434/chemrxiv-2024-54m5x,Endless Data for Drug Discovery Pipeline Validation for Free – Computational Chemistry’s Gift,2024
+Crossref08,4,10.26434/chemrxiv-2024-54m5x-v2,Endless Data for Drug Discovery Pipeline Validation for Free – Computational Chemistry’s Gift,2024
+Crossref08,5,10.24108/preprints-3115071,Pipeline and Data Validation for the Detection of a Directional Scalar Attractor in Public LIGO-Virgo Strain Data,2026
+Crossref09,1,10.5220/0013456000003929,Reviewing Reproducibility in Software Engineering Research,2025
+Crossref09,2,10.1109/mcse.2023.3314288,Managing Software Provenance to Enhance Reproducibility in Computational Research,2023
+Crossref09,3,10.1162/99608f92.ea5e6f9a,After Computational Reproducibility: Scientific Reproducibility and Trustworthy AI,2024
+Crossref09,4,10.1140/epjds/s13688-024-00514-w,Computational reproducibility in computational social science,2024
+Crossref09,5,10.1098/rsos.260949/v1/review1,"Review for ""An Empirical Assessment of Data Sharing and Computational Reproducibility in Sociology""",2026
+Crossref10,1,10.1016/b978-0-12-821737-5.00010-9,Dimensions of Data Quality,2022
+Crossref10,2,10.5220/0015161700004091,Data Quality Validation in Enterprise Master Data Management,2026
+Crossref10,3,10.5772/intechopen.1013233,Perspective Chapter: The Role of Data Quality Dimensions in Data-Driven Decision-Making,2026
+Crossref10,4,10.3390/data8080124,Measuring the Effect of Fraud on Data-Quality Dimensions,2023
+Crossref10,5,10.5772/intechopen.1013232,"Modernizing Data Quality: Evolving Dimensions for Unstructured Text Data in Big Data, AI and Ethical Contexts",2026
+Crossref11,1,10.2196/preprints.47352,Repeatability and Reproducibility of Automated Quantitative Conjunctival Hyperemia Analysis Software (Preprint),2023
+Crossref11,2,10.2172/3366081,Triboelectric Nanogenerator Repeatability and Reproducibility Study,2026
+Crossref11,3,10.32614/cran.package.gagerr,gageRR: Calculate Gauge Repeatability and Reproducibility,2025
+Crossref11,4,10.2139/ssrn.4996846,On Generalizability of Gauge Reproducibility and Repeatability Studies,2024
+Crossref11,5,10.21428/088056e6.9862a0a2,Repeatability and reproducibility of comparison decisions by firearms examiners,2025
+Crossref12,1,10.5753/sbbd.2025.247059,Governança de Dados em Sistemas-de-Sistemas: Uma Abordagem Orientada à Dados de Proveniência,2025
+Crossref12,2,10.5753/sbbd.2026.249150,Uma Abordagem Orientada a Dados de Proveniência para Rastreabilidade de Workflows Agênticos,2026
+Crossref12,3,10.22477/xiv.biredial.411,Metadados de proveniência e principios FAIR em Repositórios de Dados,2025
+Crossref12,4,10.5753/sbbd_estendido.2025.247618,Dados de Proveniência como Cidadãos de Primeira Classe para Análises de Workflows em Aprendizado Profundo,2025
+Crossref12,5,10.22477/ix.widat.321,Proveniência e metadados,2026
+Crossref13,1,10.47402/ed.ep.c2416510512,REPRODUTIBILIDADE E COMPARTILHAMENTO DE RESULTADOS NA PESQUISA CIENTÍFICA,2024
+Crossref13,2,10.47094/icolubrapeci.2026/rs-50,SIMULAÇÃO COMPUTACIONAL DO DESEMPENHO DE UM MOTOR DIESEL FPT 2.0 TURBODIESEL 16V UTILIZANDO O SOFTWARE DIESEL-RK,2026
+Crossref13,3,10.53268/bkf22040201,METODOLOGIA PARA A REPRODUTIBILIDADE DA ÁREA SUPERFICIAL DE UM ELETRODO DE ESTANHO DURANTE UM ESTUDO DE CRESCIMENTO DE ÓXIDOS,2022
+Crossref13,4,10.21528/cbic2023-174,"Ciência de Dados na Indústria Vitivinícola: compreensão, pesquisa e maturação tecnológica",2024
+Crossref13,5,10.47456/rjn84x61,Resolução Computacional de Problemas Matemáticos Auxiliada pela Inteligência Artificial,2026
+Crossref14,1,10.22167/2675-6528-202602262,"Tomada de Decisão e Qualidade dos Dados: Percepções sobre Acurácia, Completude, Consistência e Disponibilidade",2026
+Crossref14,2,10.29327/xxxi_simpep.875578,A UTILIZAÇÃO DE DADOS PÚBLICOS PARA A ANÁLISE DE DADOS: UMA PESQUISA BIBLIOGRÁFICA COM A UTILIZAÇÃO DE DADOS GOVERNAMENTAIS EM FORMATO ABERTO,2025
+Crossref14,3,10.69849/revistaft/cl10202507251444,GOVERNANÇA E QUALIDADE DE DADOS: A IMPORTÂNCIA DA MODELAGEM DE DADOS NA GARANTIA DA QUALIDADE E GOVERNANÇA DE DADOS,2025
+Crossref14,4,10.5753/erbd.2023.229429,Garantindo a Qualidade de Dados na Fusão de Dados Conectados: Um caso de uso de SHACL em dados abertos de Mobilidade e Educação de Curitiba,2023
+Crossref14,5,10.69849/revistaft/ra10202511300622,IMPACTO DA QUALIDADE DE DADOS PÚBLICOS TABULARES NO DESEMPENHO DE MODELOS CLÁSSICOS DE MACHINE LEARNING,2025
+Crossref15,1,10.23926/rpd.2026.v11.e26006.id1300,Impacto da taxa de aprovação no IDEB: análise dos indicadores educacionais do ensino fundamental no estado do Pará (2005 - 2021),2026
+Crossref15,2,10.56238/sevened2026.033-011,SAEB AND IDEB INDICATORS AS INSTRUMENTS FOR ANALYZING EDUCATIONAL EVOLUTION: A STUDY OF TAQUARUÇU DO SUL IN THE CONTEXT OF CODEMAU,2026
+Crossref15,3,10.56238/revgeov17n8-127,O IDEB E OS INDICADORES DE APRENDIZAGEM: UM ESTUDO SOBRE A QUALIDADE EDUCACIONAL PÓS-PANDEMIA EM RIO VERDE – GOIÁS,2026
+Crossref15,4,10.5007/2175-795x.2026.e111932,Ideb e Novo Ideb: formulações em curso acerca da qualidade educacional a partir do rendimento escolar,2026
+Crossref15,5,10.30687/inq/3035-0395/2026/03/000,"Introduction
+ Inequalities in Brazil, Yesterday and Today",2026
+Crossref16,1,10.2139/ssrn.5082805,Implications of Regional Disparities in Chinese Senior Secondary School Education Reform and Outcomes,2025
+Crossref16,2,10.4324/9781003190592-13,Regional Development disparities in Brazil and Colombia,2023
+Crossref16,3,10.20944/preprints202510.1027.v1,Syphilis Burden and Aneurysm Correction Outcomes in Brazil (2010–2024): Regional Disparities and Economic Impacts,2025
+Crossref16,4,10.1016/j.lana.2024.100861,Appalachia’s worsening disparities in cancer mortality should be viewed as a regional manifestation of widening global disparities in health outcomes rather than a uniquely American phenomena,2024
+Crossref16,5,10.1016/j.lanepe.2023.100746,Navigating disparities in cardiovascular disease outcomes across Europe: a call to action,2023
+Crossref17,1,10.1108/ijse-07-2024-0594/v2/review2,"Review for ""Analysis of relationship between school bullying and age-grade distortion in Brazil""",2025
+Crossref17,2,10.1108/ijse-07-2024-0594/v1/review2,"Review for ""Analysis of relationship between school bullying and age-grade distortion in Brazil""",2025
+Crossref17,3,10.1108/ijse-07-2024-0594/v1/review1,"Review for ""Analysis of relationship between school bullying and age-grade distortion in Brazil""",2025
+Crossref17,4,10.1108/ijse-07-2024-0594/v2/review1,"Review for ""Analysis of relationship between school bullying and age-grade distortion in Brazil""",2025
+Crossref17,5,10.1108/ijse-07-2024-0594/v2/response1,"Author response for ""Analysis of relationship between school bullying and age-grade distortion in Brazil""",2025
+Crossref18,1,10.5772/intechopen.107390,Perspective Chapter: Impact of COVID-19 on Learning Outcomes of Students,2023
+Crossref18,2,10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a3919,Post-Acute Sequelae of COVID-19 (PASC): A Descriptive Study of Clinical and Physiologic Outcomes,2022
+Crossref18,3,10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a1651,Palliative Care Needs in Patients Admitted With Severe COVID-19 in Brazil: A Descriptive Study,2023
+Crossref18,4,10.21203/rs.3.rs-7023637/v1,Academic outcomes in a Descriptive Biochemistry Course: From COVID-19 Online Instruction to Post-Pandemic In-Person Learning,2025
+Crossref18,5,10.1016/s1470-2045(22)00431-4,"Oncological surgeries in Brazil during the COVID-19 pandemic: an epidemiological, cross-sectional, descriptive study",2022
+Crossref19,1,10.29327/156288.389882,As Desigualdades Educacionais Latentes no Ideb: Índice de Desenvolvimento da Educação Básica,2022
+Crossref19,2,10.52780/res.v31i00.21420,O território importa?,2026
+Crossref19,3,10.38116/td3226-port,Texto para Discussão 3226,2026
+Crossref19,4,10.5380/jpe.v16i1.87771,USOS E FINALIDADES DO IDEB NOS MUNICÍPIOS DO NORDESTE A PARTIR DO QUESTIONÁRIO CONTEXTUAL DO SAEB (2019),2022
+Crossref19,5,10.38116/td3081-port,Texto para Discussão 3081,2025
+Crossref20,1,10.37885/221110884,"RENDIMENTO ESCOLAR: APROVAÇÃO, REPROVAÇÃO E ABANDONO  NO MUNICÍPIO DE VITÓRIA",2022
+Crossref20,2,10.59254/sbpo-2023-175166,APROVAÇÃO ESCOLAR À LA SHAPLEY: as desigualdades da educação pública brasileira.,2023
+Crossref20,3,10.48021/978-65-252-6560-5,Educação Escolar Quilombola no Brasil: um olhar a partir de referenciais curriculares e materiais didáticos estaduais,2023
+Crossref20,4,10.54751/revistafoco.v17n4-141,"GESTÃO ESCOLAR DEMOCRÁTICA, O SUCESSO ESCOLAR E OS INDICADORES EDUCACIONAIS: O CASO DAS ESCOLAS PÚBLICAS ESTADUAIS EM MORADA NOVA, CEARÁ, BRASIL",2024
+Crossref20,5,10.47250/forident.v40n1.p31-43,Ações afirmativas e redução das desigualdades raciais nas Universidades Estaduais do Sul do Brasil,2025
+Crossref21,1,10.4025/arqmudi.v29i2.76008,Distorção idade-série no ensino fundamental no Brasil: série histórica 2018-2021,2025
+Crossref21,2,10.37885/221110883,PANORAMA DA DISTORÇÃO IDADE-SÉRIE NO MUNICÍPIO DE VITÓRIA,2022
+Crossref21,3,10.5753/wapla.2023.236102,Aplicação de Learning Analytics para Identificação de Tomada de Decisão sobre a Distorção Idade-Série no Brasil,2023
+Crossref21,4,10.38116/td3159-port,Texto para Discussão 3159,2025
+Crossref21,5,10.63449/tembiakaaryrekvo.v1i1.5,Características da atuação docente na distorção idade-série,2022
+OpenAlex01,1,10.1145/3510003.3510209,"Collaboration challenges in building ML-enabled systems: communication, documentation, engineering, and process",2022
+OpenAlex01,2,10.1109/access.2022.3162863,Recent Advances in Data Engineering for Networking,2022
+OpenAlex01,3,10.18535/ijsrm/v5i5.13,Data Integration and Data Engineering Techniques,2024
+OpenAlex01,4,10.70593/978-93-7185-115-2_3,Data Engineering and Integration for Clinical Environments,2026
+OpenAlex01,5,10.48550/arxiv.2406.08335,A Survey of Pipeline Tools for Data Engineering,2024
+OpenAlex02,1,10.1109/gaiis69281.2026.11519158,Drift-Aware Agentic ETL for Schema-Evolving Data Lakes,2026
+OpenAlex02,2,10.17762/ijisae.v14i1.8344,"Multi-Agent Orchestration for Autonomous Data Pipeline Governance: Schema Evolution, Anomaly Detection, and Incident Remediation in Cloud-Native Data Platforms",2026
+OpenAlex02,3,10.36948/ijfmr.2022.v04i02.12014,Building a Dynamic Data Ingestion Framework to Manage Schema Evolution for an Enterprise,2022
+OpenAlex02,4,10.33545/27076571.2023.v4.i2a.250,"Multimodal data pipelines for AI systems integrating structured, unstructured, and streaming data sources",2023
+OpenAlex02,5,10.36948/ijfmr.2024.v06i06.55445,Optimizing ETL Pipelines with Delta Lake and Medallion Architecture: A Scalable Approach for Large-Scale Data,2024
+OpenAlex03,1,10.3847/1538-4365/acda98,The Eighteenth Data Release of the Sloan Digital Sky Surveys: Targeting and First Spectra from SDSS-V,2023
+OpenAlex03,2,10.1080/15623599.2024.2397291,"Gender diversity in construction: demystifying the pipeline leaks in Australia, United States, United Kingdom and Brazil",2024
+OpenAlex03,3,10.20396/isbn9786550930202,"Brasil para o futuro: inteligência artificial, desenvolvimento e democracia",2026
+OpenAlex03,4,10.1016/j.jpse.2025.100283,Evaluating the impact of integrating fourth industrial revolution (4IR) technologies in maintenance of pressure vessels and pipelines in the petrochemical industry,2025
+OpenAlex03,5,10.1177/02685809261508694,Educational attainment and labour market status: Brazilian youth pathways,2026
+OpenAlex04,1,10.1007/s12525-022-00582-8,Open government data: A systematic literature review of empirical research,2022
+OpenAlex04,2,10.3390/su14159765,Factors Influencing Public Trust in Open Government Data,2022
+OpenAlex04,3,10.1109/access.2023.3285611,An Assessment of the Quality of Open Government Data in Saudi Arabia,2023
+OpenAlex04,4,https://openalex.org/w7111847905,Open Government Data,2023
+OpenAlex04,5,10.1016/j.giq.2021.101663,Effects of Predictors of Citizens' Attitudes and Intention to Use Open Government Data and Government 2.0,2022
+OpenAlex05,1,10.63125/51kxtf08,AI-READY DATA ENGINEERING PIPELINES: A REVIEW OF MEDALLION ARCHITECTURE AND CLOUD-BASED INTEGRATION MODELS,2022
+OpenAlex05,2,10.1007/979-8-8688-1754-0_23,Medallion Architecture,2025
+OpenAlex05,3,10.52783/jisem.v10i62s.13557,The Medallion Architecture in Data Engineering: A Layered Approach to Data Quality and Governance,2025
+OpenAlex05,4,10.36948/ijfmr.2024.v06i06.55445,Optimizing ETL Pipelines with Delta Lake and Medallion Architecture: A Scalable Approach for Large-Scale Data,2024
+OpenAlex05,5,10.1109/iceca70594.2026.11789926,Designing Scalable Medallion Architecture for Modern Healthcare Data Analytics,2026
+OpenAlex06,1,10.29367/yd1vhf61,PLANEJAMENTO SUSTENTÁVEL DE REDES MÓVEIS 5G/6G: PREVISÃO DE COBERTURA E REDUÇÃO DO CONSUMO ENERGÉTICO COM APRENDIZADO DE MÁQUINA,2026
+OpenAlex06,2,10.29327/5785877.2-3,Aplicação de Engenharia de Dados na Captura e Processamento de Dados Públicos da Saúde no Brasil,2026
+OpenAlex06,3,10.29327/5785877.1-3,Aplicação de Engenharia de Dados na Captura e Processamento de Dados Públicos da Saúde no Brasil,2026
+OpenAlex06,4,10.36229/978-65-5866-192-4.cap.09,Algoritmo de Evolução Diferencial em resolução do problema de despacho econômico de usinas termelétricas,2022
+OpenAlex06,5,https://openalex.org/w7220493679,"GESTÃO DE RESÍDUOS DE SERVIÇOS DE SAÚDE E PROTEÇÃO AMBIENTAL: UMA ANÁLISE COMPARATIVA DO BRASIL, ALEMANHA E JAPÃO",2025
+OpenAlex07,1,10.5281/zenodo.24879288,Panorama educacional brasileiro: uma plataforma integrada de estatísticas públicas para análise espacial de dados educacionais,2026
+OpenAlex07,2,10.5335/9786556071107/cap.6,A profissionalização e a harmonização curricular no ensino superior á luz do contexto social e legislativo em Angola,2026
+OpenAlex07,3,10.55905/cuadv17n11-105,"Evolução dos indicadores educacionais: uma análise comparativa entre o Espírito Santo, as macrorregiões brasileiras e o Brasil",2025
+OpenAlex07,4,10.34019/2237-9444.2024.v14.43850,Políticas educacionais e as (des)continuidades: reflexões sobre a formação docente,2024
+OpenAlex07,5,10.29327/33-encontro-nacional-da-anpap-vidas-421945.839053,ARTETERAPIA APLICADA EM CONTEXTOS EDUCACIONAIS,2024
+OpenAlex08,1,10.1145/3593294,Data Provenance in Security and Privacy,2023
+OpenAlex08,2,10.1145/3722573.3727831,Uncertainty Quantification and Data Provenance for Data Pipeline Security Analysis,2025
+OpenAlex08,3,10.36676/irt.v11.i4.1715,Enabled Data Provenance Framework for Transparent AI Model Training Pipelines,2025
+OpenAlex08,4,10.5281/zenodo.20669708,FieldTrace-OCR: A Reliability-Oriented Evaluation Protocol for OCR-Based Invoice Parsing Pipelines,2026
+OpenAlex08,5,10.26868/29761662.2026.302,NEED4provenance – a lightweight linked data provenance ontology for preprocessed synthetic data pipelines,2026
+OpenAlex09,1,10.59350/0rh8f-21j53,The low-hanging fruit in computational reproducibility,2023
+OpenAlex09,2,10.48550/arxiv.2409.11363,CORE-Bench: Fostering the Credibility of Published Research Through a Computational Reproducibility Agent Benchmark,2024
+OpenAlex09,3,10.1093/bib/bbad375,The five pillars of computational reproducibility: bioinformatics and beyond,2023
+OpenAlex09,4,10.3758/s13428-024-02501-5,Assessing computational reproducibility in Behavior Research Methods,2024
+OpenAlex09,5,10.1093/rfs/hhae029,"Computational Reproducibility in Finance: Evidence from 1,000 Tests",2024
+OpenAlex10,1,10.1016/j.procs.2024.03.008,A Review on Data Quality Dimensions for Big Data,2024
+OpenAlex10,2,10.1109/aitest62860.2024.00023,A Survey on Data Quality Dimensions and Tools for Machine Learning Invited Paper,2024
+OpenAlex10,3,10.3390/data9120151,A Framework for Current and New Data Quality Dimensions: An Overview,2024
+OpenAlex10,4,10.1145/3786328,Unfolding Data Quality Dimensions in Practice: A Survey,2026
+OpenAlex10,5,10.1007/s13132-022-01096-6,"Overview of Data Quality: Examining the Dimensions, Antecedents, and Impacts of Data Quality",2023
+OpenAlex11,1,10.48550/arxiv.2509.13436,Is Research Software Science a Metascience?,2025
+OpenAlex11,2,10.24355/dbbs.084-202210121528-0,SURESOFT: Towards Sustainable Research Software,2022
+OpenAlex11,3,10.48550/arxiv.2406.01788,RSMM: A Framework to Assess Maturity of Research Software Project,2024
+OpenAlex11,4,10.12688/openreseurope.16069.1,Establishing a national research software award,2023
+OpenAlex11,5,https://openalex.org/w7132458988,ON THE POTENTIAL OF ADOPTING CLOUD-NATIVE SOFTWARE ENGINEERING CONCEPTS IN SCIENTIFIC RESEARCH,2024
+OpenAlex12,1,https://openalex.org/w7220246185,PROVENIÊNCIA DE DADOS EM SAÚDE: CONTRIBUIÇÕES E DESAFIOS,2024
+OpenAlex12,2,10.11606/t.3.2026.tde-11112026-084323,Proveniência da visualização e visualização da proveniência: uma proposta de dashboard com proveniência integrada.,2026
+OpenAlex12,3,https://openalex.org/w7120358318,Explicabilidade do modelo de aprendizado de máquina apoiada pela explicabilidade de dados: uma abordagem baseada em proveniência,2023
+OpenAlex12,4,10.5753/sbbd.2025.247293,Uma Abordagem para a Gestão da Linhagem de Dados Heterogêneos,2025
+OpenAlex12,5,https://openalex.org/w7240354882,Uso de dados de proveniência em pipelines de aprendizado de máquina: um caso de uso com seleção de atributos,2025
+OpenAlex13,1,10.51473/rcmos.v1i1.2025.2561,A integração da inteligência artificial à metodologia BIM na gestão de obras civis de alta complexidade,2025
+OpenAlex13,2,10.5380/rrddis.v6i11.104967,A construção de um conceito sistêmico de software na Sociedade Informacional.,2026
+OpenAlex13,3,10.37423/230307436,UTILIZAÇÃO DE SOFTWARES E FERRAMENTAS DIGITAIS PARA AUXILIAR NO GERENCIAMENTO DE RESÍDUOS: UMA REVISÃO SISTEMÁTICA DE LITERATURA,2023
+OpenAlex13,4,https://openalex.org/w7250323464,Reprodutibilidade computacional na literatura de funções APN,2026
+OpenAlex13,5,https://openalex.org/w7119322703,Optimization of pectin extraction from cassava root cortex and its application in the development of food packaging.,2024
+OpenAlex14,1,10.22456/feisc.2025.353,Métodos de Avaliação de Qualidade Semântica dos dados do OpenStreetMap,2025
+OpenAlex14,2,https://openalex.org/w7219342866,GOVERNANÇA E QUALIDADE DE DADOS: estudos de casos na gestão pública,2025
+OpenAlex14,3,10.5433/1981-8920.2022v27n2p466,Critérios de qualidade de dados em saúde: uma análise quantitativa,2022
+OpenAlex14,4,https://openalex.org/w7215482814,"Completude, consistência e correção em bases de dados digitais sobre mortos e desaparecidos políticos na ditadura civil-militar brasileira",2022
+OpenAlex14,5,https://openalex.org/w7215567647,IMPORTÂNCIA DA OBTENÇÃO E QUALIDADE DOS DADOS NA INVESTIGAÇÃO EPIDEMIOLÓGICA,2023
+OpenAlex15,1,10.69609/1516-2893.2025.v31.n2.a4031,INVESTING BETTER: Efficiency and Inequalities in Brazilian Education Financing,2025
+OpenAlex15,2,10.56238/sevened2026.033-011,SAEB AND IDEB INDICATORS AS INSTRUMENTS FOR ANALYZING EDUCATIONAL EVOLUTION: A STUDY OF TAQUARUÇU DO SUL IN THE CONTEXT OF CODEMAU,2026
+OpenAlex15,3,10.1016/j.procs.2025.08.012,Ranking of Brazilian States for Investment in Education: An Analysis from the Perspective of the AHP-Gaussian Method,2025
+OpenAlex15,4,10.1590/1807-3107bor-2022.vol36.0040,Educational quality and oral health promotion in Brazilian schools: a multilevel analysis of national data,2022
+OpenAlex15,5,https://openalex.org/w7120669323,Comparative relationships between context characteristics and the basic education development index (IDEB) in small municipalities in the Paraná State,2022
+OpenAlex16,1,https://openalex.org/w7119238458,ICMS Educação: os conceitos de aprendizagem e equidade previstos na Constituição Federal de 1988,2023
+OpenAlex16,2,10.1007/s44217-026-01699-0,A multi-level analysis of factors associated with student performance: a machine learning approach to the SAEB microdata,2026
+OpenAlex16,3,10.1186/s40536-026-00302-0,Beyond the average: mapping educational inequality in Brazil with PISA 2022,2026
+OpenAlex16,4,10.14507/epaa.34.9444,Policy implementation for full‑time schools: An analysis of the performance of Ceará students in the Saeb in 2013 and 2021,2026
+OpenAlex16,5,10.55905/rdelosv18.n71-057,The implementation and evolution of full-time education at Abraão Simão Jatene State High School in Cametá/PA: analysis of educational indicators and impacts on teaching quality (2021-2023),2025
+OpenAlex17,1,10.58806/ijsshmr.2026.v5i2n05,The Pé-De-Meia Program as a Public Policy to Encourage Students to Stay in School and Complete High School: Evidence from the First Results,2026
+OpenAlex17,2,10.56238/sevened2025.036-148,THE PÉ-DE-MEIA PROGRAM AS A PUBLIC POLICY TO ENCOURAGE STUDENTS TO STAY IN SCHOOL AND COMPLETE HIGH SCHOOL: EVIDENCE FROM THE FIRST RESULTS,2025
+OpenAlex17,3,10.5281/zenodo.24460013,Paying Municipalities for Learning: Real Gains or Inflated Indicators? Brazil's ICMS-Education Laws. Pre-Analysis Plan,2026
+OpenAlex17,4,10.47191/ijsshr/v9-i8-18,"Teacher Work Intensification, Student Engagement, And School Infrastructure: Challenges to the Right to Learn in Brazil",2026
+OpenAlex17,5,10.2139/ssrn.7570478,How Much Do Principals Matter When Politicians Choose Them? Evidence from Dated Successions and Close Elections in Brazil,2026
+OpenAlex18,1,10.3390/brainsci15060548,The Impact of COVID-19 in Brazil Through an Educational Neuroscience Lens: A Preliminary Study,2025
+OpenAlex18,2,10.11606/t.11.2025.tde-04112025-094525,Children in double vulnerability: the impacts of natural disasters on child labor and educational outcomes in Brazil,2025
+OpenAlex18,3,10.12804/revistas.urosario.edu.co/economia/a.15906,Are Educated Mayors Good for Public Schools? Evidence From Educational Outcomes in Brazilian Municipalities,2026
+OpenAlex18,4,10.1186/s40536-026-00302-0,Beyond the average: mapping educational inequality in Brazil with PISA 2022,2026
+OpenAlex18,5,10.3390/bs13060510,The Role of Emergent Literacy Assessment in Brazilian Portuguese Literacy Acquisition during COVID-19,2023
+OpenAlex19,1,10.56238/edimpacto2025.092-038,AVALIAÇÕES EXTERNAS E DESIGUALDADES EDUCACIONAIS: O QUE OS RESULTADOS DO SAEB REVELAM,2025
+OpenAlex19,2,10.11606/t.11.2025.tde-16092025-112834,Índices de desigualdades educacionais: um estudo para o Brasil,2025
+OpenAlex19,3,10.5433/1984-7939.2026.v11.55482,Raça como amplificador de desigualdades educacionais no Ensino Médio: uma análise do censo demográfico 2022 e IDEB 2023,2026
+OpenAlex19,4,10.37001/8r9kma22,Impactos da Prova SAEB de Matemática e Português no IDEB dos maiores municípios do Estado do Amapá,2025
+OpenAlex19,5,10.47538/ac-2025.17-03,ENTENDENDO A PROVA BRASIL: DA APLICAÇÃO AO IDEB,2025
+OpenAlex20,1,10.70773/revistatopicos/790704994,DESEMPENHO EM MATEMÁTICA NO SAEB DAS ESCOLAS ESTADUAIS DA REGIÃO METROPOLITANA DE FORTALEZA: INDICADORES EDUCACIONAIS,2026
+OpenAlex20,2,10.63391/mge7dh96,Aprovação automática e desempenho escolar: diálogos e comparações entre Brasil e São Paulo,2026
+OpenAlex20,3,https://openalex.org/w7219379440,FATORES QUE INFLUENCIAM O ABANDONO ESCOLAR NAS REGIÕES SUDESTE E NORDESTE DO BRASIL,2023
+OpenAlex20,4,10.1590/es.298308,EDUCAÇÃO ESCOLAR QUILOMBOLA: INDICADORES DE DESIGUALDADES,2025
+OpenAlex20,5,10.1590/dados.2025.68.1.345,"Desigualdades Educacionais no Brasil Contemporâneo: Definição, Medida e Resultados",2025
+OpenAlex21,1,10.4025/arqmudi.v29i2.76008,Distorção idade-série no ensino fundamental no Brasil: série histórica 2018-2021,2025
+OpenAlex21,2,10.21874/catedras2021.124,Um estudo sobre os impactos do modelo cívico-militar nas escolas públicas do estado de Goiás,2023
+OpenAlex21,3,https://openalex.org/w7171605931,“¿Quiénes son los chicos que reprueban de año?” : la distorsión de edad-grado en Rio Grande do Sul en discusión,2023
+OpenAlex21,4,https://openalex.org/w7120295592,A distorção idade-série na perspectiva da gestão democrática escolar,2023
+OpenAlex21,5,10.1590/1807-0337/e154831,"Evasão escolar, origem social e distorção idade-série: evidências sobre efeitos primários e secundários",2026
+Focal01,1,10.18540/jcecvl10iss7pp20045,Application of Business Intelligence in the Brazilian Educational System,2024
+Focal02,1,https://openalex.org/w7215978479,"Workflow for the acquisition, processing, and dissemination of Brazilian public data focused on education",2024
+Focal04,1,10.7753/ijcatr1412.1018,Building Scalable Quality Assurance Frameworks for Reliable Training Data Across Frontier Artificial Intelligence Model Development,2026
+Focal05,1,https://openalex.org/w7224033963,"Release intelligence: Generation, validation, and auditability of documentation in DevSecOps pipelines",2026
+Focal05,2,10.5753/sbbd_estendido.2026.249681,Pipeline Reprodutível e Responsável de Ciência de Dados para Apoio à Detecção Precoce do Câncer de Pulmão,2026
+Focal05,3,10.5281/zenodo.21880394,Pipeline Ontológico e Multiômico para a Investigação de Respostas de Células de Glioblastoma a Campos Magnéticos Alternados,2026
+Focal05,4,10.5281/zenodo.22831117,OLSIF — Rede & Operação / Observabilidade Ferroviária: dados origem–destino de cargas ferroviárias ANTT/SIADE 2025 — conjunto derivado e pipeline reprodutível,2026
+Focal05,5,10.5281/zenodo.21431702,Brasil em Órbita: Índice de Dependência Municipal (IDM),2026
+Focal05,6,10.17605/osf.io/bpc3f,"A1 — Auditabilidade, reprodutibilidade condicional e verificação por invariantes de uma política determinística de decisão",2026
+Focal06,1,10.5281/zenodo.23443941,ETA v3: Research Software and Scientific Evidence Package for Longitudinal Analysis of Software Evolution and Technical Debt,2026
+Focal06,2,10.1007/s12021-026-09799-w,"SACS: A Reproducible, Configuration-Driven Software Framework for Schematic Multi-Region Circuit Simulation and Integrated Analytics",2026
+Focal06,3,10.5281/zenodo.24252737,"Pig Instance Segmentation Reliability Assessment: code, frozen splits and audit records",2026
+Focal06,4,10.5281/zenodo.20367488,JWST-RCA V2: Stage-Aware Residual Covariance Diagnostics for JWST Spectroscopy (RC7),2026
+Focal06,5,10.5281/zenodo.23876475,Radix V2 part III,2026
+Focal07,1,10.4025/arqmudi.v29i2.76008,Distorção idade-série no ensino fundamental no Brasil: série histórica 2018-2021,2025
+Focal08,1,10.70773/revistatopicos/794579810,"DESEMPENHO NO SAEB EM LÍNGUA PORTUGUESA DE ESTUDANTES DO 9º ANO DO ENSINO FUNDAMENTAL DA REDE ESTADUAL DA BAHIA: INDICADORES EDUCACIONAIS (2021–2026), COM ÊNFASE NOS COLÉGIOS ESTADUAIS DE SALVADOR",2026
+Focal08,2,10.24109/9786558011026.ceppe.v9.5972,Aprendizado no ensino fundamental,2023
+Focal09,1,10.2139/ssrn.7757738,Full-Time Schools and Academic Performance in Mato Grosso: Evidence from a Staggered Difference-in-Differences Design,2026

@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1 — Engenharia de Dados | Como um pipeline automatizado integra e harmoniza fontes educacionais heterogêneas sem perder correspondência semântica? | Transformações, contratos, layouts e tabelas analíticas do projeto | Código versionado, manifesto Raw, documentação por camada, modelo dimensional e registros de execução |
 | 2 — Qualidade e reprodutibilidade | Que propriedades de qualidade, proveniência e repetibilidade os controles implementados efetivamente avaliam? | Controles, testes de software, validadores de dados, manifestos e execuções | Testes, validadores, hashes, estados e relatórios auditáveis |
-| 3 — Indicadores educacionais | Que padrões descritivos de evolução e dispersão territorial aparecem nos indicadores de 2007 a 2023? | Observações agregadas por UF, etapa, indicador e edição | Parquets Gold e scripts de análise a produzir/reexecutar |
+| 3 — Indicadores educacionais | Que padrões descritivos de evolução e dispersão territorial aparecem nos indicadores de 2007 a 2023? | Observações agregadas por UF, etapa, indicador e edição | Parquets Gold, analisar_series.py e resultados_descritivos.csv (190 linhas) |
 
 ## Contribuições pretendidas
 

@@ -1,4 +1,10 @@
-# Auditoria técnica preliminar — Artigo 1
+# Auditoria técnica — Artigo 1
+
+## Atualização de 19/12/2026
+
+Busca estruturada, matrizes, conferência das citações e compilação foram atualizadas. A instalação limpa consta do relatório técnico do pipeline. A inspeção das 17 módulos de ingestão e transformação está documentada na matriz de evidências. A avaliação por pessoa independente permanece pendente.
+
+## Registro da etapa anterior, 18/12/2026
 
 ## Evidência confirmada nesta branch
 
@@ -28,13 +34,10 @@ Branco et al. (2024), Ilha (2021), Barros et al. (2024), Soares et al. (2026)
 e Rodrigues et al. (2026). As autocitações ao TCC agora indicam páginas
 impressas; a execução corrente está separada dos resultados registrados no
 TCC. O manuscrito limita a contribuição às regras por edição, à preservação do
-grão e à execução validada. A busca continua exploratória, não sistemática, e
+grão e à execução validada. A busca de 18/12 foi exploratória e
 a comparação experimental entre artefatos não foi feita.
 
 ## Limites
 
 Não afirmar novidade, superioridade, generalização para outros domínios ou
-equivalência de agregados. A inspeção direta do código foi seletiva e não
-cobriu todos os transformadores; ainda não houve avaliação por grupo externo
-nem comparação binária das saídas com execuções históricas. A busca estruturada
-e exaustiva segue pendente.
+equivalência de agregados. A inspeção de 19/12 cobriu os módulos citados. A validação do SAEB conferiu os 972 registros Silver nas nove edições e distinguiu a seleção por nome em 2011 da seleção por posição em 2013/2015. Ver [auditoria técnica](../auditoria_final/auditoria_tecnica.md). Não houve avaliação por grupo externo nem comparação binária com arquivos históricos indisponíveis. A busca estruturada de 19/12 tem cobertura delimitada pelo protocolo.

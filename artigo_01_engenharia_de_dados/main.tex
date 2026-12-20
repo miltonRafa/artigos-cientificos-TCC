@@ -11,7 +11,7 @@
 \usepackage[alf]{abntex2cite}
 \geometry{margin=2.5cm}
 \onehalfspacing
-\newcommand{\legend}[1]{\par\begin{minipage}{\linewidth}\footnotesize#1\end{minipage}}
+\newcommand{\legend}[1]{\par\vspace{4pt}\begin{minipage}{\linewidth}\footnotesize#1\end{minipage}}
 
 \title{Arquitetura automatizada de Engenharia de Dados para integração e harmonização histórica de indicadores educacionais brasileiros\\[0.5em]
 \large Automated Data Engineering Architecture for the Integration and Historical Harmonization of Brazilian Educational Indicators}
@@ -89,21 +89,21 @@ entre 2007 e 2023; a PND 2025 é tecnicamente processada em fluxo separado.
 Há antecedentes diretamente relacionados à integração de dados educacionais
 brasileiros. Wanderley et al. descrevem uma solução de BI com ETL e painéis
 para indicadores e séries históricas municipais do Acre, incluindo avaliação
-de usabilidade \cite[pp.~369--372, 373--378, 383--384]{wanderley2021rttc}.
+de usabilidade \cite[p.~369--372, 373--378, 383--384]{wanderley2021rttc}.
 Branco, Dias Júnior e Jezine descrevem o Ecoedu.PB, ecossistema
 estadual que integra bases do INEP e do IBGE, aplica modelagem dimensional e
 disponibiliza painéis em escalas intra e interestadual
-\cite[pp.~8--10]{branco2024ecoedu}. Ilha desenvolve um
+\cite[p.~8--17]{branco2024ecoedu}. Ilha desenvolve um
 Data Warehouse com indicadores do INEP para apoiar a gestão escolar municipal
-\cite[pp.~87--89]{ilha2021dissertacao}.
+\cite[p.~87--89]{ilha2021dissertacao}.
 Barros et al. apresentam um workflow de aquisição, processamento e disseminação
-de dados públicos de educação e população; Soares et al. descrevem uma
+de dados públicos de educação e população \cite[p.~3--6 do PDF]{barros2024workflow}. Soares et al. descrevem uma
 plataforma municipal que integra estatísticas públicas e indicadores
-sintéticos \cite{barros2024workflow,soares2026panorama}. Mais recentemente,
+sintéticos \cite[p.~302--305]{soares2026panorama}. Mais recentemente,
 Rodrigues et al. articulam ETL, orquestração,
 persistência em camadas, rastreabilidade e consumo analítico no DataIF, estudo
 de caso com microdados da Plataforma Nilo Peçanha
-\cite[pp.~1--3, 9--16]{rodrigues2026dataif}. Em conjunto, esses trabalhos
+\cite[p.~1--3, 9--16]{rodrigues2026dataif}. Em conjunto, esses trabalhos
 mostram que integração educacional, arquitetura em camadas, DW e visualização
 territorial já possuem antecedentes; suas fontes, unidades de análise e
 objetivos diferem do recorte deste artigo.
@@ -116,7 +116,7 @@ não estabelece superioridade nem pioneirismo.
 
 A harmonização não é apenas a combinação de arquivos: Cheng et al. discutem
 dimensões sintáticas, estruturais e semânticas, além de decisões e trade-offs
-que afetam a comparabilidade dos dados \cite{cheng2024harmonization}. Neste
+que afetam a comparabilidade dos dados \cite[p.~2--8]{cheng2024harmonization}. Neste
 estudo, integração designa o fluxo de ingestão e organização; harmonização
 designa as regras explícitas que preservam ou tornam comparáveis os
 significados entre edições. A modelagem dimensional exige que cada fato tenha
@@ -152,8 +152,7 @@ comando \texttt{full} possui 35 etapas, distribuídas em 12 Bronze, 10 Silver e 
 Gold. A verificação inicial da Raw é descrita separadamente no README e não
 está incluída nessa contagem. A execução integral foi refeita com os 54
 arquivos Raw aprovados por SHA-256; as validações de Bronze, Silver e Gold
-passaram. Os resultados de 2023 do SAEB também foram recalculados a partir da
-Gold e comparados com a reconstrução escolar.
+passaram. Na auditoria do SAEB 2023, o script leu o agregado estadual da planilha oficial e o comparou às médias reconstruídas a partir dos registros escolares da Bronze.
 
 \section{Arquitetura e implementação}
 
@@ -173,7 +172,7 @@ corresponde ao grão analítico. A linhagem preserva, conforme a fonte, arquivo,
 aba, linha, coluna, granularidade e categoria original. Na Gold, as saídas são
 organizadas em cinco fatos e cinco dimensões; a PND inclui dimensões próprias
 de área e município. Essas características de arquitetura e controle são
-descritas no TCC \cite[pp.~53--54, 106--107]{garcia2026tcc}.
+descritas no TCC \cite[p.~53--54, 106--107]{garcia2026tcc}.
 
 \subsection{Exemplos de harmonização histórica}
 
@@ -182,12 +181,16 @@ de aprovação dos Anos Iniciais à coluna 15 em 2007, à coluna 14 entre 2008 e
 2010 e à coluna 6 entre 2011 e 2015. A implementação registra o mapeamento
 por ano e conserva a posição de origem, em vez de presumir um cabeçalho
 constante; a tabela do TCC registra os mapeamentos físicos por período
-\cite[p.~86]{garcia2026tcc}. Em SAEB, a inspeção direta confirmou funções de transformação por
-edição, construção de mapa de cabeçalho, colunas posicionais explícitas no
-código de 2011 e uma regra específica para zeros em 2015, decisões também
-documentadas nos mapeamentos por edição do TCC \cite[p.~90]{garcia2026tcc}. A verificação direta
-cobriu esses exemplos; não substitui a conferência de todas as regras nem a
-reexecução com os arquivos de origem.
+\cite[p.~86]{garcia2026tcc}.
+
+No SAEB, o formato do cabeçalho determina como localizar a proficiência.
+Em 2011, o código procura os nomes \texttt{MEDIA\_LP} e \texttt{MEDIA\_MT}
+no mapa do cabeçalho. Em 2013 e 2015, os cabeçalhos ocupam três linhas e
+a transformação associa as posições 5 a 8 aos pares de etapa e disciplina.
+A regra de 2015 trata o zero como média indisponível. Os mapeamentos por
+edição estão descritos no TCC \cite[p.~90]{garcia2026tcc}. Na reexecução
+local, o validador confrontou as 972 observações da Silver com a Bronze
+das nove edições e confirmou a origem de cada valor.
 
 Uma decisão relevante de integração foi não reconstruir o agregado estadual
 oficial do SAEB 2023 a partir de médias escolares ponderadas pelo número de
@@ -205,12 +208,11 @@ descritivas adicionais, sem identificar a causa das diferenças
 O modelo documentado define uma observação de Rendimento por ano, UF, etapa e
 indicador; uma observação de TDI por ano, UF e etapa; uma observação de IDEB
 por ano, UF e etapa; uma observação de SAEB por ano, UF, etapa e disciplina; e
-uma linha por registro selecionado na fato PND. A última granularidade não
+uma linha por registro selecionado na tabela de fatos da PND. A última granularidade não
 equivale a uma pessoa única. As dimensões compartilhadas incluem tempo, UF e
 etapa; área e município qualificam a PND. As médias exibidas pelo painel são
 não ponderadas salvo quando explicitamente documentadas. O grão, o conjunto de
-fatos e as dimensões estão documentados no TCC, pp.~59--60
-\cite{garcia2026tcc}.
+fatos e as dimensões estão documentados no TCC \cite[p.~59--60]{garcia2026tcc}.
 
 \section{Resultados documentados}
 
@@ -236,7 +238,7 @@ documentado \cite{garcia2026tcc}.}
 \end{table}
 
 As contagens da tabela descrevem o escopo do caso, não uma medida de
-desempenho comparativa entre arquiteturas. A cardinalidade das fatos depende
+desempenho comparativa entre arquiteturas. A cardinalidade das tabelas de fatos depende
 do indicador e do número de medidas por unidade de observação. O projeto
 também registra 759.140 linhas analíticas da PND 2025, população que não deve
 ser adicionada às séries escolares. A execução local foi vinculada ao
@@ -255,18 +257,18 @@ derivadas de populações distintas não são intercambiáveis.
 
 Wanderley et al. articulam ETL, um banco relacional e painéis de indicadores
 municipais, com séries de 2013 a 2019 e avaliação de usabilidade
-\cite[pp.~369--372, 373--378, 383--384]{wanderley2021rttc}. O Ecoedu.PB integra
+\cite[p.~369--372, 373--378, 383--384]{wanderley2021rttc}. O Ecoedu.PB integra
 indicadores da educação básica paraibana, usa modelagem dimensional e oferece
-painéis intra e interestaduais \cite[pp.~8--10]{branco2024ecoedu}; o Data
+painéis intra e interestaduais \cite[p.~8--17]{branco2024ecoedu}; o Data
 Warehouse de Ilha organiza indicadores do INEP para gestão escolar municipal
-\cite[pp.~87--89]{ilha2021dissertacao}. Barros et al. documentam workflow e
-metadados para bases de educação e população; Soares et al. integram
+\cite[p.~87--89]{ilha2021dissertacao}. Barros et al. documentam workflow e
+metadados para bases de educação e população \cite[p.~3--6 do PDF]{barros2024workflow}. Soares et al. integram
 estatísticas e indicadores sintéticos em plataforma municipal
-\cite{barros2024workflow,soares2026panorama}. DataIF, por sua vez, combina
+\cite[p.~302--305]{soares2026panorama}. DataIF, por sua vez, combina
 extração automatizada da Plataforma Nilo Peçanha, orquestração, persistência em
 camadas e rastreabilidade, mas relata validação funcional em um recorte
 institucional e aponta a curadoria semântica como trabalho em evolução
-\cite[pp.~1--3, 9--16]{rodrigues2026dataif}. Esses antecedentes tornam
+\cite[p.~1--3, 9--16]{rodrigues2026dataif}. Esses antecedentes tornam
 inadequado reivindicar como novidade a integração educacional, o uso de camadas
 ou a visualização por si sós. O recorte que este estudo documenta é a
 harmonização por edição de quatro séries nacionais por UF, a manutenção do
@@ -281,9 +283,7 @@ projeto; não houve avaliação independente por terceiros. A cobertura
 territorial agregada oculta diferenças internas a cada UF. A composição da
 rede pública e a cobertura do SAEB variam por edição, incluindo a ressalva de
 2007 e 2009. A validação de estrutura e a identidade de arquivos não garantem
-a correção semântica de todas as fontes oficiais. A inspeção direta de todos
-os transformadores ainda não foi concluída, e os resultados permanecem sem
-reprodução por um grupo externo.
+a correção semântica de todas as fontes oficiais. A inspeção de código abrangeu os módulos de ingestão, as cinco transformações Silver e a construção das tabelas de fatos e dimensões Gold. A interpretação das regras por edição continua vinculada às fontes e à execução examinadas.
 
 \section{Considerações finais}
 
@@ -293,9 +293,7 @@ edição e grãos declarados. As evidências documentadas indicam que o pipeline
 integra fontes com layouts heterogêneos e mantém séries analíticas
 especificadas, sem tratar diferenças entre níveis de agregação como
 equivalência automática. Os resultados apresentados estão vinculados à
-execução local e ao commit do pipeline declarados; a contribuição final ainda
-depende da busca bibliográfica exaustiva, da auditoria integral dos
-transformadores e de avaliação independente por terceiros.
+execução local e ao commit do pipeline declarados. A reprodução por outra equipe permitiria verificar se ela obtém o mesmo inventário a partir dos insumos identificados.
 
 \section*{Disponibilidade de dados e código}
 

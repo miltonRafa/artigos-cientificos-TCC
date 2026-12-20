@@ -1,4 +1,10 @@
-# Auditoria técnica preliminar — Artigo 2
+# Auditoria técnica — Artigo 2
+
+## Atualização de 19/12/2026
+
+Busca estruturada, matrizes, conferência das citações e compilação foram atualizadas. A instalação limpa consta do relatório técnico do pipeline. A comparação com o caso Flash-X explicita o papel do registro de dependências. A avaliação por pessoa independente permanece pendente.
+
+## Registro da etapa anterior, 18/12/2026
 
 ## Evidências
 
@@ -32,5 +38,4 @@ Uma rodada exploratória independente no OpenAlex incluiu de Visser et al.
 (2023), cuja recomendação FAIR para workflows agora contextualiza a avaliação.
 Não afirmar reprodução por terceiros, identidade binária com as execuções
 históricas, equivalência entre sistemas operacionais ou correção semântica
-global. A instalação limpa foi validada; permanecem pendentes a busca bibliográfica
-sistemática e a reprodução por terceiros.
+global. A instalação limpa foi validada. Em 19/12 a busca estruturada incorporou os estudos sobre restrições SHACL em Curitiba, linhagem no projeto Céos e ambiente do Flash-X. A referência do artigo sobre fluxos FAIR passou a incluir Anna Niehues. A tabela identifica a fonte dos controles. A execução por terceiro permanece aberta.

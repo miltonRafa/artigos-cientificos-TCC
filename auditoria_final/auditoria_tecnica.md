@@ -19,14 +19,13 @@
 - O script analítico do Artigo 3 passou três testes focados e gerou 190
   resumos anuais; o script `python -m scripts.auditar_pos_banca` também
   reexecutou a comparação SAEB 2023 (0/108 correspondências a duas casas).
-- A inspeção direta de transformadores de Rendimento/SAEB foi iniciada e
-  registrada na matriz de evidências do Artigo 1; não cobriu todos os módulos.
+- A inspeção inicial de Rendimento e SAEB foi ampliada em 19/12, conforme o registro abaixo.
 
 ## Limites e pendências
 
 - A execução é local. Não houve reprodução por grupo externo nem teste em Linux.
   A instalação limpa do lock e a suíte de 181 testes foram executadas em Windows
-  e estão documentadas em `../PipelineDadosEducacionais/docs/VALIDACAO_REQUIREMENTS_LOCK.md`.
+  e estão documentadas em `../../portfolio-pipeline-dados-educacionais/docs/VALIDACAO_REQUIREMENTS_LOCK.md`.
 - Os arquivos Raw e Gold não são versionados junto aos manuscritos. A
   execução local está vinculada ao manifesto Raw e à publicação registrada;
   os hashes históricos dos Parquets não estavam disponíveis para comparação
@@ -34,7 +33,20 @@
 - A validação estrutural e os hashes não demonstram validade semântica
   universal, comparabilidade perfeita entre edições ou causalidade.
 - O PDF definitivo do TCC tem 111 páginas segundo `pdfinfo`. A inspeção visual
-  dos três artigos foi realizada após a compilação final; a validação editorial
-  das normas e do periódico permanece pendente.
-- Commit científico dos artigos, release, DOI, endereço institucional,
-  coautoria e periódico/evento dependem de decisão do autor.
+  dos três artigos foi realizada após a compilação final; a conferência editorial geral está na [auditoria de apresentação](auditoria_abnt.md).
+  A adaptação específica depende da escolha do periódico ou evento.
+- A versão do aplicativo é v1.2.5, anterior à revisão científica. Coautoria, endereço institucional e eventual DOI dependem de confirmação externa.
+
+## Inspeção de 19/12/2026
+
+Os arquivos em `src/` do checkout consultado não apresentaram diferença em relação a `87dfd0b` no cotejo por Git. Foram localizados e inspecionados seis módulos de ingestão Bronze (incluindo o resultado oficial do SAEB 2023), cinco transformadores Silver e seis transformadores Gold (cinco fatos e um construtor de dimensões). A [matriz do Artigo 1](../artigo_01_engenharia_de_dados/matriz_evidencias.csv) identifica caminhos, funções e linhas. A cobertura se refere às decisões utilizadas nos manuscritos; não constitui prova sobre todos os possíveis arquivos futuros.
+
+Na auditoria comparativa do SAEB 2023, `scripts/auditar_pos_banca.py` chama `carregar_oficial()` (Excel oficial por UF) e `calcular_candidato(carregar_bronze(...))` (dados escolares da Bronze). O Artigo 1 foi corrigido nesse ponto. O Artigo 3 continua usando as quatro tabelas de fatos históricas da Gold para sua análise descritiva.
+
+### Reteste do SAEB a partir dos arquivos Raw
+
+Em 19/12/2026, em diretório temporário separado da publicação Gold, foram usados os arquivos de `C:/PipelineDadosEducacionais/data/raw/saeb`, os módulos da revisão 87dfd0b e o ambiente Windows com Python 3.12.10 e pandas 3.1.1. A sequência em `src/bronze/saeb/` foi `ingest_saeb.py`, `validar_bronze_saeb.py`, `ingest_saeb_resultados_2023.py` e `validar_bronze_saeb_resultados_2023.py`. O arquivo escolar de 2023 não supre a entrada estadual. A tentativa sem a etapa específica parou com o arquivo estadual ausente. Com ela, a ingestão e a verificação da aba Estados preservaram as 1.553 linhas e 177 colunas da fonte. Os nove arquivos históricos totalizaram 83.247 linhas.
+
+Em `src/silver/saeb/`, `transformar_saeb.py` e `validar_silver_saeb.py` confirmaram 972 registros, sem ausências, com 27 UFs, duas etapas e duas disciplinas em nove edições. O validador comparou valores e proveniência com a Bronze. As colunas físicas observadas foram 7–10 em 2007/2009, 10–11 em 2011, 5–8 em 2013/2015, 6–9 em 2017, 8–11 em 2019/2021 e 10, 11, 14 e 15 em 2023. Em 2011 a posição decorre da busca por nome. Em 2013/2015 a função usa posições explícitas. A regra de zero de 2015 foi verificada no código e pelo validador. Isso não indica ocorrência de zero no agregado selecionado.
+
+O pandas emitiu avisos sobre a futura retirada do leitor pyxlsb e a mudança do leitor padrão de XLSX. Os seis comandos concluíram com sucesso na configuração registrada. Mantiveram-se as versões do ambiente científico. O reteste é local e separado da execução integral citada.

@@ -26,21 +26,15 @@ continuam sendo rascunhos; ainda não estão prontos para publicação/submissã
 - Os três manuscritos e as evidências permanecem vinculados a uma execução
   local; não houve reprodução por grupo externo.
 
-## Produção bibliográfica e limitações
+## Revisão de 19/12/2026
 
-- Foi realizada uma rodada exploratória no OpenAlex, com dez consultas em
-  18/12/2026; ela não é revisão sistemática nem busca exaustiva.
-- Trabalhos correlatos relevantes foram incorporados; deduplicação exaustiva,
-  fichamento integral e conferência das referências herdadas continuam
-  pendentes.
-- A inspeção direta dos transformadores do Artigo 1 foi seletiva e precisa
-  ser completada.
-- A revisão visual página a página dos três PDFs foi concluída e a compilação
-  final não registrou avisos de diagramação. Instalação limpa a partir do lock,
-  validação editorial ABNT/periódico, revisão de sobreposição e avaliação
-  independente por terceiros continuam pendentes.
-- Commit científico, release, DOI, endereço institucional do TCC, coautoria e
-  periódico/evento dependem de decisão do autor.
+- A [busca bibliográfica](../PROTOCOLO_BIBLIOGRAFICO.md) registra 51 consultas em duas bases, 228 ocorrências e 217 identificadores distintos. Cinco trabalhos foram incorporados, quatro já estavam citados e 208 foram excluídos. As três bibliografias compiladas totalizam 28 obras distintas, com versão, passagens pertinentes e limites registrados nas matrizes. O DOI impresso de Barros et al. não resolveu na consulta; o manuscrito oferece o endereço da SBC.
+- A [auditoria técnica](auditoria_tecnica.md) localiza as regras de ingestão e transformação por indicador no commit científico. O reteste das nove edições do SAEB conferiu os 972 registros Silver com as fontes Bronze. O [registro da instalação limpa](../../portfolio-pipeline-dados-educacionais/docs/VALIDACAO_REQUIREMENTS_LOCK.md) identifica a execução integral no Windows e os 181 testes.
+- O script do Artigo 3 agora verifica as 27 siglas. Uma segunda publicação Gold local reproduziu os 190 registros do CSV. Conferiram-se os 70 números da tabela e, a partir da Silver reprocessada, os 36 resumos do SAEB. Passaram os três testes do script e os três [testes de consistência](test_consistencia.py). [Auditoria estatística](auditoria_estatistica.md).
+- A [auditoria de sobreposição](auditoria_sobreposicao.md) compara perguntas, tabelas e conclusões com o TCC e entre artigos. No corpo dos manuscritos frente ao TCC, o maior trecho literal observado tem nove tokens e corresponde ao nome do Inep.
+- Os três PDFs recompilados têm 8, 7 e 7 páginas. As verificações de estrutura, bibliografia e renderização estão na [auditoria editorial](auditoria_abnt.md).
+
+A avaliação metodológica e a execução do aplicativo por pessoa independente continuam abertas. A escolha de destino editorial e a definição de coautoria cabem ao autor; a aplicação do template depende dessa escolha. O endereço institucional do TCC e eventual DOI do projeto permanecem sem confirmação. A [lista de pendências](../PENDENCIAS.md) conserva esses itens.
 
 ## Arquivos e dados
 

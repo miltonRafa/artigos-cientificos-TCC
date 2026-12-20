@@ -1,5 +1,9 @@
 # Pesquisa bibliográfica — Artigo 1
 
+Em 19/12/2026 a busca estruturada foi concluída para o recorte documentado. As consultas, os resultados e as decisões por identificador estão no [protocolo do portfólio](../../PROTOCOLO_BIBLIOGRAFICO.md). As matrizes deste artigo registram o uso e os limites de cada fonte.
+
+## Registro da etapa exploratória de 18/12/2026
+
 Em 18/12/2026 foi realizada uma rodada exploratória independente no OpenAlex.
 As consultas e totais retornados estão no `PROTOCOLO_BIBLIOGRAFICO.md`; os
 totais são resultados do índice, não estudos triados. A rodada atual leu os
@@ -24,6 +28,5 @@ continua fora do manuscrito porque a cópia local contém apenas um capítulo
 parcial.
 
 A correspondência das autocitações ao TCC foi atualizada com páginas impressas
-específicas. A busca bibliográfica continua exploratória, não sistemática; por
-isso, o artigo delimita a contribuição como recorte do caso, sem alegar
+específicas. A busca exploratória foi complementada pela rodada estruturada de 19/12. O artigo delimita a contribuição como recorte do caso, sem alegar
 exaustividade ou pioneirismo.

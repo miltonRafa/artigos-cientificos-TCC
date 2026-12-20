@@ -1,5 +1,9 @@
 # Pesquisa bibliográfica — Artigo 2
 
+Em 19/12/2026 a busca estruturada foi concluída para o recorte documentado. As consultas, os resultados e as decisões por identificador estão no [protocolo do portfólio](../../PROTOCOLO_BIBLIOGRAFICO.md). As matrizes deste artigo registram o uso e os limites de cada fonte.
+
+## Registro da etapa exploratória de 18/12/2026
+
 Em 18/12/2026 foi realizada uma rodada exploratória independente no OpenAlex;
 as consultas e contagens retornadas estão em `PROTOCOLO_BIBLIOGRAFICO.md`.
 Em busca exploratória adicional na web, sem contagem de resultados, foram
@@ -19,7 +23,4 @@ inteiro Wang e Strong (1996; 30 p.), Wilson et al. (2014; 7 p.) e Plesser
 limites contextuais de Wang e Strong e a divergência terminológica descrita
 por Plesser estão registrados na conferência de fidelidade.
 
-A triagem de literatura adicional permanece pendente. A tese da UFPE
-identificada na busca não teve texto integral obtido e não foi citada. As
-referências herdadas do TCC também exigem fichamento específico e verificação
-de sustentação por página antes da submissão.
+A tese da UFPE sem texto integral disponível foi excluída. A conferência das obras citadas consta das fichas e da [auditoria bibliográfica](../../auditoria_final/auditoria_bibliografica.md). Na etapa de 19/12 foram incluídos Bertucini et al., Silva et al. e Dhruv e Dubey.
