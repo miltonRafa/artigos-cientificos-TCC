@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[margin=18mm,top=17mm,bottom=16mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={O que os três artigos acrescentam ao TCC},pdfsubject={Indicadores educacionais da rede pública brasileira}}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\definecolor{marinho}{HTML}{162F47}
+\definecolor{texto}{HTML}{263F52}
+\definecolor{verde}{HTML}{006B65}
+\definecolor{cinza}{HTML}{476276}
+\definecolor{linha}{HTML}{BDCFCF}
+\newcommand{\separar}{\par\nointerlineskip{\color{linha}\rule{\linewidth}{0.6pt}}\par}
+\newcommand{\titulo}[1]{{\color{marinho}\fontsize{15.3}{18}\selectfont\bfseries #1\par}\vspace{5pt}}
+\newcommand{\lateral}[3]{\begin{minipage}[t]{.207\linewidth}
+\raggedright\color{verde}\fontsize{10}{12}\selectfont\bfseries ARTIGO #1\par\vspace{11pt}
+{\fontsize{16.8}{20}\selectfont\mbox{#2}\par}\vspace{3pt}
+{\fontsize{10.3}{12.4}\selectfont\mdseries\color{cinza}#3\par}
+\end{minipage}\hfill}
+\newenvironment{corpo}{\begin{minipage}[t]{.765\linewidth}\raggedright\fontsize{11.4}{14.3}\selectfont}{\end{minipage}\par}
+\newcommand{\exemplo}[1]{\par\vspace{5pt}{\color{verde}\bfseries #1}\enspace}
+\begin{document}
+\color{texto}
+{\color{verde}\bfseries\fontsize{10}{12}\selectfont INDICADORES EDUCACIONAIS \quad / \quad REDE PÚBLICA \hfill BRASIL \enspace 2007--2023\par}
+\vspace{12pt}
+{\color{marinho}\bfseries\fontsize{23}{27}\selectfont O que os três artigos acrescentam ao TCC\par}
+\vspace{7pt}
+{\fontsize{12}{15}\selectfont\raggedright
+O TCC integrou dados do Inep em um painel. Os artigos investigam quais dados
+podem ser comparados, como detectar erros antes da publicação e como interpretar
+uma alta do Índice de Desenvolvimento da Educação Básica (IDEB).\par}
+\vfill
+\separar\vspace{13pt}
+\lateral{1}{968 de 972}{notas coincidiram a duas casas decimais.}%
+\begin{corpo}
+\titulo{Quais dados podem ser comparados?}
+Para comparar as notas do Sistema de Avaliação da Educação Básica (SAEB) com as divulgadas no IDEB por estado, o artigo mostra por que é preciso selecionar as escolas públicas urbanas. Em 2007 e 2009, a versão da planilha também muda o resultado.
+\exemplo{O que a comparação revelou}
+Nos Anos Finais de 2007, as notas que o SAEB atribui a Goiás aparecem no IDEB sob a sigla do Distrito Federal, e vice-versa. Nas taxas de aprovação, esse padrão aparece em 2007 e 2009. Os arquivos não esclarecem onde surgiu a divergência. Por isso, o estudo preservou os valores oficiais.
+\end{corpo}
+\vfill
+\separar\vspace{13pt}
+\lateral{2}{144 de 144}{alterações simuladas foram detectadas pelo novo controle.}%
+\begin{corpo}
+\titulo{Como detectar o mesmo erro em duas tabelas?}
+O estudo mostrou que duas tabelas podem concordar quando ambas contêm o mesmo erro. Para detectar esse problema, o sistema passou a comparar os dados diretamente com o arquivo original do Inep antes de publicar os resultados.
+\exemplo{Exemplo do Acre}
+O teste simulou uma mudança de 223,80 para 224,80 na nota do Acre em cópias das duas tabelas. A conferência com o original detectou a diferença e bloqueou a publicação. A versão anterior permaneceu disponível.
+\end{corpo}
+\vfill
+\separar\vspace{13pt}
+\lateral{3}{29 casos}{de alta do IDEB com queda em Matemática, de 2019 a 2023.}%
+\begin{corpo}
+\titulo{Como o IDEB sobe se Matemática cai?}
+O IDEB combina o desempenho em Português e Matemática com o rendimento escolar, calculado a partir das taxas de aprovação. O artigo mediu a contribuição de cada componente. Os 29 casos abrangem 18 unidades da Federação, com uma contagem por etapa de ensino.
+\exemplo{O que explica os 29 casos}
+Em 24 casos, a alta nas taxas de aprovação mais que compensou a queda da nota conjunta. Nos outros cinco, a melhora em Português elevou a nota conjunta apesar da queda em Matemática.\par\vspace{5pt}
+Nos Anos Iniciais do Espírito Santo, por exemplo, o IDEB subiu de 5,9 para 6,1 e a nota de Matemática caiu de 228,27 para 226,28 pontos.
+\end{corpo}
+\vfill
+\separar\vspace{7pt}
+{\fontsize{9.5}{11.5}\selectfont\color{cinza}\raggedright
+\textbf{Onde conferir}\quad Artigo 1, pp. 9 e 10 \enspace\textbullet\enspace Artigo 2, p. 10 \enspace\textbullet\enspace Artigo 3, pp. 6, 10 e 11.\par}
+\end{document}

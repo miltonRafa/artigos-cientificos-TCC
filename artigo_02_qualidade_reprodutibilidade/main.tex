@@ -247,28 +247,25 @@ O leitor confere os cabeçalhos e identifica as posições das medidas
 sem consultar a linhagem declarada pela Silver. Para cada chave, gera
 o valor esperado e oito campos de origem. Compara todos esses campos
 na Silver e a chave e a proficiência na Gold, que não inclui os campos
-de origem. A tolerância permaneceu em de uma unidade no último lugar da
+de origem. A tolerância relativa é zero e a absoluta é uma unidade no último lugar da
 representação binária do valor de referência. Cada validador relê a Raw
 durante o processamento. Nos ensaios em memória, todos os casos
 reutilizaram a mesma leitura, sem modificações.
 
-A segunda rodada avaliou as mesmas cópias antes e depois da inclusão
-do confronto direto. O experimento repetiu os dois cenários de controle
-e o acréscimo simultâneo de um ponto. Três novas intervenções afetaram
-tanto a Silver quanto a referência extraída da Bronze. A primeira trocou
-as siglas de duas UFs com proficiências distintas, a segunda indicou a
-coluna da outra disciplina da mesma etapa e a terceira somou uma unidade
-ao número da linha de origem. Cada cenário
-usou as mesmas 36 posições do primeiro experimento. Assim, as 216
-comparações da segunda rodada incluem 108 casos repetidos da primeira.
+Na segunda rodada, cada cópia passou pelos controles anteriores e,
+em seguida, pela conferência com a Raw. O critério de melhora era detectar
+os erros compartilhados e manter a aceitação dos casos válidos. Nas mesmas 36 posições,
+o teste repetiu os dois controles e o acréscimo simultâneo de um ponto.
+Três novos cenários alteraram tanto a Silver quanto a referência da Bronze.
+Um trocou siglas de UFs com proficiências distintas, outro indicou a coluna
+da outra disciplina da etapa e o último somou uma unidade à linha de origem.
+Das $6 \times 36 = 216$ comparações pareadas, 108 repetiram casos da
+primeira rodada. As contagens das rodadas permanecem separadas.
 
-Outro ensaio começou com o processamento dos dados em diretório
-temporário e o registro dos hashes da publicação resultante. Em uma
-nova execução do comando \texttt{gold}, o mesmo valor foi alterado nas
-duas cópias de trabalho após a validação da Bronze e antes da validação
-da Silver.
-A intervenção nesse intervalo permitiu verificar se um erro coerente
-entre camadas impediria a substituição dos arquivos publicados.
+Para testar o bloqueio da publicação, um ensaio em diretório temporário
+registrou os hashes da Gold e repetiu o comando \texttt{gold}. A intervenção
+alterou o mesmo valor nas duas cópias de trabalho após a validação da
+Bronze e antes da validação da Silver.
 
 \section{Controles avaliados}
 
@@ -291,12 +288,10 @@ Execução & Caminhos e hashes de Parquet & Repetibilidade binária no ambiente 
 \legend{Fonte: elaboração própria a partir dos validadores e relatórios de execução do pipeline no commit \texttt{87dfd0b}.}
 \end{table}
 
-Na revisão inicial (Tabela~\ref{tab:controles}), a Silver verifica
-contagem, domínios, cobertura, unicidade e proficiências de 0 a 500.
-Uma junção externa exige um único par por ano, UF, etapa, rede e
-disciplina. Comparam-se a nota e oito campos de origem (rede, localização,
-capital, arquivo, aba, linha, coluna e granularidade). A tolerância
-relativa é zero e a absoluta é o espaçamento numérico do valor de referência.
+A Silver (Tabela~\ref{tab:controles}) confere a contagem de linhas e a faixa
+de 0 a 500 pontos. A junção externa exige um único par por ano, UF, etapa, rede e disciplina.
+O confronto abrange a nota e oito campos de origem (rede, localização,
+capital, arquivo, aba, linha, coluna e granularidade).
 
 Na Figura~\ref{fig:rastreabilidade}, as setas tracejadas mostram as novas
 leituras diretas da fonte. No exemplo do Acre, o confronto entre camadas
@@ -413,11 +408,11 @@ na tabela processada confundiria essas duas situações.
 \subsection{Detecção de erros compartilhados e bloqueio da publicação}
 \label{sec:bloqueio}
 
-A Tabela~\ref{tab:direto} compara as decisões sobre cada conjunto de
-cópias. Os 36 acréscimos simultâneos que motivaram a extensão foram
-detectados. Na troca de siglas, a lista de chaves continua completa,
-pois uma UF assume a posição da outra nas duas tabelas. A leitura
-do nome ou da sigla no arquivo original desfaz essa associação indevida.
+Na Tabela~\ref{tab:direto}, as quatro intervenções produziram
+$4 \times 36 = 144$ cópias com erro. Antes do confronto direto, nenhuma
+foi rejeitada. Com a leitura da Raw, as 144 foram rejeitadas. As outras
+$2 \times 36 = 72$ cópias permaneceram aceitas, inclusive aquelas em
+que mudou apenas a ordem das linhas.
 
 \begin{table}[H]
 \setstretch{1}\centering\small
@@ -442,8 +437,10 @@ da Bronze. Depois, acrescentou-se a verificação direta contra a Raw.
 As duas primeiras linhas são controles em que se espera aceitação.}
 \end{table}
 
-Os 72 casos com linha ou coluna de origem incorreta ajudam a separar
-dois tipos de evidência. Todas as proficiências estavam corretas. Uma
+Na troca de siglas, uma UF assumiu a posição da outra nas duas tabelas.
+A lista de chaves continuou completa. A leitura do nome ou da sigla no
+arquivo original revelou a troca. Já nos 72 casos com linha ou coluna
+de origem incorreta, todas as proficiências estavam corretas. Uma
 conferência apenas da Gold com os valores estaduais aceitaria esses
 registros. A Silver ainda conserva as coordenadas necessárias para
 verificar se alguém que seguisse a indicação chegaria à célula certa.

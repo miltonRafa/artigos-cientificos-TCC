@@ -178,24 +178,23 @@ do IDEB. A comparação usou pontos na escala do SAEB, arredondados a duas
 casas, antes da padronização usada no índice.
 Cada chave contou uma vez, sem ponderação por matrícula.
 
-De 2011 a 2023, apenas a localização variou na mesma fonte. A rede e o
-conjunto de capital e interior permaneceram fixos. Em 2007 e 2009, a
-comparação manteve a localização urbana e variou a publicação do SAEB.
-A seleção incidiu sobre a planilha inteira de cada edição, sem procurar
-o valor mais próximo para cada UF. Uma análise complementar avaliou,
-para 2023, a substituição do agregado estadual pela média das escolas
-no recorte com todas as localizações.
+Para isolar o efeito da localização, a comparação de 2011 a 2023
+manteve fixas a rede, a versão do arquivo e a cobertura de capital e
+interior. Para isolar o efeito da versão em 2007 e 2009, o recorte
+urbano permaneceu fixo. A unidade de escolha foi a planilha inteira
+de cada edição. Escolher a versão mais próxima do IDEB para cada UF
+misturaria critérios de estimação dentro de um mesmo ano.
 
-A inversão de dois pares de proficiências motivou uma verificação
-adicional para saber se a divergência também atingia o rendimento.
-O confronto das taxas de aprovação da rede pública por UF usou as
-planilhas anuais de rendimento, com todas as localizações, e as abas do
-Ensino Fundamental do IDEB. Em cada edição, a comparação considerou a
-taxa da etapa e as taxas de seus anos escolares, a uma casa decimal.
-São seis valores nos Anos Iniciais e cinco nos Finais. A busca por
-correspondências exatas para o conjunto de taxas de cada etapa abrangeu
-as 27 UFs.
-Essa verificação exploratória não pressupõe independência entre as taxas.
+A conferência das divergências preservou os pares de notas de Português
+e Matemática de cada UF. A correspondência cruzada de dois pares motivou
+uma análise exploratória das taxas de aprovação. Para cada etapa e edição,
+a taxa da etapa e as taxas de cada ano escolar formaram uma sequência
+ordenada de seis valores nos Anos Iniciais e cinco nos Finais. A busca
+comparou a sequência de cada UF na planilha do IDEB com as 27 sequências
+da planilha anual de rendimento, a uma casa decimal. A correspondência
+foi considerada exclusiva quando uma única UF reproduziu todos os valores
+na mesma ordem. O teste abrangeu a rede pública e todas as localizações
+na planilha de rendimento, sem pressupor independência entre as taxas.
 
 As regras de seleção e harmonização foram confrontadas com a documentação por
 indicador e com os scripts correspondentes. A contagem de etapas foi
@@ -394,46 +393,24 @@ entre edições \cite[p.~2]{inepnotaideb2023}. A nota não explica a decisão
 original de restringir esse agregado às escolas urbanas. Neste estudo,
 adotar o recorte documentado evita comparar uma média que inclui escolas
 rurais com outra que as exclui. Para descrever a rede pública inteira,
-o total de localizações continua pertinente. A Tabela~\ref{tab:versoes}
-mostra o efeito de variar primeiro a população e depois a publicação.
+o total de localizações continua pertinente. A Figura~\ref{fig:versoes}
+separa os dois testes e mostra como cada edição entra na contagem final.
 
-\begin{table}[H]
-\centering
-\caption{Proficiências do SAEB que coincidem com as da planilha do IDEB.}
-\label{tab:versoes}
-\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrr@{}}
-\toprule
-Edição & Fonte do SAEB & Localização & Coincidências & Comparações\\
-\midrule
-2011--2023 & Mesmos arquivos & Total & 1 & 756\\
-2011--2023 & Mesmos arquivos & Urbana & 756 & 756\\
-\midrule
-2007 & Pacote recalculado & Urbana & 0 & 108\\
-2007 & Portal de resultados & Urbana & 104 & 108\\
-2009 & Pacote recalculado & Urbana & 1 & 108\\
-2009 & Portal de resultados & Urbana & 108 & 108\\
-\bottomrule
-\end{tabular*}
-\legend{Fonte: elaboração própria, \texttt{concordancia\_saeb\_ideb.csv}.
-Cada edição reúne 27 UFs, duas etapas e duas disciplinas. As linhas
-alternativas comparam as mesmas chaves a duas casas decimais.}
-\end{table}
+\input{fluxo_concordancia}
 
-\subsection{Por que a mudança de localização não bastou em 2007 e 2009?}
+\subsection{Por que conferir as versões de 2007 e 2009?}
 
-Os relatórios de amostragem descrevem o recálculo retrospectivo com
-os registros recuperados e procedimentos aproximados aos de 2021.
-O próprio Inep ressalva que os resultados podem diferir dos divulgados
-anteriormente \cite[p.~4]{ineprecalculo07,ineprecalculo09}. São versões
-oficiais com finalidades distintas. O cotejo da série com o IDEB
-usou a aba Estados das planilhas do portal de resultados de
+O Inep recalculou as proficiências com os registros recuperados e
+procedimentos próximos aos de 2021. Os relatórios de amostragem alertam
+que os resultados podem diferir dos originais \cite[p.~4]{ineprecalculo07,ineprecalculo09}. Entre as duas versões oficiais, a comparação com o IDEB usou a aba
+Estados das planilhas do portal de resultados de
 \href{https://download.inep.gov.br/educacao_basica/saeb/2007/resultado/resultados_saeb_2007_brasil_estados_municipios.xlsx}{2007}
 e \href{https://download.inep.gov.br/educacao_basica/saeb/2009/resultado/resultados_saeb_2009_brasil__regioes_estados_municipios.xlsx}{2009}.
-Essa escolha elevou a concordância de 757 para 968 das 972 observações.
-De 2009 a 2023, as 864 observações coincidiram.
+Com os pacotes recalculados, a série urbana teria $756 + 0 + 1 = 757$
+coincidências. O uso do portal acrescentou 211. De 2009 a 2023, as 864
+observações coincidiram.
 
-Em 2007, nos Anos Finais, o SAEB atribui a Goiás 225,86 em Português
+Nos Anos Finais de 2007, o SAEB atribui a Goiás 225,86 em Português
 e 237,78 em Matemática (I157 e J157). O Distrito Federal tem 238,00 e
 252,20 (I163 e J163). A planilha do IDEB apresenta os mesmos pares em
 ordem inversa nas linhas 132 e 136. Uma verificação da média das UFs
@@ -443,11 +420,10 @@ exceções para análises de trajetória estadual.
 
 \subsection{A inversão também aparece nas taxas de aprovação?}
 
-Dos 2.673 valores comparados, 42 diferiram em 2007 e 12 em 2009.
-As 2.079 comparações de 2011 a 2023 coincidiram. A Tabela~\ref{tab:go-df}
-detalha o caso dos Anos Finais. Nas duas edições iniciais, o conjunto
-de cinco taxas associado a Goiás na planilha do IDEB correspondeu
-exclusivamente ao Distrito Federal na planilha de rendimento e vice-versa.
+Dos 2.673 valores, 42 diferiram em 2007 e 12 em 2009. De 2011 a 2023,
+os 2.079 valores coincidiram. Nos Anos Finais de 2007 e 2009, as cinco
+taxas de Goiás no IDEB correspondiam apenas às do Distrito Federal na
+planilha de rendimento e vice-versa (Tabela~\ref{tab:go-df}).
 
 \begin{table}[H]
 \centering

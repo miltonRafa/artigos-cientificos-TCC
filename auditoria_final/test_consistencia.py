@@ -159,7 +159,15 @@ class Consistencia(unittest.TestCase):
             self.assertNotEqual(uf, outra)
             valores = [r[k] for k in ("etapa", "ano6", "ano7", "ano8", "ano9")]
             self.assertIn(" & ".join([str(ano), uf, outra, *valores]).replace(".", ","), tabela)
-            for serie, valor in zip(("etapa", "6", "7", "8", "9"), valores, strict=True):
+            series = ("etapa", "6", "7", "8", "9")
+            ufs = {sigla for a, etapa, sigla, _ in taxas if a == ano and etapa == "AF"}
+            self.assertEqual(len(ufs), 27)
+            correspondencias = {
+                sigla for sigla in ufs
+                if [taxas[ano, "AF", sigla, serie]["rendimento"] for serie in series] == valores
+            }
+            self.assertEqual(correspondencias, {outra})
+            for serie, valor in zip(series, valores, strict=True):
                 self.assertEqual(taxas[ano, "AF", uf, serie]["ideb"], valor)
                 self.assertEqual(taxas[ano, "AF", outra, serie]["rendimento"], valor)
             self.assertAlmostEqual(float(r["P"]), 4 / sum(100 / float(v) for v in valores[1:]), places=6)
@@ -180,6 +188,22 @@ class Consistencia(unittest.TestCase):
             self.assertAlmostEqual(delta.pop("DF"), df)
             self.assertEqual(round(sum(delta.values()) / 25, 2), 11.77)
             self.assertEqual(sum(v < 0 for v in delta.values()), 2)
+
+    def test_fluxo_concordancia(self):
+        pasta = ARTIGOS[0]
+        dados = linhas(pasta / "concordancia_saeb_ideb.csv")
+        figura = (pasta / "fluxo_concordancia.tex").read_text(encoding="utf-8")
+        grupos = [[r for r in dados if int(r["ano"]) >= 2011]]
+        grupos.extend([r for r in dados if r["ano"] == ano] for ano in ("2007", "2009"))
+        self.assertEqual([len(g) for g in grupos], [756, 108, 108])
+        totais = []
+        for grupo in grupos:
+            n = sum(r["urbana_publicada"] == r["ideb"] for r in grupo)
+            self.assertIn(r"\textbf{" + f"{n} de {len(grupo)}" + "}", figura)
+            totais.append(n)
+        soma = " + ".join(map(str, totais))
+        self.assertIn(f"{soma} = {sum(totais)}", figura)
+        self.assertEqual(sum(totais), 968)
 
     def test_populacao_e_edicao(self):
         painel = linhas(ARTIGOS[0] / "concordancia_saeb_ideb.csv")
@@ -251,6 +275,15 @@ class Consistencia(unittest.TestCase):
         self.assertTrue(all(float(r["parcela_P"]) > 0 for r in alternativos))
         es = next(r for r in casos if r["UF"] == "ES" and r["etapa"] == "ANOS_INICIAIS")
         self.assertEqual(round(float(es["N_2023"]) * float(es["P_2019"]), 3), 5.891)
+        exemplo = (pasta / "main.tex").read_text(encoding="utf-8").split(
+            r"\label{tab:componentes}")[1].split(r"\section{Discussão}")[0].replace("{,}", ".")
+        self.assertIn(f'linha {es["linha"]}', exemplo)
+        for ano in (2019, 2023):
+            n, p = (float(es[f"{campo}_{ano}"]) for campo in ("N", "P"))
+            self.assertIn(fr"{n:.6f} \times {p:.6f} \approx {n*p:.5f}", exemplo)
+        for campo in ("N", "P"):
+            self.assertIn(f'{float(es[f"parcela_{campo}"]):+.7f}', exemplo)
+        self.assertIn(f'{float(es["delta_produto"]):.5f}', exemplo)
         tabela = (pasta / "main.tex").read_text(encoding="utf-8").split(
             r"\label{tab:componentes}")[1].split(r"\bottomrule")[0]
         for nome in ("Anos Iniciais", "Anos Finais"):

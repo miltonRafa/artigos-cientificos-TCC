@@ -20,7 +20,7 @@ A comparação das médias escolares com o agregado estadual nas páginas 60–6
 
 ## Investigação complementar
 
-As taxas de aprovação de GO e DF nos Anos Finais aparecem em ordem inversa em 2007 e 2009. As proficiências aparecem invertidas em 2007. Mantivemos as associações originais de cada publicação. Veja a [Tabela 4 reconstituída](../artigo_01_engenharia_de_dados/go_df.csv) e a [avaliação interna](REVISAO_INTERNA.md).
+As taxas de aprovação de GO e DF nos Anos Finais aparecem em ordem inversa em 2007 e 2009. As proficiências aparecem invertidas em 2007. Mantivemos as associações originais de cada publicação. Veja a [Tabela 3 reconstituída](../artigo_01_engenharia_de_dados/go_df.csv) e a [avaliação interna](REVISAO_INTERNA.md).
 
 ## Como conferir as versões
 

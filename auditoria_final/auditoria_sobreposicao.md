@@ -1,6 +1,6 @@
 # O que cada artigo acrescenta ao TCC
 
-Comparei os três PDFs em 20/12/2026 com a [versão pós-banca do TCC](https://github.com/miltonRafa/PipelineDadosEducacionais/blob/b1a9293a03524440810cf7f0a17f72c9a8ccd3cd/output/pdf/Template_TCC_UEMG_pos_banca_final.pdf), com 111 páginas e SHA-256 `f6fa886d7dc9bdf12e0d6fe96cf9c83d9cfe18a8d64aea212e0452b215df7fc7`. As referências abaixo seguem a numeração impressa. O cotejo inclui os gráficos do TCC, pois um resultado pode estar visível em uma figura sem aparecer por escrito.
+A revisão de 21/12/2026 comparou os três PDFs com a [versão pós-banca do TCC](https://github.com/miltonRafa/PipelineDadosEducacionais/blob/b1a9293a03524440810cf7f0a17f72c9a8ccd3cd/output/pdf/Template_TCC_UEMG_pos_banca_final.pdf), com 111 páginas e SHA-256 `f6fa886d7dc9bdf12e0d6fe96cf9c83d9cfe18a8d64aea212e0452b215df7fc7`. As referências abaixo seguem a numeração impressa. O cotejo inclui os gráficos do TCC, pois um resultado pode estar visível em uma figura sem aparecer por escrito.
 
 **O Artigo 1 tem a maior sobreposição com o TCC.** Os Artigos 2 e 3 retomam dados e métodos do projeto e apresentam análises adicionais que sustentam perguntas próprias. O julgamento considera o que restaria em cada artigo se fossem retirados os resultados já demonstrados no TCC. A comparação se limita a esses documentos. A prioridade de um achado na literatura exige uma avaliação bibliográfica específica.
 
@@ -18,7 +18,7 @@ O artigo destaca a direção das diferenças. A estimativa escolar ficou acima d
 
 O Artigo 1 agora compara as proficiências do SAEB com as divulgadas no IDEB por UF. Das 972 combinações, 968 coincidem a duas casas após selecionar a localização urbana e as planilhas do portal em 2007 e 2009. A inversão dos dois pares de GO e DF permanece sinalizada. A reconstrução de 2023 reproduz o recorte histórico do TCC e é uma análise complementar.
 
-As taxas de aprovação de GO e DF nos Anos Finais aparecem em ordem inversa em 2007 e 2009. As proficiências aparecem invertidas em 2007. Mantivemos as associações originais de cada publicação. A Tabela 4 do Artigo 1 permite conferir a relação entre cada sigla e o conjunto de taxas. O Artigo 3 mostra o efeito da escolha de fonte sobre a trajetória estadual.
+As taxas de aprovação de GO e DF nos Anos Finais aparecem em ordem inversa em 2007 e 2009. As proficiências aparecem invertidas em 2007. Mantivemos as associações originais de cada publicação. A Figura 3 do Artigo 1 separa o teste da localização do teste da versão do SAEB. A Tabela 3 permite conferir a relação entre cada sigla e o conjunto de taxas. O Artigo 3 mostra o efeito da escolha de fonte sobre a trajetória estadual.
 
 ## Artigo 2 — O que o ensaio acrescenta
 
@@ -42,7 +42,7 @@ Entre 2019 e 2023, o IDEB subiu e Matemática caiu em 29 combinações de UF e e
 
 O próprio TCC prevê trabalhos derivados na p. 77. A finalidade de um artigo é comunicar uma conclusão delimitada, apresentar evidência que o leitor consiga conferir e explicitar seus limites. A [política editorial da Elsevier](https://www.elsevier.com/about/policies-and-standards/publishing-ethics) é um exemplo de política que prevê uma exceção para teses acadêmicas. O tratamento de um TCC de graduação depende das normas do periódico escolhido. É prudente citar o TCC, declarar a origem e os manuscritos relacionados e indicar quais análises foram reproduzidas ou ampliadas.
 
-Os artigos compartilham fontes e infraestrutura. As verificações do Artigo 2 não constituem validação externa do Artigo 1 e as séries do Artigo 3 vêm do mesmo projeto. As dez tabelas e sete figuras foram comparadas por conteúdo. Um gráfico novo pode comunicar um resultado já conhecido. Não se identificou reprodução direta das telas do TCC.
+Os artigos compartilham fontes e infraestrutura. As verificações do Artigo 2 não constituem validação externa do Artigo 1 e as séries do Artigo 3 vêm do mesmo projeto. As nove tabelas e oito figuras foram comparadas por conteúdo. Um gráfico novo pode comunicar um resultado já conhecido. Não se identificou reprodução direta das telas do TCC.
 
 ## Comparação literal
 

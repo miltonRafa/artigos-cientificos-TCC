@@ -2,7 +2,7 @@
 
 Execute os comandos na raiz do portfólio. A compilação de cada manuscrito usa os arquivos da própria pasta e o estilo BibTeX da raiz, conforme o [README](../README.md). Os gráficos estão incluídos em PDF. A compilação usa TikZ, `microtype`, `float`, `amsmath` e `graphicx`, entre outros pacotes. O comando `python -B auditoria_final/compilar_artigos.py` mantém os nomes numerados dos PDFs.
 
-O Artigo 1 inclui o fluxo do SAEB em `main.tex` e o [exemplo da junção](../artigo_01_engenharia_de_dados/fluxo_juncao.tex) em Minas Gerais. O Artigo 3 inclui o [pareamento no Espírito Santo](../artigo_03_indicadores_educacionais/fluxo_pareamento.tex). Esses diagramas usam TikZ e são compilados junto com os manuscritos. Para conferir os valores na publicação `774b3e16`, selecione a rede pública e os Anos Iniciais. Para MG em 2023, use as três taxas da tabela de rendimento e as duas proficiências da tabela do SAEB. Para ES, subtraia os valores de 2019 dos de 2023 no IDEB e na Matemática do SAEB, separadamente.
+O Artigo 1 inclui o fluxo do SAEB em `main.tex`, o [fluxograma das comparações com o IDEB](../artigo_01_engenharia_de_dados/fluxo_concordancia.tex) e o [exemplo da junção](../artigo_01_engenharia_de_dados/fluxo_juncao.tex) em Minas Gerais. O Artigo 3 inclui o [pareamento no Espírito Santo](../artigo_03_indicadores_educacionais/fluxo_pareamento.tex). Esses diagramas usam TikZ e são compilados junto com os manuscritos. Para conferir os valores na publicação `774b3e16`, selecione a rede pública e os Anos Iniciais. Para MG em 2023, use as três taxas da tabela de rendimento e as duas proficiências da tabela do SAEB. Para ES, subtraia os valores de 2019 dos de 2023 no IDEB e na Matemática do SAEB, separadamente.
 
 O Artigo 2 inclui o [fluxograma do SAEB](../artigo_02_qualidade_reprodutibilidade/fig_fluxograma_saeb.pdf) pronto para uso. Para editá-lo, altere o [fonte TikZ](../artigo_02_qualidade_reprodutibilidade/fig_fluxograma_saeb.tex) e execute `pdflatex fig_fluxograma_saeb.tex` na pasta do artigo antes de recompilar `main.tex`. A figura usa a classe `standalone` e a fonte TeX Gyre Heros.
 
@@ -28,7 +28,7 @@ A geração foi verificada com pandas 3.1.2 e Matplotlib 3.11.2, em ambiente sep
 
 | Figura | Dados | Leitura |
 |---|---|---|
-| Artigo 1, Figura 3 | [108 comparações](../artigo_01_engenharia_de_dados/comparacao_saeb.csv) | A coordenada horizontal é a diferença com sinal. Apenas a altura dos pontos é ajustada para separar observações próximas. |
+| Artigo 1, Figura 4 | [108 comparações](../artigo_01_engenharia_de_dados/comparacao_saeb.csv) | A coordenada horizontal é a diferença com sinal. Apenas a altura dos pontos é ajustada para separar observações próximas. |
 | Artigo 3, Figura 2 | [34 distribuições de TDI](../artigo_03_indicadores_educacionais/dispersao_tdi.csv) | As linhas representam média e mediana. A faixa vai do primeiro ao terceiro quartil. |
 | Artigo 3, Figura 3 | [54 mudanças por UF e etapa](../artigo_03_indicadores_educacionais/mudancas_uf.csv) | A posição indica a mudança de Matemática. A forma representa o sinal da mudança do IDEB. |
 
@@ -36,7 +36,9 @@ A geração foi verificada com pandas 3.1.2 e Matplotlib 3.11.2, em ambiente sep
 
 A execução de referência usou o ambiente do pipeline em Windows, Python 3.12.10 e pandas 3.1.1. A variável `$dados` aponta para o diretório que contém `raw/ideb`, `raw/saeb`, `gold/publicacao.json` e `gold/fatos`. O caminho abaixo corresponde à publicação adicional usada nesta análise. Os scripts sobrescrevem apenas os CSV derivados nos diretórios dos artigos. O pipeline e os dados de origem são lidos sem alteração.
 
-Para os ensaios do Artigo 2, aponte para a Raw e o manifesto anteriores à mudança de 2007 e 2009. A execução abaixo usa o arquivo local da migração. Para a Tabela 3 do Artigo 1, gere primeiro os arquivos localizacao_pesos.csv e edicoes_2007_2009.csv seguindo o README de experimentos/saeb_ideb no pipeline. O CSV de concordância guarda o valor histórico total, a linha urbana na mesma versão e a linha urbana efetivamente publicada. Para 2007 e 2009 a aba histórica é MEDIA_ESTADOS e a nova aba é Estados. Em 2011 as coordenadas descrevem linha e coluna do CSV.
+Para os ensaios do Artigo 2, aponte para a Raw e o manifesto anteriores à mudança de 2007 e 2009. A execução abaixo usa o arquivo local da migração. Para a Figura 3 do Artigo 1, gere primeiro os arquivos localizacao_pesos.csv e edicoes_2007_2009.csv seguindo o README de experimentos/saeb_ideb no pipeline. O CSV de concordância guarda o valor histórico total, a linha urbana na mesma versão e a linha urbana efetivamente publicada. Para 2007 e 2009 a aba histórica é MEDIA_ESTADOS e a nova aba é Estados. Em 2011 as coordenadas descrevem linha e coluna do CSV.
+
+Para refazer a Figura 3 do Artigo 1, compare cada coluna com `ideb` a duas casas decimais em [concordancia_saeb_ideb.csv](../artigo_01_engenharia_de_dados/concordancia_saeb_ideb.csv). De 2011 a 2023, compare `total_historico` e `urbana_historica`. Em 2007 e 2009, compare `urbana_historica` e `urbana_publicada` em cada ano. A soma usa somente `urbana_publicada`, que coincide com a linha urbana histórica de 2011 em diante.
 
 A Gold vigente fornece todas as tabelas do Artigo 3. O CSV mudancas_total_uf.csv preserva a versão anterior. A conferência de consistência recalcula as diferenças de Português e Matemática a partir das duas edições no CSV de concordância.
 

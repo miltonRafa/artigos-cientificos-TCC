@@ -39,4 +39,4 @@ Na raiz, execute `python -B auditoria_final/test_consistencia.py -v` para confer
 
 ## Análises e figuras
 
-Os artigos incluem dez tabelas e sete figuras. Os fluxogramas explicam a escolha das fontes e a junção das tabelas no Artigo 1, a rastreabilidade e o bloqueio de uma publicação no Artigo 2 e a comparação entre IDEB e Matemática na mesma UF no Artigo 3. Para conferir os ensaios, gerar as figuras ou repetir o processamento sobre dados locais, consulte o [roteiro dos cálculos](auditoria_final/REPRODUZIR_ANALISES.md).
+O [relatório de contribuições](Contribuicoes_dos_3_artigos.pdf) resume os três estudos em uma página. Os artigos incluem nove tabelas e oito figuras. Os fluxogramas explicam a escolha das fontes, a junção das tabelas e a conferência das 972 proficiências no Artigo 1, a rastreabilidade e o bloqueio de uma publicação no Artigo 2 e a comparação entre IDEB e Matemática na mesma UF no Artigo 3. Para conferir os ensaios, gerar as figuras ou repetir o processamento sobre dados locais, consulte o [roteiro dos cálculos](auditoria_final/REPRODUZIR_ANALISES.md).

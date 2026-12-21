@@ -1,0 +1,45 @@
+\begin{figure}[H]
+\setstretch{1}\centering
+\caption{Como a localização e a versão do SAEB afetam a concordância com o IDEB.}
+\label{fig:versoes}
+\begin{tikzpicture}[x=1cm,y=-1cm,font=\sffamily\footnotesize,
+  bloco/.style={draw=teal!70!black,fill=teal!4,rounded corners=2pt,
+    align=center,inner sep=5pt,minimum width=7.42cm,minimum height=2.86cm},
+  seta/.style={-{Stealth[length=2mm]},teal!70!black,line width=.8pt},
+  linha/.style={teal!70!black,line width=.8pt}]
+\node[align=center] (inicio) at (0,0)
+  {\textbf{Comparar a mesma UF, etapa e disciplina em cada edição}\\[2pt]
+   27 UFs $\times$ 2 etapas $\times$ 2 disciplinas = 108 proficiências por edição};
+\draw[linha] (inicio.south)--(0,.68);
+\draw[seta] (0,.68)-|(-3.94,1.24);
+\draw[seta] (0,.68)-|(3.94,1.24);
+\node[bloco] (local) at (-3.94,2.67)
+  {\textbf{2011--2023 \enspace$\cdot$\enspace Variar a localização}\\[2pt]
+   Manter os mesmos arquivos do SAEB.\\[3pt]
+   \begin{tabular}{@{}lr@{}}
+   & 7 edições\\
+   Todas as localizações & 1 de 756\\
+   Escolas urbanas & \textbf{756 de 756}
+   \end{tabular}};
+\node[bloco] (versao) at (3.94,2.67)
+  {\textbf{2007 e 2009 \enspace$\cdot$\enspace Variar a publicação}\\[2pt]
+   Manter apenas as escolas urbanas.\\[3pt]
+   \begin{tabular}{@{}lrr@{}}
+   & 2007 & 2009\\
+   Pacote recalculado & 0 de 108 & 1 de 108\\
+   Portal de resultados & \textbf{104 de 108} & \textbf{108 de 108}
+   \end{tabular}};
+\draw[linha] (local.south)--(-3.94,4.52)-|(versao.south);
+\draw[seta] (0,4.52)--(0,4.92);
+\node[bloco,minimum width=13.7cm,minimum height=1.12cm] (soma) at (0,5.48)
+  {\textbf{Somar as coincidências da série urbana com o portal em 2007 e 2009}\\[3pt]
+   $756 + 104 + 108 = 968$ coincidências em $9 \times 108 = 972$ comparações};
+\draw[seta] (soma.south)--(0,6.48);
+\node[bloco,draw=orange!65!black,fill=orange!6,minimum width=13.7cm,minimum height=1.15cm] at (0,7.055)
+  {\textbf{Conferir as quatro divergências nas planilhas de 2007}\\[3pt]
+   Comparar as duas disciplinas dos Anos Finais de GO e DF e verificar as taxas de aprovação.};
+\end{tikzpicture}
+\legend{Fonte: elaboração própria com \texttt{concordancia\_saeb\_ideb.csv}.
+Cada contagem indica quantas proficiências coincidiram a duas casas decimais.
+As alternativas em cada bloco usam as mesmas chaves. Só as linhas em negrito entram na soma.}
+\end{figure}

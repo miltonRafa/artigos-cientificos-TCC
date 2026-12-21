@@ -239,19 +239,27 @@ em Matemática.
 
 \subsection{Decomposição da mudança do IDEB}
 
-As divergências observadas motivaram a consulta aos componentes $N$ e $P$ na
+A seleção inicial considerou apenas o sinal das mudanças no IDEB e
+em Matemática. A presença de sinais opostos motivou uma análise
+exploratória dos componentes $N$ e $P$ na
 \href{https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados}{planilha do Inep de resultados do IDEB por regiões e UFs}.
-Para cada UF e etapa, o cálculo considerou a variação do produto de 2019 para 2023
-antes do arredondamento. A identidade
+Para cada UF e etapa, o primeiro passo foi conferir se o produto
+$NP$, arredondado a uma casa decimal, reproduzia o IDEB de cada ano.
+O segundo foi separar a variação do produto antes do arredondamento.
+Com $\Delta$ definido como o valor de 2023 menos o de 2019, a identidade
 \[
 \Delta(NP)=
 \underbrace{\frac{P_{2019}+P_{2023}}{2}\,\Delta N}_{\text{parcela do desempenho}}+
 \underbrace{\frac{N_{2019}+N_{2023}}{2}\,\Delta P}_{\text{parcela do rendimento}}
 \]
 distribui igualmente entre as parcelas a interação das duas mudanças.
-A seleção dos casos usou o IDEB publicado a uma casa decimal e a
-proficiência urbana do SAEB. A conferência com a planilha do IDEB
-abrangeu as duas disciplinas nas duas edições. Para medir o efeito da
+A parcela de cada componente é sua variação multiplicada pela média
+do outro nos dois anos. Quando $N$ cai, a alta do produto exige que a
+parcela de $P$ supere a perda atribuída a $N$.
+
+A seleção usou o IDEB publicado e a proficiência urbana do SAEB.
+A conferência com a planilha do IDEB abrangeu as duas disciplinas
+nas duas edições. Para medir o efeito da
 escolha territorial, uma segunda seleção incluiu todas as localizações
 do SAEB e manteve fixos o índice e seus componentes.
 
@@ -466,14 +474,33 @@ As médias usam os produtos antes do arredondamento oficial. As três colunas fi
 arredondadas separadamente.}
 \end{table}
 
-Nos Anos Iniciais do Espírito Santo (Figura~\ref{fig:metodo}), a nota
-combinada caiu de 6,2434 para 6,2330 e o rendimento passou de 0,9451
-para 0,9719. Com a nota de 2023 e o rendimento de 2019, o produto seria
-5,891, ainda 5,9 na divulgação. Com os dois componentes de 2023, chegou
-a 6,058, divulgado como 6,1. A decomposição atribui cerca de $-0{,}00994$
-ponto ao desempenho e $+0{,}16747$ ao rendimento. A diferença entre os
-produtos foi de 0,158 ponto, enquanto a diferença entre os índices já
-arredondados foi de 0,2.
+No exemplo do Espírito Santo da Figura~\ref{fig:metodo}, a nota de
+Português subiu de 215,46 para 216,98 pontos. O ganho foi insuficiente
+para evitar a queda de $N$. A linha 92 da aba \emph{UF e Regiões (AI)}
+da planilha do IDEB permite refazer o cálculo com seis casas decimais.
+\[
+\begin{aligned}
+2019\qquad &6{,}243419 \times 0{,}945101 \approx 5{,}90066
+   &&\longrightarrow 5{,}9\\
+2023\qquad &6{,}233045 \times 0{,}971946 \approx 6{,}05818
+   &&\longrightarrow 6{,}1
+\end{aligned}
+\]
+A nota caiu $0{,}010374$ e o rendimento subiu $0{,}026845$.
+A decomposição fornece as seguintes parcelas em pontos do IDEB.
+\[
+\begin{aligned}
+\text{Desempenho}\quad &-0{,}010374 \times 0{,}9585235
+   &&\approx -0{,}0099437\\
+\text{Rendimento}\quad &+0{,}026845 \times 6{,}238232
+   &&\approx +0{,}1674653.
+\end{aligned}
+\]
+O ganho no rendimento superou a perda no desempenho. Com a precisão
+original, a soma das parcelas foi de aproximadamente $0{,}15752$ ponto.
+A diferença de $0{,}2$ resulta do arredondamento de cada índice antes
+da subtração. Se apenas a nota mudasse, o produto seria
+$6{,}233045 \times 0{,}945101 \approx 5{,}891$, ainda 5,9 na divulgação.
 
 No Amapá, em Goiás e na Paraíba nos Anos Iniciais, e no Amazonas e
 no Pará nos Finais, a alta em Português foi suficiente para elevar
