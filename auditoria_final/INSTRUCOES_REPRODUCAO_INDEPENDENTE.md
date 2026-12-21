@@ -19,13 +19,17 @@ suíte de testes de software: os relatórios deixam esse limite explícito.
 - O aplicativo público
   [EduDados Brasil — Indicadores da Educação Básica na Microsoft Store](https://apps.microsoft.com/detail/9P0WB9XF63RT?hl=pt-br&gl=BR&ocid=pdpshare).
 - Para a etapa opcional do Artigo 3, os repositórios-fonte:
-  [pipeline](https://github.com/miltonRafa/PipelineDadosEducacionais/tree/87dfd0b)
+  [pipeline](https://github.com/miltonRafa/PipelineDadosEducacionais/tree/80ab6ad)
   e [artigos](https://github.com/miltonRafa/artigos-cientificos-TCC).
 - Não é necessário instalar Python, Git ou VS Code. O Power BI Desktop não é
   necessário para executar ou validar o pipeline.
 - Recomenda-se que a pessoa não seja autora, desenvolvedora ou colaboradora
   direta do pipeline ou das análises. Se houver participação anterior, ela
   deve ser declarada no registro da execução.
+
+## Identificação da versão
+
+Para reproduzir a série urbana, confirme a versão 1.3.0 do aplicativo e os hashes dos insumos. Caso a loja ainda distribua a versão 1.2.5, uma execução com ela documenta a série anterior. Registre separadamente o número da versão, os arquivos de 2007 e 2009 e o manifesto. O ensaio de alterações controladas do Artigo 2 usa a cópia histórica indicada no roteiro de análises.
 
 ## Execução
 
@@ -94,7 +98,7 @@ da TDI dos Anos Iniciais de 27,2963% em 2007 e 9,9444% em 2023. Esta etapa
 adicional requer um ambiente Python compatível e dependências analíticas; não
 faz parte dos controles executados pelo aplicativo.
 
-Para essa etapa opcional, use o código do pipeline no commit `87dfd0b` e
+Para essa etapa opcional, use o código do pipeline no commit `80ab6ad` e
 registre também o commit do repositório de artigos de onde obteve o script.
 Com Python 3.12 instalado, crie um ambiente e instale as dependências fixadas
 no `requirements.lock` do pipeline:

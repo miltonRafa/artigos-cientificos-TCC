@@ -1,0 +1,38 @@
+% Exemplo da seção 5.1. O recorte é o mesmo nas duas fontes.
+\begin{figure}[H]
+\setstretch{1}\centering
+\caption{Como a escolha das medidas altera o número de pares em uma junção.}
+\label{fig:juncao}
+\begin{tikzpicture}[x=1cm,y=-1cm,font=\sffamily\footnotesize,
+  caixa/.style={draw=teal!70!black,fill=teal!4,rounded corners=2pt,
+    align=center,minimum width=7.36cm,inner sep=4pt,minimum height=1.45cm},
+  seta/.style={-{Stealth[length=2mm]},line width=.8pt,teal!65!black},
+  regra/.style={line width=.8pt,teal!65!black}]
+\node[font=\sffamily\bfseries\small] at (0,.15)
+  {Minas Gerais \enspace$\cdot$\enspace 2023 \enspace$\cdot$\enspace Rede pública \enspace$\cdot$\enspace Anos Iniciais};
+\node[caixa] (r) at (-3.95,1.57)
+  {\textbf{Rendimento \enspace$\cdot$\enspace 3 linhas}\\[3pt]
+   Aprovação 98,7\% \enspace$\cdot$\enspace Reprovação 1,2\%\\[1pt]Abandono 0,1\%};
+\node[caixa] (s) at (3.95,1.57)
+  {\textbf{SAEB \enspace$\cdot$\enspace 2 linhas}\\[3pt]
+   Língua Portuguesa 213,71 pontos\\Matemática 224,45 pontos};
+\draw[regra] (r.south) -- (-3.95,2.66) -| (s.south);
+\draw[seta] (0,2.66)--(0,3.11);
+\node[align=center] at (0,3.44) {\textbf{Quais medidas serão comparadas?}};
+\draw[regra] (0,3.79)--(0,4.03);
+\draw[seta] (0,4.03)-|(-3.95,4.47);
+\draw[seta] (0,4.03)-|(3.95,4.47);
+\node[caixa,draw=orange!65!black,fill=orange!6,minimum height=2.18cm] at (-3.95,5.56)
+  {\textbf{Combinar todas as medidas}\\[3pt]
+   Cada taxa aparece com as duas disciplinas.\\Cada proficiência aparece com as três taxas.\\[4pt]
+   \textbf{3 taxas $\times$ 2 disciplinas = 6 pares}};
+\node[caixa,minimum height=2.18cm] at (3.95,5.56)
+  {\textbf{Selecionar aprovação e Matemática}\\[3pt]
+   Verificar se há uma linha por chave em\\cada tabela antes de combiná-las.\\[4pt]
+   \textbf{1 par \enspace$\cdot$\enspace 98,7\% e 224,45 pontos}};
+\path (0,6.79);
+\end{tikzpicture}
+\legend{Fonte: elaboração própria a partir das tabelas estaduais de Rendimento e SAEB,
+publicação \texttt{774b3e16}. O SAEB abrange escolas urbanas. A chave comum reúne ano, UF, rede e etapa.
+A junção é ilustrativa. As tabelas originais permanecem separadas.}
+\end{figure}

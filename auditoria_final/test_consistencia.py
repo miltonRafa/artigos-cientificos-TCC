@@ -16,6 +16,23 @@ def linhas(arquivo):
 
 
 class Consistencia(unittest.TestCase):
+    def test_pdfs_e_posicao_das_ilustracoes(self):
+        for numero, pasta in enumerate(ARTIGOS, 1):
+            with self.subTest(artigo=numero):
+                pdf = pasta / f"Artigo {numero}.pdf"
+                self.assertEqual(pdf.read_bytes()[:5], b"%PDF-")
+                texto = (pasta / "main.tex").read_text(encoding="utf-8")
+                texto = re.sub(r"\\input\{(fluxo_\w+)\}",
+                               lambda m: (pasta / f"{m[1]}.tex").read_text(encoding="utf-8"),
+                               texto)
+                texto = re.sub(r"(?m)^%[^\n]*\n", "", texto)
+                blocos = list(re.finditer(r"\\begin\{(figure|table)\}(.*?)\\end\{\1\}", texto, re.S))
+                self.assertEqual(len(blocos), {1: 7, 2: 4, 3: 6}[numero])
+                for bloco in blocos:
+                    self.assertTrue(bloco[2].startswith("[H]"))
+                    self.assertRegex(texto[:bloco.start()], r"\n\s*\n\Z")
+                    self.assertRegex(texto[bloco.end():], r"^\s*\n\s*\n")
+
     def test_busca_e_triagem(self):
         consultas = linhas(AUDITORIA / "consultas_estruturadas.csv")
         ocorrencias = linhas(AUDITORIA / "recuperacao_bibliografica.csv")
@@ -50,6 +67,7 @@ class Consistencia(unittest.TestCase):
 
     def test_citacoes_fichas_e_doi(self):
         self.assertEqual(len(ARTIGOS), 3)
+        chaves_globais = []
         identificadores = set()
         for pasta in ARTIGOS:
             with self.subTest(artigo=pasta.name):
@@ -60,6 +78,7 @@ class Consistencia(unittest.TestCase):
                 chaves = re.findall(r"@\w+\{([^,]+),", bib)
                 self.assertEqual(len(chaves), len(set(chaves)))
                 self.assertEqual(citadas, set(chaves))
+                chaves_globais.extend(chaves)
                 fichas = linhas(pasta / "matriz_bibliografica.csv")
                 por_id = {r["id"]: r for r in fichas}
                 self.assertEqual(len(fichas), len(por_id))
@@ -71,6 +90,7 @@ class Consistencia(unittest.TestCase):
                 doi = {d.lower() for d in re.findall(r"\bdoi\s*=\s*\{([^}]+)\}", bib)}
                 self.assertEqual(doi, {por_id[k]["doi"].lower() for k in citadas} - {""})
                 identificadores.update(doi)
+        self.assertEqual((len(chaves_globais), len(set(chaves_globais))), (37, 32))
         registro = linhas(AUDITORIA / "registro_doi.csv")
         self.assertEqual(identificadores, {r["doi"].lower() for r in registro})
         self.assertEqual(len(registro), len(identificadores))
@@ -118,6 +138,130 @@ class Consistencia(unittest.TestCase):
             for ano in anos:
                 valor = float(series[(indicador, "ANOS_INICIAIS", grupo, ano)][campo])
                 self.assertIn(f"{valor:.2f}".replace(".", ","), resultados)
+
+    def test_taxas_e_atribuicao_de_uf(self):
+        painel = linhas(ARTIGOS[0] / "aprovacao_ideb.csv")
+        taxas = {(int(r["ano"]), r["etapa"], r["uf"], r["serie"]): r for r in painel}
+        self.assertEqual(len(taxas), 2673)
+        self.assertEqual(len(painel), len(taxas))
+        for r in painel:
+            self.assertEqual(r["coincide"], str(r["ideb"] == r["rendimento"]))
+        self.assertEqual(Counter(r["ano"] for r in painel if r["coincide"] == "False"),
+                         {"2007": 42, "2009": 12})
+        dados = linhas(ARTIGOS[0] / "go_df.csv")
+        self.assertEqual({(int(r["ano"]), r["uf_ideb"]) for r in dados},
+                         {(ano, uf) for ano in (2007, 2009) for uf in ("GO", "DF")})
+        self.assertEqual(len(dados), 4)
+        tabela = (ARTIGOS[0] / "main.tex").read_text(encoding="utf8").split(
+            r"\label{tab:go-df}")[1].split(r"\bottomrule")[0]
+        for r in dados:
+            ano, uf, outra = int(r["ano"]), r["uf_ideb"], r["uf_rendimento"]
+            self.assertNotEqual(uf, outra)
+            valores = [r[k] for k in ("etapa", "ano6", "ano7", "ano8", "ano9")]
+            self.assertIn(" & ".join([str(ano), uf, outra, *valores]).replace(".", ","), tabela)
+            for serie, valor in zip(("etapa", "6", "7", "8", "9"), valores, strict=True):
+                self.assertEqual(taxas[ano, "AF", uf, serie]["ideb"], valor)
+                self.assertEqual(taxas[ano, "AF", outra, serie]["rendimento"], valor)
+            self.assertAlmostEqual(float(r["P"]), 4 / sum(100 / float(v) for v in valores[1:]), places=6)
+            produto = float(r["N"]) * float(r["P"])
+            self.assertAlmostEqual(float(r["produto"]), produto, places=6)
+            self.assertEqual(float(r["ideb"]), round(produto, 1))
+
+    def test_sensibilidade_2007(self):
+        dados = {(r["ano"], r["uf"]): r for r in linhas(ARTIGOS[0] / "concordancia_saeb_ideb.csv")
+                 if r["etapa"] == "AF" and r["disciplina"] == "MT"}
+        ufs = {u for ano, u in dados if ano == "2007"}
+        for campo, go, df, quedas in [("urbana_publicada", 26.28, -5.12, 3), ("ideb", 11.86, 9.30, 2)]:
+            delta = {u: float(dados["2023", u]["urbana_publicada"]) - float(dados["2007", u][campo])
+                     for u in ufs}
+            self.assertEqual(round(sum(delta.values()) / 27, 2), 11.68)
+            self.assertEqual(sum(v < 0 for v in delta.values()), quedas)
+            self.assertAlmostEqual(delta.pop("GO"), go)
+            self.assertAlmostEqual(delta.pop("DF"), df)
+            self.assertEqual(round(sum(delta.values()) / 25, 2), 11.77)
+            self.assertEqual(sum(v < 0 for v in delta.values()), 2)
+
+    def test_populacao_e_edicao(self):
+        painel = linhas(ARTIGOS[0] / "concordancia_saeb_ideb.csv")
+        chave = {(int(r["ano"]), r["uf"], r["etapa"], r["disciplina"]): r for r in painel}
+        self.assertEqual(len(chave), 972)
+        self.assertEqual(len(painel), 972)
+        for (ano, uf, etapa, disc), r in chave.items():
+            igual = r["urbana_publicada"] == r["ideb"]
+            self.assertEqual(r["coincide"], str(igual))
+            if ano == 2007 and uf in {"GO", "DF"} and etapa == "AF":
+                outro = "DF" if uf == "GO" else "GO"
+                self.assertFalse(igual)
+                self.assertEqual(r["urbana_publicada"], chave[ano, outro, etapa, disc]["ideb"])
+            else:
+                self.assertTrue(igual)
+        for anos, campo, n in [(range(2011, 2024), "total_historico", 1),
+                               (range(2011, 2024), "urbana_historica", 756),
+                               ([2007], "urbana_historica", 0), ([2009], "urbana_historica", 1)]:
+            self.assertEqual(sum(r[campo] == r["ideb"] for r in painel if int(r["ano"]) in anos), n)
+        for arquivo, coluna in [("mudancas_total_uf.csv", "total_historico"),
+                                ("mudancas_uf.csv", "urbana_publicada")]:
+            grupo = linhas(ARTIGOS[2] / arquivo)
+            self.assertEqual(len(grupo), 54)
+            for r in grupo:
+                etapa = "AF" if r["etapa"] == "ANOS_FINAIS" else "AI"
+                for disc in ("MT", "LP"):
+                    x, y = (float(chave[ano, r["UF"], etapa, disc][coluna]) for ano in (2019, 2023))
+                    self.assertAlmostEqual(y - x, float(r[disc]))
+            if coluna == "total_historico":
+                anteriores = {(r["etapa"], r["UF"]) for r in grupo if float(r["MT"]) < 0 < float(r["IDEB"])}
+                self.assertEqual(len(anteriores), 25)
+                dados = linhas(ARTIGOS[2] / "decomposicao_ideb.csv")
+                self.assertEqual(sum((r["etapa"], r["UF"]) in anteriores and
+                                     float(r["parcela_N"]) < 0 for r in dados), 23)
+
+    def test_decomposicao_ideb(self):
+        pasta = ARTIGOS[2]
+        dados = linhas(pasta / "decomposicao_ideb.csv")
+        pares = {(r["etapa"], r["UF"]): r for r in linhas(pasta / "mudancas_uf.csv")}
+        self.assertEqual(len(dados), 54)
+        self.assertEqual({(r["etapa"], r["UF"]) for r in dados}, set(pares))
+        casos, alternativos = [], []
+        for r in dados:
+            par = pares[r["etapa"], r["UF"]]
+            n0, n1, p0, p1, i0, i1 = [float(r[f"{campo}_{ano}"])
+                                      for campo in ("N", "P", "IDEB") for ano in (2019, 2023)]
+            self.assertEqual((round(n0*p0, 1), round(n1*p1, 1)), (i0, i1))
+            self.assertAlmostEqual(i1-i0, float(par["IDEB"]))
+            self.assertAlmostEqual(float(r["delta_MT_saeb"]), float(par["MT"]))
+            self.assertAlmostEqual(float(r["parcela_N"]), (n1-n0)*(p0+p1)/2)
+            self.assertAlmostEqual(float(r["parcela_P"]), (p1-p0)*(n0+n1)/2)
+            self.assertAlmostEqual(float(r["delta_produto"]), n1*p1-n0*p0)
+            selecionado = i1 > i0 and float(par["MT"]) < 0
+            self.assertEqual(r["alta_IDEB_queda_MT"], str(selecionado))
+            if selecionado:
+                casos.append(r)
+            if i1 > i0 and float(r["MT_planilha_2023"]) < float(r["MT_planilha_2019"]):
+                alternativos.append(r)
+        self.assertEqual((len(casos), len({r["UF"] for r in casos})), (29, 18))
+        self.assertEqual({(r["etapa"], r["UF"]) for r in casos if float(r["parcela_N"]) >= 0},
+                         {("ANOS_INICIAIS", uf) for uf in ("GO", "PB", "AP")}
+                         | {("ANOS_FINAIS", uf) for uf in ("AM", "PA")})
+        estritos = [r for r in casos if float(r["delta_MT_saeb"]) < -1]
+        self.assertEqual(len(estritos), 23)
+        self.assertTrue(all(float(r["parcela_N"]) < 0 for r in estritos))
+        self.assertTrue(all(r in alternativos for r in casos))
+        self.assertEqual(len(alternativos), 29)
+        self.assertEqual(sum(float(r["parcela_N"]) < 0 for r in alternativos), 24)
+        self.assertTrue(all(float(r["parcela_P"]) > 0 for r in alternativos))
+        es = next(r for r in casos if r["UF"] == "ES" and r["etapa"] == "ANOS_INICIAIS")
+        self.assertEqual(round(float(es["N_2023"]) * float(es["P_2019"]), 3), 5.891)
+        tabela = (pasta / "main.tex").read_text(encoding="utf-8").split(
+            r"\label{tab:componentes}")[1].split(r"\bottomrule")[0]
+        for nome in ("Anos Iniciais", "Anos Finais"):
+            grupo = [r for r in casos if r["etapa"] == nome.upper().replace(" ", "_")]
+            valores = [len(grupo), sum(float(r["parcela_N"]) < 0 for r in grupo),
+                       sum(float(r["parcela_P"]) > 0 for r in grupo)]
+            valores += [round(sum(float(r[k]) for r in grupo)/len(grupo), 3)
+                        for k in ("parcela_N", "parcela_P", "delta_produto")]
+            linha = next(s for s in tabela.splitlines() if s.startswith(nome + " &"))
+            self.assertEqual([float(x) for x in re.findall(r"[+-]?\d+(?:\.\d+)?",
+                                                           linha.replace("{,}", "."))], valores)
 
     def test_confronto_saeb(self):
         dados = linhas(ARTIGOS[0] / "comparacao_saeb.csv")
@@ -191,7 +335,7 @@ class Consistencia(unittest.TestCase):
         for r in pares:
             self.assertEqual(sum(int(r[k]) for k in ("queda", "igual", "alta")), 27)
         mudancas = linhas(pasta / "mudancas_uf.csv")
-        for etapa, divergentes, sensibilidade in (("ANOS_INICIAIS", 10, 9), ("ANOS_FINAIS", 15, 13)):
+        for etapa, divergentes, sensibilidade in (("ANOS_INICIAIS", 13, 9), ("ANOS_FINAIS", 16, 14)):
             grupo = [r for r in mudancas if r["etapa"] == etapa]
             self.assertEqual(len({r["UF"] for r in grupo}), 27)
             altas = [float(r["MT"]) for r in grupo if float(r["IDEB"]) > 0]

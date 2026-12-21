@@ -28,8 +28,8 @@ def digest(arquivo):
         return hashlib.file_digest(entrada, "sha256").hexdigest()
 
 
-def executar(repo, dados, destino):
-    manifesto = json.loads((dados / "gold/publicacao.json").read_text(encoding="utf-8"))
+def executar(repo, dados, destino, gold=None):
+    manifesto = json.loads(((gold or dados / "gold") / "publicacao.json").read_text(encoding="utf-8"))
     for nome, esperado in manifesto["insumos"].items():
         if nome.startswith("saeb/"):
             copia = destino / "data/raw" / nome
@@ -141,6 +141,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, required=True, help="Checkout do pipeline")
     parser.add_argument("--dados", type=Path, required=True, help="Pasta data com raw e gold")
+    parser.add_argument("--gold", type=Path, help="Gold histórica com o manifesto original")
     args = parser.parse_args()
     repo, dados = args.repo.resolve(), args.dados.resolve()
     with tempfile.TemporaryDirectory() as raiz:
@@ -156,8 +157,8 @@ def main():
         from src.silver.saeb import comparar_saeb_2023_oficial_bronze as modelo
         from src.silver.saeb import validar_silver_saeb as validador
 
-        um = executar(codigo, dados, pasta / "A")
-        dois = executar(codigo, dados, pasta / "B")
+        um = executar(codigo, dados, pasta / "A", args.gold)
+        dois = executar(codigo, dados, pasta / "B", args.gold)
         if um.keys() != dois.keys() or len(um) != 11:
             raise ValueError("Inventário inesperado.")
         hashes = pd.DataFrame([(k, um[k], dois[k]) for k in um], columns=["arquivo", "A", "B"])

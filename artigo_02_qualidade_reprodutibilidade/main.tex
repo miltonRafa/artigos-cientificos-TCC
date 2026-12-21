@@ -9,7 +9,7 @@
 \usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{microtype}
-\usepackage[section]{placeins}
+\usepackage{float} % Manter figuras e tabelas entre os parágrafos que as contextualizam.
 \renewcommand{\arraystretch}{1.13}
 \setlength{\belowcaptionskip}{5pt}
 \usepackage{tabularx}
@@ -183,7 +183,10 @@ A camada Raw guarda os insumos, a Bronze conserva sua representação
 tabular, a Silver harmoniza as edições e a Gold disponibiliza tabelas
 analíticas. Para o teste de repetibilidade criamos dois diretórios
 temporários vazios. Em cada um copiamos os insumos do SAEB após identificar
-os arquivos no manifesto da publicação local \texttt{90d5f19b}. Verificamos
+os arquivos no manifesto da publicação local \texttt{90d5f19b}. Essa
+versão usa o total de localizações e as planilhas recalculadas de
+2007 e 2009. Conservamos essa base em todos os ensaios controlados
+para isolar o efeito de cada alteração. Verificamos
 seus hashes SHA-256 antes de processá-los. O código das etapas e o arquivo
 de dependências foram comparados com a revisão de referência.
 
@@ -267,40 +270,44 @@ entre camadas impediria a substituição dos arquivos publicados.
 
 \section{Controles avaliados}
 
-\begin{table}[htbp]
-\centering
+\begin{table}[H]
+\setstretch{1}\centering\small
 \caption{Mapa de controles e propriedades avaliadas.}
 \label{tab:controles}
 \begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
 Camada & Controle documentado & Propriedade e limite \\
 \midrule
-Raw & SHA-256 dos arquivos em manifesto & Identidade com a referência versionada; depende da confiança na origem do manifesto. \\
-Bronze & Cabeçalhos, valores, dimensões e metadados comparados com a fonte & Fidelidade de ingestão nos arquivos e campos inspecionados; não valida a semântica do indicador por si só. \\
-Silver & Domínio, cobertura, categorias, grão e localização da célula de origem & Conformidade com o recorte e as regras implementadas; não abrange registros excluídos. \\
-Gold & Projeção Silver--Gold, unicidade, chaves e integridade referencial & Estrutura analítica e coerência interna das tabelas publicadas. \\
-Software & Testes automatizados com cenários controlados & Comportamentos codificados e regressões cobertos; não substitui validação dos dados reais. \\
-Execução & Comparação de caminhos e hashes de Parquet entre execuções & Repetibilidade binária no ambiente e execuções examinados; não prova equivalência entre plataformas. \\
+Raw & SHA-256 de cada arquivo & Identidade com a versão do manifesto, cuja origem precisa ser confiável. \\
+Bronze & Cabeçalhos, valores, dimensões e metadados & Fidelidade à fonte nos campos inspecionados. A interpretação exige examinar o indicador. \\
+Silver & Domínio, cobertura, chave e célula de origem & Conformidade com as regras do recorte. Registros excluídos ficam fora do teste. \\
+Gold & Projeção, unicidade e integridade referencial & Coerência da tabela publicada com a Silver e as dimensões. \\
+Software & Testes automatizados & Regressões nos cenários codificados. Dados reais exigem validação própria. \\
+Execução & Caminhos e hashes de Parquet & Repetibilidade binária no ambiente examinado, sem garantia entre plataformas. \\
 \bottomrule
 \end{tabularx}
 \legend{Fonte: elaboração própria a partir dos validadores e relatórios de execução do pipeline no commit \texttt{87dfd0b}.}
 \end{table}
 
-A Tabela~\ref{tab:controles} organiza as verificações por objeto. Nos
-ensaios sobre a Silver, duas funções da revisão analisada foram chamadas
-em sequência. A primeira, \texttt{validar\_estrutura}, verifica o número
-de linhas, os domínios, a cobertura, a unicidade da chave e a presença
-de proficiências no intervalo fechado de 0 a 500. O intervalo é uma
-regra de plausibilidade implementada pelo projeto.
+Na revisão inicial (Tabela~\ref{tab:controles}), a Silver verifica
+contagem, domínios, cobertura, unicidade e proficiências de 0 a 500.
+Uma junção externa exige um único par por ano, UF, etapa, rede e
+disciplina. Comparam-se a nota e oito campos de origem (rede, localização,
+capital, arquivo, aba, linha, coluna e granularidade). A tolerância
+relativa é zero e a absoluta é o espaçamento numérico do valor de referência.
 
-Somente se essa verificação passar, \texttt{validar\_contra\_bronze}
-combina as observações com a referência. A junção externa exige uma
-correspondência um a um por ano, UF, etapa, rede e disciplina. Além da
-proficiência, compara rede, localização e capital originais, arquivo,
-aba, linha, coluna e granularidade. Para a proficiência, a tolerância
-relativa é zero e a tolerância absoluta corresponde ao espaçamento
-numérico do valor de referência em ponto flutuante. Assim, a decisão
-não depende de arredondar os valores para exibição em um painel.
+Na Figura~\ref{fig:rastreabilidade}, as setas tracejadas mostram as novas
+leituras diretas da fonte. No exemplo do Acre, o confronto entre camadas
+aceitaria a mesma proficiência incorreta nas duas tabelas.
+
+\begin{figure}[H]
+\setstretch{1}\centering
+\caption{Rastreabilidade e validação dos resultados estaduais do SAEB.}
+\label{fig:rastreabilidade}
+\includegraphics[width=\linewidth]{fig_fluxograma_saeb.pdf}
+\legend{Fonte: elaboração própria com base nos validadores do SAEB da revisão
+\texttt{aa35517} e no ensaio de bloqueio descrito na seção~\ref{sec:bloqueio}.}
+\end{figure}
 
 \section{Resultados}
 
@@ -334,8 +341,8 @@ confronto com a Bronze. Assim, um zero na coluna de confronto para uma
 linha inteiramente rejeitada na estrutura indica que essa etapa não
 chegou a ser executada.
 
-\begin{table}[htbp]
-\centering\small
+\begin{table}[H]
+\setstretch{1}\centering\small
 \caption{Primeiro resultado decisivo das verificações da Silver do SAEB.}
 \label{tab:ensaios}
 \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
@@ -402,6 +409,7 @@ na tabela processada confundiria essas duas situações.
 
 \newpage
 \subsection{Detecção de erros compartilhados e bloqueio da publicação}
+\label{sec:bloqueio}
 
 A Tabela~\ref{tab:direto} compara as decisões sobre cada conjunto de
 cópias. Os 36 acréscimos simultâneos que motivaram a extensão foram
@@ -409,8 +417,8 @@ detectados. Na troca de siglas, a lista de chaves continua completa,
 pois uma UF assume a posição da outra nas duas tabelas. A leitura
 do nome ou da sigla no arquivo original desfaz essa associação indevida.
 
-\begin{table}[htbp]
-\centering\small
+\begin{table}[H]
+\setstretch{1}\centering\small
 \caption{Rejeições nas mesmas cópias antes e depois do confronto direto com a Raw.}
 \label{tab:direto}
 \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
@@ -453,6 +461,29 @@ Os seis novos testes elevaram a suíte de 181 para 187 testes aprovados.
 Essa contagem descreve a versão ampliada e exclui os cenários experimentais.
 
 \section{Discussão}
+
+\subsection{Uma célula correta pode representar a população errada?}
+
+A resposta depende da finalidade do dado. Na publicação dos ensaios, a
+célula I20 da aba \texttt{MEDIA\_ESTADOS} informa 223,80 para o Acre.
+Na edição de 2007 do portal de resultados, a linha urbana da aba
+Estados informa 224,32 em I13. Ambos os valores podem passar por uma
+conferência exata contra os respectivos originais. A diferença entre
+essas publicações é distinta do acréscimo deliberado de um ponto no
+ensaio. Confundir os dois casos faria uma revisão de fonte parecer
+uma falha de processamento.
+
+Para confrontar proficiências com o IDEB estadual, a nota do Inep
+delimita as escolas públicas urbanas nas duas etapas do Ensino
+Fundamental \cite[p.~2--3]{inepnotaideb2023}. Assim, a conferência
+precisa registrar também a localização e a versão da fonte. Na
+revisão \href{https://github.com/miltonRafa/PipelineDadosEducacionais/commit/6b7d05ad06860c1d6e15eaa46f09f5a57e8c063b}{\texttt{6b7d05a}}, posterior aos ensaios,
+o validador verifica a linha urbana
+do SAEB e conserva a identificação de origem. O cotejo com o IDEB
+serve para investigar a compatibilidade entre publicações. Uma
+divergência entre elas não autoriza substituir a célula do SAEB.
+
+\subsection{Alcance dos controles de transformação}
 
 A comparação com uma referência acrescentou poder de detecção para as
 108 alterações da Silver que passaram pela verificação estrutural.
@@ -546,7 +577,6 @@ Código e documentação: \href{https://github.com/miltonRafa/PipelineDadosEduca
 Commit científico analisado: \href{https://github.com/miltonRafa/PipelineDadosEducacionais/commit/87dfd0bd7fc33de6751ae29f0f2d8b0a29726c40}{\texttt{87dfd0b}}. Release do aplicativo: \href{https://github.com/miltonRafa/PipelineDadosEducacionais/releases/tag/v1.2.5}{v1.2.5} (tag no commit 76fe0ff, anterior ao commit analisado). DOI: [PENDENTE].
 Versão do TCC citada: PDF fixado no commit \href{https://github.com/miltonRafa/PipelineDadosEducacionais/blob/b1a9293a03524440810cf7f0a17f72c9a8ccd3cd/output/pdf/Template_TCC_UEMG_pos_banca_final.pdf}{\texttt{b1a9293}}, última revisão do arquivo. Referência institucional do TCC: [PENDENTE].
 
-\newpage
 \bibliographystyle{abntex2-alf}
 \begin{singlespace}
 \small

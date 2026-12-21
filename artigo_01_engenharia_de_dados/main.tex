@@ -11,7 +11,7 @@
 \usetikzlibrary{arrows.meta}
 \usepackage{amsmath}
 \usepackage{microtype}
-\usepackage[section]{placeins}
+\usepackage{float}
 \renewcommand{\arraystretch}{1.13}
 \setlength{\belowcaptionskip}{5pt}
 \usepackage{tabularx}
@@ -40,13 +40,17 @@ para quatro indicadores da rede pública das 27 unidades federativas, de
 2007 a 2023. Identificamos as mudanças de posição e de categoria em
 rendimento e distorção idade-série e comparamos o uso de nomes técnicos e
 de posições na leitura do IDEB e do SAEB. A transformação produziu 5.130
-observações históricas. Para o SAEB 2023, confrontamos as proficiências
-oficiais com médias de escolas ponderadas pelo número de presentes. Das
-108 reconstruções, 104 ficaram acima do valor publicado. A diferença
-absoluta média foi de 1,39 ponto. O caso mostra como a escolha da fonte
-de agregação afeta o valor publicado mesmo depois de resolvidas as
-diferenças de formato. A arquitetura mantém os agregados oficiais nas
-tabelas analíticas e conserva a informação de origem na etapa de tratamento.
+observações históricas. Para identificar qual agregado oficial do SAEB
+corresponde às proficiências divulgadas com o IDEB, comparamos nove
+edições por UF, etapa e disciplina. De 2011 a 2023, a correspondência
+a duas casas decimais passou de uma em 756 com todas as localizações
+para 756 com as escolas públicas urbanas. Em 2007 e 2009, o resultado
+também dependeu da versão da planilha. Com os arquivos do portal de
+resultados, a série urbana coincidiu em 968 das 972 comparações.
+Os quatro casos restantes envolvem Goiás e Distrito Federal em 2007.
+As taxas de aprovação dessas UFs aparecem em ordem inversa também em 2009.
+O estudo mostra como documentar a população e a versão da fonte junto
+com a chave da observação.
 \end{abstract}
 
 \noindent\textbf{Palavras-chave}: engenharia de dados; integração de dados
@@ -64,13 +68,16 @@ for four public education indicators covering Brazil's 27 federative units
 from 2007 to 2023. We traced changes in column positions and categories
 for school outcomes and age-grade distortion and examined how technical
 names and positions identify IDEB and SAEB measures. The historical
-tables contain 5,130 records. For the 2023 SAEB assessment, we compared
-official state scores with school means weighted by the number of students
-present. Of 108 reconstructed scores, 104 exceeded the official value.
-The mean absolute difference was 1.39 points. Resolving changes in file
-format still leaves a consequential decision about the source of the
-aggregate. The pipeline retains official aggregates for analysis and
-records their origin during transformation.
+tables contain 5,130 records. We compared official SAEB scores with
+the scores reported alongside IDEB by state, school stage and subject.
+From 2011 to 2023, one of 756 comparisons matched to two decimal places
+when all locations were included. All 756 matched for urban public
+schools. For 2007 and 2009, agreement also depended on the release.
+Using the SAEB results portal for those years yielded 968 matches
+across 972 comparisons. The four exceptions concern Goiás and the
+Federal District in 2007. Their grade promotion rates also appear in
+reverse order in 2009. These findings show why data integration
+requires recording both the target population and the source version.
 \end{abstract}
 \noindent\textbf{Keywords}: data engineering; public data integration;
 historical harmonization; dimensional modeling; educational indicators.
@@ -97,6 +104,9 @@ de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep). O recorte reúne
 o Índice de Desenvolvimento da Educação Básica (IDEB), o SAEB, as taxas de
 rendimento e a Taxa de Distorção Idade-Série (TDI), de 2007 a 2023.
 A Prova Nacional Docente (PND) de 2025 entra apenas no inventário técnico.
+A questão central é qual linha e qual versão do SAEB permitem comparar
+a proficiência estadual com a que acompanha o IDEB. Uma junção por UF e
+ano pode ser tecnicamente correta e ainda reunir populações diferentes.
 
 Há antecedentes diretamente relacionados à integração de dados educacionais
 brasileiros. Wanderley et al. descrevem uma solução de inteligência de negócios (BI) com extração, transformação e carga (ETL) e painéis
@@ -161,9 +171,29 @@ campo, os filtros de população, a chave da observação e o local em que a
 origem fica registrada. Agrupamos edições consecutivas quando as regras
 apresentadas eram iguais. Em seguida calculamos quantas linhas deveriam
 resultar do produto das dimensões e confrontamos esse total com os
-arquivos gerados. O teste de agregação foi restrito ao SAEB de 2023, para
-o qual o acervo contém simultaneamente o arquivo escolar e a planilha
-estadual. Essa escolha permite comparar as duas rotas na mesma edição.
+arquivos gerados. Para cada UF, combinamos nove edições, duas etapas e
+duas disciplinas. Pareamos as 972 chaves com as proficiências da rede
+pública nas abas de UFs e regiões do IDEB. Comparamos pontos na escala do
+SAEB, arredondados a duas casas, antes da padronização usada no índice.
+Cada chave contou uma vez, sem ponderação por matrícula.
+
+De 2011 a 2023, variamos apenas a localização na mesma fonte, mantendo
+a rede e o conjunto de capital e interior. Em 2007 e 2009, fixamos a
+localização urbana e variamos a publicação do SAEB. A seleção incidiu
+sobre a planilha inteira de cada edição, sem procurar o valor mais
+próximo para cada UF. Como análise complementar, em 2023 avaliamos
+a substituição do agregado estadual pela média das escolas no recorte
+com todas as localizações.
+
+Ao detectar a inversão de dois pares de proficiências, investigamos
+se a divergência também atingia o rendimento. Cruzamos as taxas de
+aprovação da rede pública por UF nas planilhas anuais de rendimento
+e nas abas do Ensino Fundamental do IDEB. Mantivemos todas as
+localizações no arquivo de rendimento. A cada edição, comparamos
+a taxa da etapa e as taxas de seus anos escolares, a uma casa decimal.
+São seis valores nos Anos Iniciais e cinco nos Finais. Procuramos, entre
+as 27 UFs, correspondências exatas para o conjunto de taxas de cada etapa.
+Essa verificação exploratória não pressupõe independência entre as taxas.
 
 As regras de seleção e harmonização foram confrontadas com a documentação por
 indicador e com os scripts correspondentes. A contagem de etapas foi
@@ -178,8 +208,9 @@ passaram. Na auditoria do SAEB 2023, o script leu o agregado estadual da planilh
 
 \subsection{Ingestão e separação em camadas}
 
-A aquisição é organizada por manifesto, com caminhos locais estáveis, URLs
-oficiais e hashes SHA-256. A checagem estrita compara os arquivos com os hashes
+A camada Raw reúne os arquivos originais do Inep. Um manifesto registra
+o caminho de cada arquivo, o endereço de origem e o hash SHA-256, um
+identificador calculado a partir do conteúdo. A checagem estrita compara os arquivos com os hashes
 esperados antes do processamento. Na Bronze, scripts próprios para cada fonte
 fazem a leitura de XLS, XLSX, XLSB, CSV e TXT. Os nomes técnicos neutros
 atribuídos a colunas posicionais preservam a estrutura física sem presumir o
@@ -188,14 +219,20 @@ significado de uma posição.
 Na Silver, regras de cada edição associam campos físicos a conceitos,
 normalizam as categorias de rede e localização, tratam marcadores de ausência
 documentados e convertem tabelas amplas em observações longas quando isso
-corresponde ao grão analítico. A linhagem preserva, conforme a fonte, arquivo,
+corresponde ao grão analítico. Por exemplo, as médias de duas disciplinas
+em colunas distintas passam a ocupar duas linhas, cada uma identificada
+pela disciplina correspondente. A linhagem preserva, conforme a fonte, arquivo,
 aba, linha, coluna, granularidade e categoria original. Na Gold, as saídas são
 organizadas em cinco fatos e cinco dimensões; a PND inclui dimensões próprias
 de área e município. Essas características de arquitetura e controle são
 descritas no TCC \cite[p.~53--54, 106--107]{garcia2026tcc}.
 
-\begin{figure}[htbp]
-\centering
+A Figura~\ref{fig:fluxo} acompanha as duas fontes de 2023. A planilha
+estadual fornece o valor publicado. O arquivo de escolas permite uma
+verificação separada, descrita na seção~\ref{sec:agregacao}.
+
+\begin{figure}[H]
+\setstretch{1}\centering
 \caption{Caminhos do resultado estadual e dos dados escolares do SAEB 2023.}
 \label{fig:fluxo}
 \begin{tikzpicture}[font=\sffamily\footnotesize,
@@ -229,8 +266,8 @@ mas mudou a categoria usada para reconhecer a rede pública. Um ajuste global
 para todas as planilhas de 2015 corrigiria uma fonte à custa da outra.
 O TCC documenta os deslocamentos do rendimento \cite[p.~86]{garcia2026tcc}.
 
-\begin{table}[htbp]
-\centering\small
+\begin{table}[H]
+\setstretch{1}\centering\small
 \caption{Colunas físicas da UF, da aprovação e da TDI por edição.}
 \label{tab:posicao}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrl@{}}
@@ -271,44 +308,41 @@ das nove edições e confirmou a origem de cada valor.
 
 \subsection{Como localizar uma observação}
 
-Considere a proficiência de Matemática dos Anos Iniciais em Minas Gerais
-em 2023. Na tabela de fatos, a combinação de ano, UF, rede, etapa e
-disciplina localiza o valor 224,05. A mesma chave na Silver permite chegar
-à linha de origem 734 e à coluna \texttt{col\_011} da aba Estados. Nessa
-linha, a dependência administrativa abrange as redes federal, estadual e
-municipal, e os campos de localização e capital indicam o total. Os filtros
-são necessários porque a aba também apresenta recortes parciais da UF.
+Para Matemática nos Anos Iniciais de Minas Gerais em 2023, a aba
+Estados do SAEB contém 224,05 na célula K734 e 224,45 em K737. As duas
+linhas reúnem as redes federal, estadual e municipal da capital e do
+interior. A primeira inclui todas as localizações. A segunda restringe
+a população às escolas urbanas e coincide com o valor da planilha do
+IDEB. Na série revisada, a chave da tabela de fatos leva à segunda
+linha por meio da Silver, que registra a coluna \texttt{col\_011} e
+a posição 737 na origem.
 
-Em 2011, o mesmo recorte de etapa e disciplina para Minas Gerais conduz à
-linha 2.729 do arquivo CSV, à coluna 11 e ao valor 225,70. A igualdade das
-posições é circunstancial. Naquele arquivo, o código 5 identifica a rede
-pública e os códigos 0 selecionam todas as localizações e categorias de
-capital. Assim, uma consulta que recupere apenas o número da coluna perde
-a regra que selecionou a linha.
+Em 2011, a mesma consulta conduz ao valor 226,36 na linha 2.738,
+coluna 11, do arquivo CSV. O código 5 identifica a rede pública,
+1 seleciona escolas urbanas e 0 mantém capital e interior. Uma regra
+que guardasse apenas a coluna 11 perderia a informação que distingue
+as populações.
 
 \subsection{Grão e modelo dimensional}
 
-O modelo documentado define uma observação de Rendimento por ano, UF, etapa e
-indicador; uma observação de TDI por ano, UF e etapa; uma observação de IDEB
-por ano, UF e etapa; uma observação de SAEB por ano, UF, etapa e disciplina; e
-uma linha por registro selecionado na tabela de fatos da PND. A última granularidade não
-equivale a uma pessoa única. As dimensões compartilhadas incluem tempo, UF e
-etapa; área e município qualificam a PND. As médias exibidas pelo painel são
-não ponderadas salvo quando explicitamente documentadas. O grão, o conjunto de
-fatos e as dimensões estão documentados no TCC \cite[p.~59--60]{garcia2026tcc}.
+Na rede pública, o ano, a UF e a etapa identificam uma linha
+de TDI ou de IDEB. Em Rendimento, a situação escolar completa a chave.
+No SAEB, essa função cabe à disciplina. As dimensões de tempo, UF e
+etapa permitem filtrar as tabelas em conjunto. A PND tem dimensões de
+área e município e uma linha por registro, sem garantir pessoas distintas.
+As médias do painel têm pesos iguais, salvo indicação em contrário
+\cite[p.~59--60]{garcia2026tcc}.
 
 \section{Resultados}
 
 \subsection{Cobertura das séries e risco de duplicação}
 
 A execução \texttt{0ceb844d} gerou 48 arquivos Parquet na Bronze, cinco
-na Silver e dez na Gold. A Tabela~\ref{tab:inventario} decompõe o total
-histórico da Gold. Cada edição contribui com 54 combinações de UF e etapa.
-A quantidade de medidas dentro de cada combinação explica a diferença
-entre as tabelas de fatos.
+na Silver e dez na Gold. Cada edição reúne 54 combinações de UF e etapa,
+com uma a três medidas por combinação (Tabela~\ref{tab:inventario}).
 
-\begin{table}[htbp]
-\centering\small
+\begin{table}[H]
+\setstretch{1}\centering\small
 \caption{Formação das 5.130 observações históricas da rede pública.}
 \label{tab:inventario}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrlr@{}}
@@ -325,17 +359,137 @@ SAEB & 9 & 54 & Duas disciplinas & 972\\
 anterior, ver \cite[p.~59--60]{garcia2026tcc}. Excluem-se as 759.140 linhas da PND 2025.}
 \end{table}
 
-A granularidade condiciona também a análise conjunta das séries. Em uma
-edição bienal, uma UF e uma etapa correspondem a três linhas de rendimento
-e duas de proficiência. Uma junção apenas por ano, UF, rede e etapa
-produziria seis pares. Cada proficiência apareceria três vezes, e cada
-taxa, duas. Embora algumas médias possam permanecer invariantes sob
-repetição uniforme, as contagens deixam de representar observações de
-origem. Uma alternativa é selecionar previamente a situação escolar e a
-disciplina que interessam à pergunta de pesquisa e testar a unicidade das
-duas tabelas antes da junção.
+Uma junção associa as linhas de duas tabelas que compartilham uma chave.
+Em uma edição bienal, há três taxas de rendimento e duas proficiências
+por UF, rede e etapa. Se usarmos apenas esses campos e o ano, cada taxa
+será associada às duas proficiências. A repetição uniforme pode preservar
+a média, mas a contagem de linhas passa a representar pares de medidas.
 
-\subsection{Consequências da escolha da fonte de agregação}
+A Figura~\ref{fig:juncao} compara essa operação com a seleção prévia
+da taxa de aprovação e da proficiência em Matemática. Para ilustrá-la,
+consultamos a publicação urbana \texttt{774b3e16}. Após os filtros,
+a chave identifica uma única linha em cada tabela.
+
+\input{fluxo_juncao}
+
+No exemplo de Minas Gerais, a taxa de aprovação de 98,7\% se refere
+à etapa escolar e a média de 224,45 pontos às escolas urbanas do 5º ano. O par
+descreve o mesmo território e período. Os dados agregados não permitem
+identificar quais estudantes aprovados fizeram a avaliação.
+
+\subsection{Por que selecionar escolas urbanas?}
+
+O que define a escolha é a população de referência do indicador.
+A nota informativa do IDEB de 2023 inclui as escolas públicas urbanas
+nas proficiências por UF dos Anos Iniciais e Finais. Para o Brasil nos
+Anos Iniciais, a mesma nota inclui também as rurais
+\cite[p.~2--3]{inepnotaideb2023}. Portanto, a regra depende da escala
+territorial e da etapa. Escola urbana pode estar no interior, e a
+localização da escola não informa o domicílio dos estudantes.
+
+O Inep justifica a continuidade da metodologia do IDEB pela necessidade
+de comparar edições. O documento não esclarece em separado a decisão
+original de restringir esse agregado às escolas urbanas. Neste estudo,
+adotar o recorte documentado evita comparar uma média que inclui escolas
+rurais com outra que as exclui. Para descrever a rede pública inteira,
+o total de localizações continua pertinente. A Tabela~\ref{tab:versoes}
+mostra o efeito de variar primeiro a população e depois a publicação.
+
+\begin{table}[H]
+\centering
+\caption{Proficiências do SAEB que coincidem com as da planilha do IDEB.}
+\label{tab:versoes}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrr@{}}
+\toprule
+Edição & Fonte do SAEB & Localização & Coincidências & Comparações\\
+\midrule
+2011--2023 & Mesmos arquivos & Total & 1 & 756\\
+2011--2023 & Mesmos arquivos & Urbana & 756 & 756\\
+\midrule
+2007 & Pacote recalculado & Urbana & 0 & 108\\
+2007 & Portal de resultados & Urbana & 104 & 108\\
+2009 & Pacote recalculado & Urbana & 1 & 108\\
+2009 & Portal de resultados & Urbana & 108 & 108\\
+\bottomrule
+\end{tabular*}
+\legend{Fonte: elaboração própria, \texttt{concordancia\_saeb\_ideb.csv}.
+Cada edição reúne 27 UFs, duas etapas e duas disciplinas. As linhas
+alternativas comparam as mesmas chaves a duas casas decimais.}
+\end{table}
+
+\subsection{Por que a mudança de localização não bastou em 2007 e 2009?}
+
+Os relatórios de amostragem descrevem o recálculo retrospectivo com
+os registros recuperados e procedimentos aproximados aos de 2021.
+O próprio Inep ressalva que os resultados podem diferir dos divulgados
+anteriormente \cite[p.~4]{ineprecalculo07,ineprecalculo09}. São versões
+oficiais com finalidades distintas. Para cotejar a série com o IDEB,
+adotamos a aba Estados das planilhas do portal de resultados de
+\href{https://download.inep.gov.br/educacao_basica/saeb/2007/resultado/resultados_saeb_2007_brasil_estados_municipios.xlsx}{2007}
+e \href{https://download.inep.gov.br/educacao_basica/saeb/2009/resultado/resultados_saeb_2009_brasil__regioes_estados_municipios.xlsx}{2009}.
+Essa escolha elevou a concordância de 757 para 968 das 972 observações.
+De 2009 a 2023, as 864 observações coincidiram.
+
+Em 2007, nos Anos Finais, o SAEB atribui a Goiás 225,86 em Português
+e 237,78 em Matemática (I157 e J157). O Distrito Federal tem 238,00 e
+252,20 (I163 e J163). A planilha do IDEB apresenta os mesmos pares em
+ordem inversa nas linhas 132 e 136. Uma verificação da média das UFs
+não revelaria a permuta. Os arquivos não indicam em qual publicação
+ela surgiu. Preservamos os registros do SAEB e assinalamos as quatro
+exceções para análises de trajetória estadual.
+
+\subsection{A inversão também aparece nas taxas de aprovação?}
+
+Dos 2.673 valores comparados, 42 diferiram em 2007 e 12 em 2009.
+As 2.079 comparações de 2011 a 2023 coincidiram. A Tabela~\ref{tab:go-df}
+detalha o caso dos Anos Finais. Nas duas edições iniciais, o conjunto
+de cinco taxas associado a Goiás na planilha do IDEB correspondeu
+exclusivamente ao Distrito Federal na planilha de rendimento e vice-versa.
+
+\begin{table}[H]
+\centering
+\caption{Aprovação nos Anos Finais da rede pública de Goiás e do Distrito Federal, em porcentagem.}
+\label{tab:go-df}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrrrr@{}}
+\toprule
+Ano & UF no IDEB & UF em Rendimento & Etapa & 6º & 7º & 8º & 9º\\
+\midrule
+2007 & GO & DF & 72,6 & 67,5 & 73,5 & 77,2 & 74,9\\
+2007 & DF & GO & 79,7 & 79,4 & 79,6 & 80,0 & 79,6\\
+2009 & GO & DF & 80,4 & 76,1 & 80,4 & 84,6 & 82,5\\
+2009 & DF & GO & 80,3 & 79,9 & 79,5 & 81,1 & 80,9\\
+\bottomrule
+\end{tabular*}
+\legend{Fonte: elaboração própria com as planilhas do Inep. Cada linha
+mostra as duas siglas sob as quais se encontra o mesmo conjunto de taxas.
+A coluna Etapa contém a aprovação agregada, distinta do componente de
+rendimento do IDEB. Arquivos \texttt{aprovacao\_ideb.csv} e \texttt{go\_df.csv}.}
+\end{table}
+
+Em 2009, a aprovação da etapa difere apenas 0,1 ponto percentual
+entre as UFs. No 6º ano, porém, a diferença chega a 3,8 pontos.
+Examinar todas as séries permite reconhecer o mesmo conjunto de valores
+mesmo quando os totais da etapa são próximos. Essas quatro linhas
+respondem por 20 das 54 diferenças. Não determinamos a causa das outras 34.
+
+O padrão já consta na planilha do IDEB de
+\href{https://download.inep.gov.br/ideb/resultados/divulgacao_regioes_ufs_ideb_2023.zip}{2023}
+e persiste na de
+\href{https://download.inep.gov.br/ideb/resultados/divulgacao_regioes_ufs_ideb_2025.zip}{2025}.
+Os dez campos examinados em cada linha, incluindo as taxas, as duas
+proficiências, os componentes do índice e o IDEB, coincidem entre versões.
+Em 2007, os produtos dos componentes de Goiás e do Distrito Federal
+foram 3,535 e 3,500, respectivamente. Ambos resultam em 3,5 na divulgação.
+Em 2009, os índices foram 3,7 e 3,9. Nesse ano as proficiências coincidem
+com as do SAEB para a própria UF, embora as taxas correspondam à outra.
+Uma troca integral das linhas de 2009 prejudicaria as correspondências
+já verificadas. A comparação não estabelece em qual etapa de produção
+dos arquivos surgiu a divergência.
+
+\subsection{Por que a média das escolas não substitui a média estadual?}
+\label{sec:agregacao}
 
 A Figura~\ref{fig:fluxo} distingue a publicação estadual da reconstrução
 escolar. Na aba Estados, selecionamos a rede pública e os totais de
@@ -362,8 +516,8 @@ registrado no TCC \cite[p.~61]{garcia2026tcc}. A diferença absoluta média
 foi 1,39 ponto. A distribuição por etapa e disciplina permite examinar a
 direção e a extensão das discrepâncias.
 
-\begin{figure}[htbp]
-\centering
+\begin{figure}[H]
+\setstretch{1}\centering
 \caption{Diferença entre a reconstrução escolar e o agregado oficial do SAEB em 2023.}
 \label{fig:dif}
 \includegraphics[width=.98\linewidth]{fig_diferencas.pdf}
@@ -372,20 +526,25 @@ representa uma UF. O deslocamento vertical separa pontos próximos. As siglas id
 a maior diferença positiva de cada série.}
 \end{figure}
 
-\FloatBarrier
 Em cada uma das quatro linhas da Figura~\ref{fig:dif}, a reconstrução
 superou a publicação em 26 UFs. Alagoas apresentou as quatro diferenças
 negativas. As diferenças absolutas médias em Língua Portuguesa e Matemática
 foram, respectivamente, 0,94 e 1,01 ponto nos Anos Iniciais e 1,82 e 1,79
-nos Finais. A maior distância ocorreu no Rio Grande do Sul em Matemática
+nos Finais.
+
+A maior distância ocorreu no Rio Grande do Sul em Matemática
 dos Anos Finais, com 261,33 pontos reconstruídos e 255,18 oficiais.
-A predominância de um sinal orienta a investigação das regras de agregação,
-mas os dados disponíveis não permitem atribuí-la a um componente específico.
+O Inep calcula os agregados com resultados individuais dos alunos
+\cite[item~8.9]{ineppopsaeb23}. Ponderar as médias escolares disponíveis
+pelos presentes pressupõe cobertura e pesos equivalentes aos do cálculo
+individual. Os totais de presentes, por si sós, não asseguram essas
+condições. O contraste não permite quantificar separadamente o efeito
+da cobertura, da ponderação e do arredondamento nem concluir que a
+estatística oficial esteja errada.
 
 \section{Discussão}
 
-A
-preservação de identificadores de origem na Silver permite inspecionar
+A preservação de identificadores de origem na Silver permite inspecionar
 transformações sem projetar todos os metadados de auditoria na camada de
 consumo. No caso de Minas Gerais, a coluna e a linha ajudam a localizar
 o valor publicado. A lista de escolas e os pesos respondem a outra
@@ -427,18 +586,24 @@ a correção semântica de todas as fontes oficiais. A inspeção de código abr
 Nos quatro conjuntos históricos, a integração dependeu de vincular
 cada campo à edição, ao estrato da população e à chave analítica. O
 deslocamento das colunas de aprovação poderia trocar etapas sem produzir
-um valor inválido. Já no SAEB 2023, mesmo após a identificação dos campos
-e a seleção de escolas públicas, 104 das 108 reconstruções excederam a
-proficiência oficial. A decisão foi conservar o resultado estadual como
-fonte da série e usar o arquivo escolar para examinar a divergência.
-Uma extensão do estudo exigiria confrontar as regras de elegibilidade
-e de ponderação com documentação específica de cada edição.
+um valor inválido. No SAEB, duas linhas válidas para a mesma UF podiam
+descrever populações diferentes. Com o recorte urbano e as planilhas
+do portal nas primeiras edições, 968 das 972 proficiências coincidiram
+com as do IDEB. As quatro exceções mostram por que a conferência precisa
+preservar a identificação de cada UF. Em 2009, a concordância das
+proficiências coexistiu com a inversão das taxas de aprovação nos
+Anos Finais de Goiás e do Distrito Federal. A reconstrução escolar de 2023
+serviu para testar uma alternativa de agregação. A série publicada
+conserva as médias estaduais oficiais.
 
 \section*{Disponibilidade de dados e código}
 
 As 108 comparações e as contagens de escolas e presentes por medida
 constam de \texttt{comparacao\_saeb.csv}. O script \texttt{experimento\_saeb.py}
-recalcula esses valores.
+recalcula esses valores. O arquivo \texttt{concordancia\_saeb\_ideb.csv}
+identifica a célula, a localização e a versão em cada confronto.
+A publicação urbana \texttt{774b3e16} e os testes de aprovação por
+série estão documentados na revisão \href{https://github.com/miltonRafa/PipelineDadosEducacionais/commit/6b7d05ad06860c1d6e15eaa46f09f5a57e8c063b}{\texttt{6b7d05a}}.
 
 Código e documentação: \href{https://github.com/miltonRafa/PipelineDadosEducacionais}{repositório do pipeline}.
 Commit científico analisado: \href{https://github.com/miltonRafa/PipelineDadosEducacionais/commit/87dfd0bd7fc33de6751ae29f0f2d8b0a29726c40}{\texttt{87dfd0b}}. Release do aplicativo: \href{https://github.com/miltonRafa/PipelineDadosEducacionais/releases/tag/v1.2.5}{v1.2.5} (tag no commit 76fe0ff, anterior ao commit analisado). O PDF do TCC citado está fixado no commit \texttt{b1a9293}; DOI: [PENDENTE].

@@ -7,6 +7,11 @@ import subprocess
 import unicodedata
 from pathlib import Path
 
+if __package__:
+    from .compilar_artigos import manuscritos
+else:
+    from compilar_artigos import manuscritos
+
 SHA256_TCC = "f6fa886d7dc9bdf12e0d6fe96cf9c83d9cfe18a8d64aea212e0452b215df7fc7"
 
 
@@ -60,10 +65,9 @@ if __name__ == "__main__":
     if hashlib.sha256(args.tcc.read_bytes()).hexdigest() != SHA256_TCC:
         parser.error("O arquivo difere da versão pós-banca usada para definir os intervalos.")
     paginas = extrair(args.tcc)
-    raiz = Path(__file__).resolve().parents[1]
     artigos = {
         f.parent.name[:9]: corpo_artigo(extrair(f))
-        for f in sorted(raiz.glob("artigo_*/main.pdf"))
+        for f in manuscritos() if f.is_file()
     }
     if len(artigos) != 3:
         parser.error("São necessários os três PDFs dos artigos.")

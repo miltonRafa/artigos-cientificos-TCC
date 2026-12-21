@@ -1,0 +1,92 @@
+\documentclass[tikz,border=3mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{tgheros}
+\usetikzlibrary{arrows.meta}
+\definecolor{tinta}{HTML}{1A3244}
+\definecolor{cinza}{HTML}{405968}
+\definecolor{regua}{HTML}{BCCCD1}
+\definecolor{via}{HTML}{006D69}
+\definecolor{azul}{HTML}{22578A}
+\definecolor{falha}{HTML}{9A3C1D}
+\definecolor{fundo}{HTML}{F1F6F7}
+\newcommand{\corpo}{\sffamily\fontsize{9.4}{11.4}\selectfont}
+\newcommand{\rotulo}{\sffamily\bfseries\fontsize{9.8}{11.4}\selectfont}
+\newcommand{\miudo}{\sffamily\fontsize{8.7}{10.4}\selectfont}
+\begin{document}
+\begin{tikzpicture}[
+ x=1cm,y=-1cm, every node/.style={font=\corpo,text=tinta,inner sep=0pt},
+ fluxo/.style={draw=tinta,line width=.88pt,-{Stealth[length=2.3mm,width=1.7mm]}},
+ direto/.style={draw=azul,line width=.95pt,dash pattern=on 3pt off 2.3pt},
+ cotejo/.style={direto,-{Stealth[length=2.3mm,width=1.7mm]}},
+ pare/.style={draw=falha,line width=.95pt,-{Stealth[length=2.3mm,width=1.7mm]}},
+ caixa/.style={draw=via,line width=.7pt,rounded corners=2pt,fill=via!4,minimum width=8.6cm,minimum height=1.24cm,align=center},
+ etapa/.style={font=\rotulo,text=via},
+ saida/.style={font=\miudo\bfseries,fill=white,inner sep=2pt}]
+\draw[fluxo] (.62,1.12)--(1.57,1.12);
+\node[anchor=west,font=\miudo] at (1.79,1.12) {Fluxo de processamento};
+\draw[cotejo] (5.63,1.12)--(6.58,1.12);
+\node[anchor=west,font=\miudo] at (6.80,1.12) {Conferência com a Raw};
+\draw[pare] (10.65,1.12)--(11.60,1.12);
+\node[anchor=west,font=\miudo] at (11.82,1.12) {Falha na validação};
+% As camadas são lidas de cima para baixo.
+\node[caixa] (raw) at (8,2.44) {};
+\node[etapa] at (8,2.20) {Raw \enspace|\enspace Arquivos oficiais};
+\node at (8,2.69) {Conferir o SHA-256 de cada arquivo no manifesto.};
+\node[caixa] (bronze) at (8,4.23) {};
+\node[etapa] at (8,3.99) {Bronze \enspace|\enspace Ingestão};
+\node at (8,4.48) {Preservar e conferir cabeçalhos, linhas e valores.};
+\node[caixa,minimum height=1.75cm] (silver) at (8,6.28) {};
+\node[etapa] at (8,5.78) {Silver \enspace|\enspace Harmonização};
+\node[align=center] at (8,6.53)
+ {Comparar chaves e valores com a Bronze e a Raw.\\[2pt]Conferir arquivo, aba, linha e coluna de origem.};
+\draw[fluxo] (raw.south)--(bronze.north);
+\draw[fluxo] (bronze.south)--(silver.north);
+% As decisões se referem ao conjunto dos controles da camada.
+\newcommand{\decisao}[2]{%
+  \path[draw=tinta,line width=.8pt,fill=fundo] (8,#1) ++(0,-.83) -- ++(2.93,.83) -- ++(-2.93,.83) -- ++(-2.93,-.83) -- cycle;
+  \node[font=\rotulo] at (8,#1) {#2};}
+\decisao{8.51}{Silver aprovada?}
+\draw[fluxo] (silver.south)--(8,7.68);
+\node[caixa,minimum height=1.75cm] (gold) at (8,10.97) {};
+\node[etapa] at (8,10.47) {Gold \enspace|\enspace Tabela para publicação};
+\node[align=center] at (8,11.22)
+ {Conferir as chaves e as proficiências com a Silver\\[2pt]e com a Raw. Verificar as dimensões.};
+\draw[fluxo] (8,9.34)--(gold.north);
+\node[saida,text=via] at (8.48,9.70) {Sim};
+\decisao{13.20}{Gold aprovada?}
+\draw[fluxo] (gold.south)--(8,12.37);
+\node[caixa,minimum height=.94cm,fill=via,draw=via,font=\rotulo,text=white] (publicar) at (8,15.25)
+ {Publicar a nova versão da Gold};
+\draw[fluxo] (8,14.03)--(publicar.north);
+\node[saida,text=via] at (8.48,14.39) {Sim};
+% A leitura da Raw independe das coordenadas declaradas pela Silver.
+\draw[cotejo,rounded corners=4pt] (raw.west)--(1.54,2.44)--(1.54,10.97)--(gold.west);
+\draw[cotejo] (1.54,6.28)--(silver.west);
+\fill[azul] (1.54,6.28) circle (1.55pt);
+\node[fill=white,inner ysep=5pt,align=center,text=azul,font=\rotulo] at (1.54,4.23)
+ {Leitura direta\\da Raw};
+\node[fill=white,inner ysep=5pt,align=center,text=azul,font=\miudo] at (1.54,8.51)
+ {Cada validador\\localiza a célula\\no arquivo oficial.};
+% Ambos os desvios interrompem a publicação.
+\node[draw=falha,fill=falha!5,rounded corners=2pt,minimum height=2.32cm,minimum width=3.18cm,line width=.8pt] (bloqueio) at (14.38,10.97) {};
+\node[font=\rotulo,text=falha,align=center] at (14.38,10.43) {Interromper\\a execução};
+\node[font=\miudo,align=center] at (14.38,11.45) {Manter a Gold\\anterior, se houver.};
+\draw[pare,rounded corners=4pt] (10.93,8.51)--(14.38,8.51)--(bloqueio.north);
+\draw[pare,rounded corners=4pt] (10.93,13.20)--(14.38,13.20)--(bloqueio.south);
+\node[saida,text=falha] at (12.30,8.51) {Não};
+\node[saida,text=falha] at (12.30,13.20) {Não};
+% Exemplo da intervenção entre validações, descrita na seção 5.4.
+\draw[regua,line width=.55pt] (0,16.21)--(16,16.21);
+\node[anchor=west,font=\rotulo] at (0,16.73) {Ensaio de bloqueio};
+\node[anchor=east,font=\corpo] at (16,16.73) {Acre, 2007 \enspace$\cdot$\enspace Língua Portuguesa \enspace$\cdot$\enspace Anos Finais};
+\path[fill=fundo,rounded corners=2pt] (0,17.16) rectangle (16,18.94);
+\draw[regua] (5.33,17.41)--(5.33,18.69) (10.67,17.41)--(10.67,18.69);
+\foreach \x/\nome/\valor/\tom in {2.66/Raw original/{223,80}/azul,8/Bronze alterada/{224,80}/falha,13.34/Silver alterada/{224,80}/falha}{
+ \node[font=\miudo] at (\x,17.63) {\nome};
+ \node[font=\sffamily\bfseries\fontsize{14}{16}\selectfont,text=\tom] at (\x,18.35) {\valor};}
+\node[anchor=west,align=left,font=\corpo] at (0,19.93)
+ {\textbf{Origem da medida}\enspace \texttt{MEDIA\_UF\_2007.xlsx}, aba \texttt{MEDIA\_ESTADOS}, linha 20, coluna 9.\\[3pt]Na simulação, a Bronze e a Silver coincidiam. A leitura da Raw revelou a diferença de um ponto.\\[2pt]O validador da Silver interrompeu a execução antes da publicação.};
+\end{tikzpicture}
+\end{document}

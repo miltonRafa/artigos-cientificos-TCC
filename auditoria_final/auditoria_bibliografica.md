@@ -1,6 +1,8 @@
-# Auditoria bibliográfica de 19/12/2026
+# Auditoria bibliográfica de 19/12/2026, revista em 20/12/2026
 
-O Artigo 1 cita nove referências, o Artigo 2 cita onze e o Artigo 3 cita onze. São 28 obras distintas. O TCC é comum aos três e o artigo de Soares et al. é comum aos Artigos 1 e 3. Cada entrada citada tem ficha na matriz do artigo. Os candidatos excluídos continuam rastreáveis nas matrizes ou na triagem. As 31 entradas dos BibTeX correspondem às chamadas dos três manuscritos.
+As bibliografias têm 13 entradas no Artigo 1, 12 no Artigo 2 e 12 no Artigo 3. As 37 entradas correspondem a 32 obras distintas. O TCC e a nota informativa do IDEB são comuns aos três textos. Soares et al. está nos Artigos 1 e 3. As matrizes registram as fontes e seus limites.
+
+A revisão acrescentou quatro documentos institucionais à busca bibliográfica anterior. A nota informativa do IDEB 2023, pp. 2–3, delimita a população. Os relatórios de amostragem do SAEB 2007 e 2009, p. 4, tratam do recálculo. A nota técnica do SAEB 2023, item 8.9, descreve os agregados. Os endereços das planilhas e os documentos consultados para conferir os resultados constam no [inventário](fontes_revisao_saeb_20261220.csv). A busca de artigos científicos e a triagem histórica continuam com seus totais originais.
 
 A [busca estruturada](../PROTOCOLO_BIBLIOGRAFICO.md) acrescentou Bertucini et al., Silva et al. e Dhruv e Dubey ao Artigo 2 e Buranello et al. e Venâncio et al. ao Artigo 3. Barros et al. também foi recuperado por título no OpenAlex sem DOI indexado. A correspondência com a edição da SBC foi conferida pela primeira página, autoria, título e paginação.
 

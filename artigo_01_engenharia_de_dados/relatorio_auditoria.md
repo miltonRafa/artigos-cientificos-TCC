@@ -1,5 +1,7 @@
 # Auditoria técnica — Artigo 1
 
+O Artigo 1 agora compara as proficiências do SAEB com as divulgadas no IDEB por UF. Das 972 combinações, 968 coincidem a duas casas após selecionar a localização urbana e as planilhas do portal em 2007 e 2009. A inversão dos dois pares de GO e DF permanece sinalizada. A reconstrução de 2023 reproduz o recorte histórico do TCC e é uma análise complementar.
+
 ## Atualização de 19/12/2026
 
 Busca estruturada, matrizes, conferência das citações e compilação foram atualizadas. A instalação limpa consta do relatório técnico do pipeline. A inspeção das 17 módulos de ingestão e transformação está documentada na matriz de evidências. A avaliação por pessoa independente permanece pendente.

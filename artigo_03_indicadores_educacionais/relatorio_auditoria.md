@@ -1,5 +1,7 @@
 # Auditoria estatística — Artigo 3
 
+A auditoria a seguir preserva os registros históricos. A revisão urbana ao final fornece os resultados atuais.
+
 ## Escopo
 
 O artigo trata exclusivamente das séries escolares de 2007–2023. A PND 2025
@@ -78,6 +80,10 @@ Em 19/12/2026, a segunda publicação Gold local reproduziu integralmente os 190
 
 ## Análise complementar da versão ampliada
 
-A versão ampliada usa a Gold `90d5f19b` para os quartis e pareamentos. Os quatro hashes foram verificados e os 190 resumos anteriores foram reproduzidos antes da análise. As tabelas apresentam 70 e 40 valores verificados. As figuras mostram o intervalo entre quartis da TDI e as mudanças de Matemática e IDEB por UF.
+A publicação urbana local `774b3e16d2a24e6c8f4dbaa00e31033f` substitui as estatísticas anteriores do SAEB para o Artigo 3. Dos 54 insumos, mudaram apenas os dois agregados do SAEB de 2007 e 2009. Na Gold, só mudou `fato_saeb.parquet`. Os 19 controles passaram. Os 190 resumos, 62 comparações, 54 pares e 54 decomposições foram recalculados. As proficiências urbanas de 2019 e 2023 coincidem integralmente com as da planilha do IDEB a duas casas.
+
+Entre 2019 e 2023, o IDEB subiu e Matemática caiu em 29 combinações de UF e etapa (13 nos Anos Iniciais e 16 nos Finais), distribuídas por 18 UFs. O rendimento aumentou nas 29 e compensou a queda da nota conjunta em 24. Com queda superior a um ponto, restam 23 casos, todos com queda da nota conjunta. Ao incluir as escolas rurais no SAEB, a seleção por sinal cai para 25 casos, dos quais 23 tiveram queda da nota conjunta.
 
 Os comandos de reprodução constam do [roteiro de análise](../auditoria_final/REPRODUZIR_ANALISES.md).
+
+A seção 4.5 decompõe a mudança do IDEB em parcelas de desempenho e rendimento, com o exemplo dos Anos Iniciais do Espírito Santo. A [auditoria estatística](../auditoria_final/auditoria_estatistica.md) registra a conferência dos componentes. A [comparação com o TCC](../auditoria_final/auditoria_sobreposicao.md) identifica as variações da distorção já mostradas na Figura 9 do trabalho de origem.

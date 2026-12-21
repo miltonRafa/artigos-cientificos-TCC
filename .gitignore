@@ -12,3 +12,6 @@ artigo_*/referencias/*.pdf
 artigo_*/referencias/*.html
 artigo_*/tmp/
 auditoria_final/textos_referencias/
+
+# Prévias locais substituídas pelo fluxograma aprovado.
+/artigo_02_qualidade_reprodutibilidade/esboco/

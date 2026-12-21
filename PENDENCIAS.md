@@ -1,6 +1,12 @@
 # Pendências científicas e editoriais
 
-## Bloqueios para versão de submissão
+- [x] Conferir a regra territorial e a edição do SAEB, revisar os três manuscritos e confrontar os 972 valores com as proficiências do IDEB.
+
+- [x] Verificar GO e DF em duas divulgações do IDEB e nos dados de rendimento. Registrar a sensibilidade das trajetórias e preservar os valores publicados.
+- [x] Executar a revisão metodológica interna, recompilar os PDFs e atualizar o inventário. A [nota de conferência](auditoria_final/REVISAO_INTERNA.md) especifica o alcance.
+- [x] Preparar o [pacote Windows](https://github.com/miltonRafa/PipelineDadosEducacionais/blob/80ab6ad182bc736879d6b2fb4f1066e496aa36d8/docs/release_v1.3.0.md), testar a migração em cópia e comparar os 63 Parquets.
+
+## Histórico das verificações e dependências externas
 
 - [x] Executar uma rodada exploratória independente no OpenAlex e registrar as
       consultas e fontes selecionadas em `PROTOCOLO_BIBLIOGRAFICO.md`.
@@ -26,7 +32,7 @@
       commit `87dfd0b` (35 etapas e 19/19 controles aprovados).
 - [x] Reexecutar as estatísticas do Artigo 3 com script versionado e registrar
       os resumos em `resultados_descritivos.csv`.
-- [x] Conferir os 110 valores das duas tabelas do Artigo 3, as figuras e os recortes intermediários. Reexecutar as verificações de Bronze e Silver do SAEB nas nove edições.
+- [x] Conferir os 122 valores das três tabelas do Artigo 3, as figuras e os recortes intermediários. Reexecutar as verificações de Bronze e Silver do SAEB nas nove edições.
 - [x] Conferir as estatísticas de TDI com o TCC após arredondamento e vincular
       a nova execução ao manifesto Raw e à publicação Gold.
 - [x] Conferir no Artigo 3 as autocitações ao TCC com páginas específicas,
@@ -52,13 +58,14 @@
       corrigida em 2025).
 - [x] Conferir a estrutura, resumos, citações, referências, tabelas e PDFs dos três artigos. Ver `auditoria_final/auditoria_abnt.md`.
 - [ ] Aplicar as instruções específicas do periódico/evento depois que o autor definir o destino editorial.
-- [x] Conferir as 31 entradas citadas (28 obras), as versões, os localizadores e os DOI informados. Busca de avisos documentada em `auditoria_final/auditoria_bibliografica.md`.
+- [x] Conferir as 37 entradas citadas (32 obras), as versões, os localizadores e os DOI informados. Busca de avisos documentada em `auditoria_final/auditoria_bibliografica.md`.
 - [x] Comparar perguntas, tabelas, conclusões e sobreposição literal entre os três artigos e o TCC. Ver `auditoria_final/auditoria_sobreposicao.md`.
 
 ## Versões identificadas e marcadores que dependem do autor
 
-- Commit científico de referência para código e execução: `87dfd0bd7fc33de6751ae29f0f2d8b0a29726c40`
-- Release do aplicativo: `v1.2.5` (tag no commit `76fe0ff`; anterior ao commit científico analisado)
+- Revisão das fontes dos artigos e dos experimentos em [6b7d05a](https://github.com/miltonRafa/PipelineDadosEducacionais/tree/6b7d05ad06860c1d6e15eaa46f09f5a57e8c063b). Aplicativo [1.3.0](https://github.com/miltonRafa/PipelineDadosEducacionais/tree/80ab6ad182bc736879d6b2fb4f1066e496aa36d8) preparado para a loja, sem submissão nesta revisão.
+- Referência histórica da arquitetura e da primeira rodada de ensaios: `87dfd0bd7fc33de6751ae29f0f2d8b0a29726c40`
+- Release histórica do aplicativo: `v1.2.5` (tag no commit `76fe0ff`; anterior ao commit científico analisado)
 - PDF do TCC citado nos três artigos: versão do commit
   `b1a9293a03524440810cf7f0a17f72c9a8ccd3cd`, último commit que alterou o
   arquivo.
