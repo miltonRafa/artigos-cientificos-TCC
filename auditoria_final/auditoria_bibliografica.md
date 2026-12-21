@@ -1,6 +1,6 @@
-# Auditoria bibliográfica de 19/12/2026, revista em 20/12/2026
+# Auditoria bibliográfica de 19/12/2026, revista em 21/12/2026
 
-As bibliografias têm 13 entradas no Artigo 1, 12 no Artigo 2 e 12 no Artigo 3. As 37 entradas correspondem a 32 obras distintas. O TCC e a nota informativa do IDEB são comuns aos três textos. Soares et al. está nos Artigos 1 e 3. As matrizes registram as fontes e seus limites.
+As bibliografias têm 14 entradas no Artigo 1, 12 no Artigo 2 e 12 no Artigo 3. As 38 entradas correspondem a 32 obras distintas. O TCC e a nota informativa do IDEB são comuns aos três textos. A nota técnica de concepção do IDEB e o trabalho de Soares et al. estão nos Artigos 1 e 3. As matrizes registram as fontes e seus limites.
 
 A revisão acrescentou quatro documentos institucionais à busca bibliográfica anterior. A nota informativa do IDEB 2023, pp. 2–3, delimita a população. Os relatórios de amostragem do SAEB 2007 e 2009, p. 4, tratam do recálculo. A nota técnica do SAEB 2023, item 8.9, descreve os agregados. Os endereços das planilhas e os documentos consultados para conferir os resultados constam no [inventário](fontes_revisao_saeb_20261220.csv). A busca de artigos científicos e a triagem histórica continuam com seus totais originais.
 

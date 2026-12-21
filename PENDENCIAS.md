@@ -58,7 +58,7 @@
       corrigida em 2025).
 - [x] Conferir a estrutura, resumos, citações, referências, tabelas e PDFs dos três artigos. Ver `auditoria_final/auditoria_abnt.md`.
 - [ ] Aplicar as instruções específicas do periódico/evento depois que o autor definir o destino editorial.
-- [x] Conferir as 37 entradas citadas (32 obras), as versões, os localizadores e os DOI informados. Busca de avisos documentada em `auditoria_final/auditoria_bibliografica.md`.
+- [x] Conferir as 38 entradas citadas (32 obras), as versões, os localizadores e os DOI informados. Busca de avisos documentada em `auditoria_final/auditoria_bibliografica.md`.
 - [x] Comparar perguntas, tabelas, conclusões e sobreposição literal entre os três artigos e o TCC. Ver `auditoria_final/auditoria_sobreposicao.md`.
 
 ## Versões identificadas e marcadores que dependem do autor
@@ -71,7 +71,7 @@
   arquivo.
 - DOI do projeto, caso seja atribuído: [PENDENTE]
 - Endereço institucional do TCC na UEMG: [PENDENTE]
-- Definição de coautoria: [PENDENTE]
+- [x] Autoria individual dos três artigos confirmada por Milton Rafael de Souza Garcia.
 - Periódico ou evento de submissão: [PENDENTE]
 
 ## Restrições observadas

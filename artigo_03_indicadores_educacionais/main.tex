@@ -33,11 +33,11 @@ Universidade do Estado de Minas Gerais, Unidade Ituiutaba\\
 
 \begin{abstract}
 Este estudo examina como variaram o nível e a dispersão territorial de
-indicadores do Ensino Fundamental público entre 2007 e 2023. Analisamos
-5.130 observações de 27 unidades federativas (UFs), separando etapas,
-disciplinas e periodicidades. Para distinguir mudanças na média de
-mudanças ocorridas nas mesmas UFs, combinamos distribuições anuais e
-diferenças pareadas. A taxa de distorção idade-série caiu nas 27 UFs
+indicadores do Ensino Fundamental público entre 2007 e 2023. A análise abrangeu
+5.130 observações de 27 unidades federativas (UFs), separadas por etapa,
+disciplina e periodicidade. A combinação de distribuições anuais e
+diferenças pareadas permitiu distinguir mudanças na média de mudanças
+dentro de cada UF. A taxa de distorção idade-série caiu nas 27 UFs
 entre os extremos do período, nas duas etapas. Nos Anos Iniciais,
 a média passou de 27,30\% para 9,94\% e a amplitude interquartil diminuiu
 de 16,15 para 7,50 pontos percentuais. Já entre 2021 e 2023, dez UFs
@@ -58,10 +58,10 @@ desigualdades territoriais; análise descritiva.
 \newpage
 \begin{otherlanguage}{english}
 \begin{abstract}
-We examine changes in the level and territorial dispersion of public
-school indicators in Brazil between 2007 and 2023. We analyzed 5,130
+This study examines changes in the level and territorial dispersion of public
+school indicators in Brazil between 2007 and 2023. The analysis covered 5,130
 observations for 27 federative units, distinguishing school stages,
-subjects and reporting intervals. We combined annual distributions
+subjects and reporting intervals. It combined annual distributions
 with paired changes within each unit. Age-grade distortion declined
 in all units between the first and last years at both school stages.
 In the early grades, the mean fell from 27.30\% to 9.94\% and the
@@ -92,7 +92,8 @@ das mudanças.
 
 A interpretação se torna mais complexa quando se comparam medidas de
 natureza distinta. O Índice de Desenvolvimento da Educação Básica (IDEB)
-combina rendimento e desempenho. Uma proficiência por disciplina do
+combina rendimento e desempenho \cite[p.~1]{inep2007notatecnicaideb}.
+Uma proficiência por disciplina do
 Sistema de Avaliação da Educação Básica (SAEB) registra uma dimensão
 específica da aprendizagem avaliada. O movimento de um índice composto
 não determina a direção de cada medida que ajuda a formá-lo.
@@ -116,27 +117,29 @@ indicadores em escala municipal \cite[p.~302--305]{soares2026panorama}. Esses ob
 distinguem-se do recorte descritivo de séries por UF aqui proposto; em
 particular, este estudo não mede desigualdades intramunicipais nem
 socioeconômicas. Um estudo descritivo de escolas urbanas e rurais do Rio
-Grande do Norte analisa escolas públicas no 5º ano em 2023; esse ano e essa
-etapa coincidem com parte do nosso recorte, mas a unidade de análise é a escola
-\cite[p.~23--24]{de2026desigualdades}.
+Grande do Norte analisa escolas públicas no 5º ano em 2023
+\cite[p.~23--24]{de2026desigualdades}. O ano e a etapa coincidem com
+parte do recorte deste artigo. A unidade de análise naquele estudo é a escola.
 
 \section{Dados e definições}
 
 A análise utiliza séries oficiais do Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep). Para cada indicador, a
 unidade analisada é a observação publicada por UF, etapa, ano e, quando
-aplicável, disciplina. Para comparar o SAEB ao IDEB por UF, selecionamos
+aplicável, disciplina. A comparação entre o SAEB e o IDEB por UF abrange
 as escolas públicas urbanas da capital e do interior. A nota do Inep
 especifica essa população para as proficiências do Ensino Fundamental
 nas duas etapas e vincula a continuidade do método à comparabilidade
 entre edições \cite[p.~2--3]{inepnotaideb2023}. O total estadual com
 escolas rurais responde a outra pergunta. A restrição refere-se à
 localização da escola, não à residência do aluno. Para a distorção e
-as taxas de rendimento, mantivemos a cobertura original de cada série.
+as taxas de rendimento, a análise preservou a cobertura original de cada série.
 Na série do SAEB, as planilhas de 2007 e 2009 identificam o agregado
-estadual e municipal. Em 2011, usamos o código 5 de rede pública.
-De 2013 em diante, a categoria reúne as redes federal, estadual e
-municipal. Essa mudança de definição motiva a comparação adicional
-a partir de 2013. A análise não
+estadual e municipal. Em \href{https://download.inep.gov.br/microdados/microdados_saeb_2011.zip}{2011},
+a seleção da rede pública usou o código 5. A partir de
+\href{https://download.inep.gov.br/microdados/microdados_saeb_2013.zip}{2013},
+a categoria reúne as redes federal, estadual e municipal
+\cite[p.~90, 94]{garcia2026tcc}. Essa mudança de definição motiva
+a comparação adicional a partir de 2013. A análise não
 recalcula o IDEB nacional pela média das UFs e não combina Língua Portuguesa
 e Matemática ou Anos Iniciais e Finais em uma única proficiência.
 
@@ -159,7 +162,7 @@ em pontos percentuais.
 
 \subsection{Construção do painel e cobertura}
 
-A unidade territorial é a UF. Distinguimos os Anos Iniciais e os Anos
+A unidade territorial é a UF. O painel distingue os Anos Iniciais e os Anos
 Finais do Ensino Fundamental, correspondentes, nas avaliações do SAEB,
 ao 5º e ao 9º ano. As taxas de rendimento e de distorção são anuais
 e abrangem a etapa escolar. O IDEB e as proficiências em Língua
@@ -171,23 +174,25 @@ este estudo acompanhe até a seguinte.
 As tabelas analíticas finais, denominadas Gold no projeto, fornecem 918 observações de TDI,
 2.754 de rendimento, 486 de IDEB e 972 de proficiência. O total de 5.130
 é uma contagem de medidas agregadas. A Prova Nacional Docente de 2025
-fica fora do período e se refere a outra população. Em cada combinação
-de ano, etapa e medida, exigimos uma observação de cada uma das 27 siglas,
-sem valores ausentes ou chaves repetidas. Obtivemos 190 distribuições
+fica fora do período e se refere a outra população. Para cada combinação
+de ano, etapa e medida, o critério de inclusão exigiu uma observação de cada
+uma das 27 UFs, sem valores ausentes ou chaves repetidas. O painel reúne 190 distribuições
 completas. Em cada etapa, as taxas de aprovação, reprovação, abandono e distorção
 idade-série formam 68 distribuições ao longo de 17 anos. O IDEB e as duas proficiências, em nove edições,
 acrescentam 27. Assim, as duas etapas somam $2\times(68+27)=190$
-distribuições, cada uma com 27 UFs. Não interpolamos os anos sem
+distribuições, cada uma com 27 UFs. Não houve interpolação nos anos sem
 avaliação bienal.
 
-Calculamos os 190 resumos e as diferenças pareadas com a mesma publicação
-Gold \texttt{774b3e16}, após conferir os 54 insumos e os arquivos das
-quatro tabelas. Em 2007 e 2009 usamos as planilhas estaduais do portal
-de resultados do SAEB. A duas casas decimais, 968 das 972 proficiências
+O cálculo dos 190 resumos e das diferenças pareadas usou a mesma publicação
+Gold \texttt{774b3e16}, após a conferência dos 54 insumos e dos arquivos das
+quatro tabelas. As fontes incluem as planilhas estaduais do SAEB de
+\href{https://download.inep.gov.br/educacao_basica/saeb/2007/resultado/resultados_saeb_2007_brasil_estados_municipios.xlsx}{2007}
+e \href{https://download.inep.gov.br/educacao_basica/saeb/2009/resultado/resultados_saeb_2009_brasil__regioes_estados_municipios.xlsx}{2009} do portal de resultados do Inep.
+A duas casas decimais, 968 das 972 proficiências
 urbanas coincidiram com as divulgadas na planilha do IDEB. As quatro
 exceções, em 2007, envolvem Goiás e Distrito Federal nos Anos Finais.
 Os pares de notas aparecem em ordem inversa entre as publicações.
-Mantivemos a identificação do SAEB. A permuta preservaria a média
+A análise manteve a identificação do SAEB. A permuta preservaria a média
 das UFs, mas poderia alterar a trajetória de cada uma delas. Nenhuma
 dessas observações entra na decomposição de 2019 a 2023.
 
@@ -200,43 +205,43 @@ a mesma influência que uma UF com menos matrículas. A pergunta é sobre
 a distribuição dos indicadores das UFs. Uma estimativa da experiência
 do estudante médio exigiria outros pesos e denominadores.
 
-Calculamos também a mediana e a amplitude total, definida pela diferença
-entre máximo e mínimo. Para a TDI, acrescentamos a amplitude interquartil
-(AIQ), dada por $Q_{3,t}-Q_{1,t}$. Ordenados os 27 valores, usamos
-interpolação linear, com o primeiro quartil no ponto médio entre o
+As medidas de síntese incluem a mediana e a amplitude total, definida pela
+diferença entre máximo e mínimo. Para a TDI, incluem também a amplitude
+interquartil (AIQ), dada por $Q_{3,t}-Q_{1,t}$. O cálculo dos quartis
+usou os 27 valores em ordem crescente e interpolação linear, com o primeiro quartil no ponto médio entre o
 7º e o 8º valores e o terceiro entre o 20º e o 21º. A amplitude total
 responde aos dois extremos. A AIQ permite avaliar se a metade central
 da distribuição também se aproximou ou se afastou.
 
 \subsection{Comparações dentro de cada UF}
 
-Em cada UF, mantivemos a etapa e a medida e calculamos
-$\Delta_u=x_{u,t_1}-x_{u,t_0}$. Contamos quedas, empates e altas na
-precisão publicada. Com painel completo e pesos iguais, a média das
+Para cada UF, a diferença entre os valores da mesma medida na mesma etapa
+é $\Delta_u=x_{u,t_1}-x_{u,t_0}$. A contagem de quedas, empates e altas
+respeitou a precisão publicada. Com painel completo e pesos iguais, a média das
 diferenças equivale à diferença das médias. A contagem de quedas e a
 mediana das mudanças exigem o pareamento.
 
-Além de 2007--2023, examinamos 2019--2021, 2021--2023 e 2019--2023.
-Repetimos a análise da TDI a partir de 2010, após a oscilação inicial,
-e a do SAEB a partir de 2013, quando o agregado explicita a rede federal.
-Para medir o efeito da inversão de 2007, repetimos a comparação de
-Matemática nos Anos Finais com as outras 25 UFs. Em outro exercício,
-mantivemos as 27 e usamos a identificação da planilha do IDEB para
-as duas notas de 2007. Escolhemos esses recortes após explorar as séries.
+Além de 2007--2023, a análise abrangeu 2019--2021, 2021--2023 e 2019--2023.
+Uma segunda análise tomou como ponto de partida 2010 para a TDI, após a
+oscilação inicial, e 2013 para o SAEB, quando o agregado explicita a rede federal.
+Para medir o efeito da inversão de 2007, uma nova comparação de
+Matemática nos Anos Finais considerou apenas as outras 25 UFs. Outro
+exercício manteve as 27 e usou a identificação da planilha do IDEB para
+as duas notas de 2007. A escolha desses recortes ocorreu após a exploração das séries.
 
-A Figura~\ref{fig:metodo} ilustra como comparamos as direções das
-mudanças do IDEB e de Matemática entre 2019 e 2023. Calculamos cada
-diferença em sua própria escala. Para avaliar a influência de variações
-pequenas, repetimos a contagem exigindo queda superior a um ponto
+A Figura~\ref{fig:metodo} ilustra a comparação entre as direções das
+mudanças do IDEB e de Matemática entre 2019 e 2023. O cálculo de cada
+diferença respeitou a escala do indicador. Para avaliar a influência de
+variações pequenas, uma segunda contagem exigiu queda superior a um ponto
 em Matemática.
 
 \input{fluxo_pareamento}
 
 \subsection{Decomposição da mudança do IDEB}
 
-Após observar as divergências, consultamos os componentes $N$ e $P$ na
+As divergências observadas motivaram a consulta aos componentes $N$ e $P$ na
 \href{https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados}{planilha do Inep de resultados do IDEB por regiões e UFs}.
-Para cada UF e etapa, calculamos a variação do produto de 2019 para 2023
+Para cada UF e etapa, o cálculo considerou a variação do produto de 2019 para 2023
 antes do arredondamento. A identidade
 \[
 \Delta(NP)=
@@ -244,11 +249,11 @@ antes do arredondamento. A identidade
 \underbrace{\frac{N_{2019}+N_{2023}}{2}\,\Delta P}_{\text{parcela do rendimento}}
 \]
 distribui igualmente entre as parcelas a interação das duas mudanças.
-Selecionamos os casos com o IDEB publicado a uma casa decimal e a
-proficiência urbana do SAEB. Conferimos as duas disciplinas nas duas
-edições contra a planilha do IDEB. Para medir o efeito da escolha
-territorial, repetimos a seleção com todas as localizações do SAEB,
-mantendo fixos o índice e seus componentes.
+A seleção dos casos usou o IDEB publicado a uma casa decimal e a
+proficiência urbana do SAEB. A conferência com a planilha do IDEB
+abrangeu as duas disciplinas nas duas edições. Para medir o efeito da
+escolha territorial, uma segunda seleção incluiu todas as localizações
+do SAEB e manteve fixos o índice e seus componentes.
 
 \section{Resultados}
 
@@ -316,7 +321,7 @@ o sinal da mudança no Distrito Federal depende dela.
 A TDI média dos Anos Iniciais passou de 27,30\% para 9,94\%, redução
 de 17,35 pontos percentuais. O trabalho de conclusão de curso (TCC)
 de origem já mostrava a queda da média e as reduções nas 27 UFs
-\cite[p.~70--71, Figura~9]{garcia2026tcc}. Reproduzimos essas reduções
+\cite[p.~70--71, Figura~9]{garcia2026tcc}. A análise reproduziu essas reduções
 de 2007 a 2023, com magnitudes de 3,00 a 32,80
 pontos percentuais e mediana de 18,10. Nos Anos Finais, a redução
 também alcançou as 27 UFs, com magnitudes de 1,10 a 38,50 pontos
@@ -343,7 +348,7 @@ distribuições.
 
 O traçado também chama atenção para a passagem de 2007 a 2008. A
 média dos Anos Finais caiu de 41,45\% para 32,34\% e voltou a 36,46\%
-em 2010. Quando tomamos 2010 como base, a queda até 2023 alcança
+em 2010. Com 2010 como base, a queda até 2023 alcança
 26 UFs nos Anos Finais e as 27 nos Iniciais. A redução generalizada
 persiste, mas a afirmação de que todas as UFs tiveram queda nas duas
 etapas depende do ano inicial.
@@ -501,7 +506,7 @@ nos Anos Iniciais, a queda em Matemática passa de 1,99 ponto
 (228,27 para 226,28) a 1,68 (228,17 para 226,49). O sinal permanece,
 mas a mesma escolha muda a classificação em quatro outras combinações.
 
-Com todas as localizações, identificamos 25 casos, dos quais 23 tiveram
+Com todas as localizações, a análise identificou 25 casos, dos quais 23 tiveram
 queda de $N$. Ao restringir a comparação às escolas urbanas, somam-se
 Amazonas, Amapá e Paraíba nos Anos Iniciais e Pará nos Anos Finais.
 As quatro quedas adicionais variaram de 0,43 a 0,72 ponto. Por isso,
@@ -530,10 +535,16 @@ macrorregiões entre 2018 e 2021 \cite[Tabela~2]{buranello2025}. A unidade terri
 
 \section{Limitações e ameaças à validade}
 
-Nos Anos Finais, em 2007 e 2009, as taxas de aprovação por série de
-Goiás e do Distrito Federal aparecem em ordem inversa entre as planilhas
-de rendimento e do IDEB. A conferência das taxas de 2019 e 2023 não
-mostrou esse problema. A decomposição usa os componentes divulgados pelo Inep. Ela não
+Nos Anos Finais, o estudo comparou as taxas de aprovação por série de Goiás
+e do Distrito Federal nas planilhas de rendimento de
+\href{https://download.inep.gov.br/informacoes_estatisticas/2011/indicadores_educacionais/taxa_rendimento/2007/tx_rendimento_brasil_regioes_UFs_2007.zip}{2007}
+e \href{https://download.inep.gov.br/informacoes_estatisticas/2011/indicadores_educacionais/taxa_rendimento/2009/tx_rendimento_brasil_regioes_UFs_2009.zip}{2009}
+com as da \href{https://download.inep.gov.br/ideb/resultados/divulgacao_regioes_ufs_ideb_2025.zip}{planilha do IDEB} (aba UF e Regiões (AF), linhas 132 e 136).
+As taxas de uma UF aparecem sob a sigla da outra nas duas edições.
+O \href{https://github.com/miltonRafa/PipelineDadosEducacionais/blob/6b7d05ad06860c1d6e15eaa46f09f5a57e8c063b/experimentos/saeb_ideb/aprovacao.py}{confronto por célula}, registrado em \texttt{aprovacao\_ideb.csv},
+não mostrou essa divergência em 2019 ou 2023.
+
+A decomposição usa os componentes divulgados pelo Inep. Ela não
 reconstrói as notas individuais nem explica por que a aprovação mudou.
 A seleção de casos com alta do índice restringe a interpretação das
 médias da Tabela~\ref{tab:componentes} a esse subconjunto. Ainda não houve reprodução externa dos cálculos com a Gold e a

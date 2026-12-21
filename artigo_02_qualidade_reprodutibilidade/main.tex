@@ -30,21 +30,20 @@ Universidade do Estado de Minas Gerais, Unidade Ituiutaba\\
 \maketitle
 
 \begin{abstract}
-Uma tabela pode ter todas as chaves esperadas e ainda atribuir a uma
-unidade federativa a proficiência de outra. Este estudo avalia o alcance
-dos controles de um pipeline educacional por meio de análise documental,
-reexecução local e ensaios sobre cópias de dados reais. Usamos as 972
-observações estaduais do Sistema de Avaliação da Educação Básica entre
-2007 e 2023. Em duas execuções do processamento dessas séries até a camada
-intermediária, os 11 arquivos correspondentes tiveram hashes idênticos.
-Aplicamos nove cenários a cada combinação de edição, etapa e disciplina.
-Das 216 alterações restritas à tabela processada, 108 foram detectadas
-pela estrutura e outras 108 pelo confronto com uma referência reconstruída
-da camada anterior. A troca de proficiências entre unidades preservou as
+Mesmo com todas as chaves esperadas, uma tabela pode atribuir a uma
+unidade federativa (UF) a proficiência de outra. Este estudo avalia os controles
+de um pipeline educacional por análise documental, reexecução local e ensaios
+com cópias de 972 observações estaduais do Sistema de Avaliação da Educação
+Básica de 2007 a 2023. Duas execuções até a camada intermediária produziram
+hashes idênticos para os 11 arquivos correspondentes. Cada combinação
+de edição, etapa e disciplina passou por nove cenários. Das 216 alterações
+restritas à tabela processada, as regras estruturais detectaram 108 e o
+confronto com uma referência reconstruída da camada anterior detectou
+as outras 108. A troca de proficiências entre UFs preservou as
 estatísticas da distribuição e passou pelas regras estruturais.
-Quando alteramos a medida e sua referência em conjunto, os dois
-controles aceitaram os 36 casos. Implementamos então uma leitura
-direta dos arquivos estaduais. Ela detectou os 36 casos e outras 108
+Quando a medida e sua referência mudaram em conjunto, os dois
+controles aceitaram os 36 casos. Uma nova verificação por leitura
+direta dos arquivos estaduais detectou os 36 casos e outras 108
 alterações coordenadas de sigla, linha ou coluna de origem, mantendo
 a aceitação dos 72 controles intactos ou reordenados. Em ambiente
 isolado, a detecção interrompeu uma publicação simulada e preservou a
@@ -61,17 +60,17 @@ automatizada; repetibilidade computacional; software de pesquisa.
 A table can have the expected keys while assigning one state's score
 to another. This case study evaluates the scope of data controls in an
 educational pipeline through document analysis, local reruns and controlled
-changes to copies of actual records. We used 972 state-level observations
+changes to copies of actual records. The study covered 972 state-level observations
 from Brazil's basic education assessment between 2007 and 2023. Two local
 runs through the intermediate processing layer produced identical hashes
-for each of 11 corresponding files. We applied nine scenarios to each
+for each of 11 corresponding files. The experiment tested nine scenarios for each
 combination of year, school stage and subject. Of 216 changes confined to
 the processed table, structural checks detected 108 and a comparison with
 a reference reconstructed from the previous layer detected the other 108.
 Swapping scores between states preserved distribution statistics and
 passed structural checks. Both checks accepted all 36 trials in which
-the score and its reference were changed together. We then implemented
-a direct check against the original state-level files. It detected all
+the score and its reference were changed together. A new check
+against the original state-level files detected all
 36 cases and 108 additional coordinated changes to state identifiers,
 source rows or columns, while accepting all 72 unmodified or reordered
 controls. In an isolated environment, detection halted a simulated
@@ -99,13 +98,13 @@ permanecem corretas. A soma, a média e os extremos das proficiências
 também se conservam. Ainda assim, a conclusão sobre a trajetória de
 cada uma das UFs pode mudar.
 
-Perguntamos quais verificações distinguem um dado estruturalmente
-admissível de um dado fiel à origem e o que acrescenta repetir o
-processamento. Para responder, examinamos os registros de execução e
-submetemos as funções de validação a casos em que conhecemos a alteração
-introduzida. O primeiro objetivo é identificar em qual etapa cada caso
+Este estudo investiga quais verificações distinguem um dado estruturalmente
+admissível de um dado fiel à origem e o que a repetição do processamento
+acrescenta à análise. A investigação combina o exame dos registros de
+execução com testes das funções de validação em casos com alterações
+conhecidas. O primeiro objetivo é identificar em qual etapa cada caso
 é detectado. O segundo é explicitar as situações em que a concordância
-entre duas tabelas oferece uma garantia limitada. Por fim, avaliamos se
+entre duas tabelas oferece uma garantia limitada. Por fim, o estudo avalia se
 uma leitura separada do arquivo oficial permite detectar um erro comum
 às duas tabelas antes de substituir a publicação em uso.
 
@@ -133,12 +132,12 @@ e posições de origem quando disponíveis. Validade refere-se ao atendimento
 dos domínios e contratos implementados. Essas definições operacionais não
 representam uma avaliação exaustiva de todas as dimensões da qualidade.
 
-Como os termos repetibilidade, reprodutibilidade e replicabilidade são usados
-de modos diferentes na literatura computacional, explicitamos aqui as
-definições operacionais adotadas, seguindo a distinção entre vocabulários
-discutida por Plesser \cite[p.~1--3]{plesser2018reproducibility}. Repetibilidade é
+Os termos repetibilidade, reprodutibilidade e replicabilidade têm usos
+distintos na literatura computacional. As definições operacionais deste
+estudo seguem a distinção entre vocabulários discutida por Plesser
+\cite[p.~1--3]{plesser2018reproducibility}. A repetibilidade é
 examinada como reexecução sob condições controladas e identificadas.
-Reprodutibilidade por outro grupo exigiria que terceiros obtivessem os
+A verificação da reprodutibilidade exigiria que terceiros obtivessem os
 insumos, instalassem o ambiente e executassem os procedimentos. Replicabilidade
 científica envolveria ainda a repetição do estudo e de suas conclusões a partir
 de dados ou condições independentes. Identidade binária é
@@ -160,19 +159,19 @@ A análise documental abrange o manifesto de insumos, os relatórios de
 execução, as funções de validação e a suíte de software. O trabalho de
 conclusão de curso (TCC) que deu origem ao projeto distingue os testes
 do código dos controles aplicados aos dados reais
-\cite[p.~53--54, 106--107]{garcia2026tcc}. Adotamos essa distinção ao
+\cite[p.~53--54, 106--107]{garcia2026tcc}. Essa distinção permite
 separar três questões. A primeira é se o software se comporta como
 especificado nos testes. A segunda é se os arquivos de uma execução
 respeitam as regras. A terceira é se as regras conseguem detectar
 alterações conhecidas em dados já processados.
 
-Para as duas primeiras questões, usamos os registros da execução integral
-\texttt{0ceb844d} e repetimos a suíte em Windows com Python 3.12.10. A
+A análise das duas primeiras questões usou os registros da execução integral
+\texttt{0ceb844d} e uma nova execução da suíte em Windows com Python 3.12.10. A
 configuração de referência corresponde à revisão \texttt{87dfd0b} com
 as dependências fixadas em \texttt{requirements.lock}. Os testes de
 unidade, integração e regressão seguem a recomendação de automatizar
 a verificação do software científico \cite[p.~4]{wilson2014bestpractices}.
-Para a terceira questão, acrescentamos um experimento delimitado ao
+A terceira questão motivou um experimento restrito ao
 Sistema de Avaliação da Educação Básica (SAEB). Essa fonte tem uma
 chave territorial explícita, uma medida quantitativa e um vínculo com
 a célula de origem que pode ser alterado sem mudar a medida.
@@ -181,18 +180,18 @@ a célula de origem que pode ser alterado sem mudar a medida.
 
 A camada Raw guarda os insumos, a Bronze conserva sua representação
 tabular, a Silver harmoniza as edições e a Gold disponibiliza tabelas
-analíticas. Para o teste de repetibilidade criamos dois diretórios
-temporários vazios. Em cada um copiamos os insumos do SAEB após identificar
-os arquivos no manifesto da publicação local \texttt{90d5f19b}. Essa
+analíticas. O teste de repetibilidade partiu de dois diretórios
+temporários vazios. Cada um recebeu uma cópia dos insumos do SAEB
+identificados no manifesto da publicação local \texttt{90d5f19b}. Essa
 versão usa o total de localizações e as planilhas recalculadas de
-2007 e 2009. Conservamos essa base em todos os ensaios controlados
-para isolar o efeito de cada alteração. Verificamos
-seus hashes SHA-256 antes de processá-los. O código das etapas e o arquivo
+2007 e 2009. Todos os ensaios controlados usaram a mesma base
+para isolar o efeito de cada alteração. A conferência dos hashes SHA-256
+dos arquivos precedeu o processamento. O código das etapas e o arquivo
 de dependências foram comparados com a revisão de referência.
 
-Em cada diretório executamos a ingestão e a validação dos arquivos
+Em cada diretório, o processamento incluiu a ingestão e a validação dos arquivos
 históricos, a ingestão e a validação da planilha estadual de 2023 e,
-por fim, a transformação e a validação da Silver. Comparamos primeiro
+por fim, a transformação e a validação da Silver. A comparação examinou primeiro
 os conjuntos de caminhos relativos e depois os hashes dos arquivos
 correspondentes. A produção da Gold, os relatórios com horários de
 execução e os painéis de visualização ficaram fora dessa comparação.
@@ -202,40 +201,41 @@ execução e os painéis de visualização ficaram fora dessa comparação.
 A Silver do SAEB contém nove edições bienais de 2007 a 2023, duas etapas
 do Ensino Fundamental, duas disciplinas e 27 UFs. A rede pública é fixa.
 Em cada um dos $9\times2\times2=36$ grupos de edição, etapa e disciplina,
-selecionamos uma linha para cada cenário. Ordenamos os grupos por esses
-três campos e, dentro deles, as siglas alfabeticamente. No grupo de
-índice $k$, iniciado em zero, usamos a UF de índice $k\bmod 27$.
-Quando a alteração exigia uma segunda UF, selecionamos a primeira
-sigla com proficiência diferente da selecionada. O procedimento cobre
-as 27 siglas e permite reconstruir a escolha sem sorteio.
+o procedimento selecionou uma linha por cenário. A ordenação dos grupos
+seguiu esses três campos. Dentro de cada grupo, as siglas seguiram a
+ordem alfabética. Para o grupo de índice $k$, com início em zero, a UF
+escolhida foi a de índice $k\bmod 27$. Quando a alteração exigia uma
+segunda UF, a escolha recaiu sobre a primeira sigla com proficiência
+diferente da inicial. O procedimento cobre as 27 siglas e permite
+reconstruir a escolha sem sorteio.
 
 Cada ensaio parte de uma cópia completa da Silver e de uma cópia da
-referência reconstruída diretamente da Bronze. Mantivemos a primeira
-cópia intacta em um cenário de controle. Em outro, deslocamos uma linha
+referência reconstruída diretamente da Bronze. O primeiro cenário de
+controle manteve a cópia da Silver intacta. O segundo deslocou uma linha
 para o fim da tabela, mantendo as associações entre chaves e valores.
-Os seis cenários seguintes alteraram apenas a Silver. Removemos uma
-linha, substituímos uma linha por uma duplicata, introduzimos o valor
-501, somamos um ponto a uma proficiência, trocamos as proficiências de
-duas UFs ou incrementamos o número da linha de origem. Cada operação
-ocorreu em uma cópia nova.
+Os seis cenários seguintes alteraram apenas a Silver. Cada um aplicou
+uma operação a uma cópia nova. As operações foram a remoção de uma linha,
+a substituição de uma linha por uma duplicata, a inserção do valor
+501, o acréscimo de um ponto a uma proficiência, a troca de proficiências
+entre duas UFs e o incremento do número da linha de origem.
 
-No último cenário, somamos um ponto à proficiência e atribuímos o novo
-valor também à célula correspondente da referência em memória. Trata-se
+No último cenário, a proficiência aumentou um ponto tanto na Silver
+quanto na célula correspondente da referência em memória. Trata-se
 de uma simulação de erro compartilhado. A Bronze em disco e os arquivos
 publicados permaneceram intactos. Essa intervenção é distinta de alterar
 somente o arquivo Silver e reexecutar o validador completo, que voltaria
 a construir a referência a partir da Bronze.
 
-Registramos a primeira rejeição ou a aceitação final. Cada cenário
+O registro de cada ensaio indica a primeira rejeição ou a aceitação final. Cada cenário
 produziu 36 resultados, totalizando 324 aplicações. Os cenários e as
 posições são deliberados. As contagens descrevem as respostas a essas
 operações específicas e não estimam probabilidades de falha em produção.
 
 \subsection{Comparação com uma leitura direta da fonte}
 
-Após identificar o limite do confronto com a Bronze, acrescentamos
-uma leitura direta da Raw aos validadores da Silver e da Gold.
-Preservamos a revisão inicial para o primeiro experimento. A extensão
+O limite identificado no confronto com a Bronze motivou a inclusão de
+uma leitura direta da Raw nos validadores da Silver e da Gold.
+O primeiro experimento manteve a revisão inicial. A extensão
 usa as mesmas fontes e parte de regras explícitas para cada leiaute.
 Lê os arquivos XLSX com \texttt{openpyxl}, o XLSB de 2023 com
 \texttt{pyxlsb} e o CSV de 2011 com o módulo \texttt{csv} do Python.
@@ -247,24 +247,26 @@ O leitor confere os cabeçalhos e identifica as posições das medidas
 sem consultar a linhagem declarada pela Silver. Para cada chave, gera
 o valor esperado e oito campos de origem. Compara todos esses campos
 na Silver e a chave e a proficiência na Gold, que não inclui os campos
-de origem. Mantivemos a tolerância de uma unidade no último lugar da
+de origem. A tolerância permaneceu em de uma unidade no último lugar da
 representação binária do valor de referência. Cada validador relê a Raw
-durante o processamento. Nos ensaios em memória, reutilizamos a leitura
-entre os casos, sem modificá-la.
+durante o processamento. Nos ensaios em memória, todos os casos
+reutilizaram a mesma leitura, sem modificações.
 
-Na segunda rodada, avaliamos as mesmas cópias antes e depois de incluir
-o confronto direto. Repetimos os dois cenários de controle e o acréscimo
-simultâneo de um ponto. Acrescentamos três intervenções, sempre na Silver
-e na referência extraída da Bronze. Trocamos as siglas de duas UFs
-com proficiências distintas, indicamos a coluna da outra disciplina
-da mesma etapa ou somamos uma unidade à linha de origem. Cada cenário
+A segunda rodada avaliou as mesmas cópias antes e depois da inclusão
+do confronto direto. O experimento repetiu os dois cenários de controle
+e o acréscimo simultâneo de um ponto. Três novas intervenções afetaram
+tanto a Silver quanto a referência extraída da Bronze. A primeira trocou
+as siglas de duas UFs com proficiências distintas, a segunda indicou a
+coluna da outra disciplina da mesma etapa e a terceira somou uma unidade
+ao número da linha de origem. Cada cenário
 usou as mesmas 36 posições do primeiro experimento. Assim, as 216
 comparações da segunda rodada incluem 108 casos repetidos da primeira.
 
-Em outro ensaio, processamos os dados em diretório temporário e
-registramos os hashes da publicação resultante. Iniciamos uma nova
-execução do comando \texttt{gold}. Depois de validar a Bronze e antes
-de validar a Silver, alteramos o mesmo valor nas duas cópias de trabalho.
+Outro ensaio começou com o processamento dos dados em diretório
+temporário e o registro dos hashes da publicação resultante. Em uma
+nova execução do comando \texttt{gold}, o mesmo valor foi alterado nas
+duas cópias de trabalho após a validação da Bronze e antes da validação
+da Silver.
 A intervenção nesse intervalo permitiu verificar se um erro coerente
 entre camadas impediria a substituição dos arquivos publicados.
 
@@ -464,10 +466,11 @@ Essa contagem descreve a versão ampliada e exclui os cenários experimentais.
 
 \subsection{Uma célula correta pode representar a população errada?}
 
-A resposta depende da finalidade do dado. Na publicação dos ensaios, a
-célula I20 da aba \texttt{MEDIA\_ESTADOS} informa 223,80 para o Acre.
-Na edição de 2007 do portal de resultados, a linha urbana da aba
-Estados informa 224,32 em I13. Ambos os valores podem passar por uma
+A resposta depende da finalidade do dado. Em Língua Portuguesa nos
+Anos Finais do Acre, o \href{https://download.inep.gov.br/microdados/MICRODADOS_SAEB_2007_RECALCULADO.zip}{pacote recalculado do SAEB 2007} registra
+223,80 para o total de localizações (aba \texttt{MEDIA\_ESTADOS}, I20).
+A \href{https://download.inep.gov.br/educacao_basica/saeb/2007/resultado/resultados_saeb_2007_brasil_estados_municipios.xlsx}{planilha de resultados do SAEB 2007} registra 224,32 para as escolas
+urbanas (aba Estados, I13). Ambos os valores podem passar por uma
 conferência exata contra os respectivos originais. A diferença entre
 essas publicações é distinta do acréscimo deliberado de um ponto no
 ensaio. Confundir os dois casos faria uma revisão de fonte parecer
@@ -523,7 +526,7 @@ transformações para rastrear a origem de licitações
 identifica os arquivos de entrada e o relatório registra a execução.
 Já os hashes permitem comparar o conteúdo binário das saídas de duas execuções.
 
-No caso do Flash-X, Dhruv e Dubey documentam o ambiente e as dependências para reconstruir experimentos computacionais \cite[p.~2--5 da versão dos autores]{dhruv2023provenance}. Aqui, o arquivo de dependências e o relatório de execução registram as condições do teste local. A repetição por outra equipe permanece em aberto.
+No caso do Flash-X, Dhruv e Dubey documentam o ambiente e as dependências para reconstruir experimentos computacionais \cite[p.~2--5 da versão dos autores]{dhruv2023provenance}. Aqui, o arquivo de dependências e o relatório de execução registram as condições do teste local. A reprodução independente permanece em aberto.
 
 \section{Limitações e ameaças à validade}
 

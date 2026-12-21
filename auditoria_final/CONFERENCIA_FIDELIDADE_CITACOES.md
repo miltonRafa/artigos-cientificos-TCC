@@ -77,3 +77,14 @@ A paginação da cartilha **Taxas de rendimento escolar** foi corrigida na seç�
 ## Ajustes da versão ampliada
 
 A discussão do Artigo 3 remete às pp. 1–4 da nota do Inep. A p. 2 apresenta o desempenho em Português e Matemática e as páginas seguintes explicitam a padronização e o rendimento por série. A leitura dos dois componentes em conjunto não atribui causalidade às mudanças observadas. Os novos cálculos dos três manuscritos estão vinculados às respectivas matrizes de evidências. O confronto por chave em cópias da Silver e as variações pareadas por UF são análises da versão ampliada, sem atribuição desses resultados ao TCC.
+
+## Conferência complementar de 21/12/2026
+
+| Manuscrito | Afirmação | Verificação |
+|---|---|---|
+| Artigo 1 | Mudança de etapa na coluna 15 | TCC, p. 86, Tabela 9. A coluna corresponde aos Anos Iniciais em 2007 e aos Finais em 2008. |
+| Artigo 1 | Comparabilidade das edições | Nota informativa do IDEB 2023, p. 2. O documento explica a continuidade do método, sem isolar o motivo original do filtro urbano. |
+| Artigos 1 e 3 | Composição do IDEB | Nota técnica do Inep, p. 1. A fonte sustenta a definição do produto. A conferência numérica de GO e DF é cálculo do estudo. |
+| Artigo 2 | Exemplo do Acre em 2007 | O pacote recalculado e a planilha do portal estão vinculados diretamente ao trecho. As células I20 e I13 têm localização e versão diferentes. |
+| Artigo 3 | Composição da rede pública | TCC, pp. 90 e 94, e arquivos do SAEB de 2011 e 2013. A referência ao TCC diz respeito à composição da rede. A seleção urbana é posterior. |
+| Artigo 3 | Correspondências cruzadas de GO e DF | Planilhas de rendimento de 2007 e 2009, aba de Anos Finais do IDEB e [confronto por célula](../artigo_01_engenharia_de_dados/aprovacao_ideb.csv). A análise não atribui o problema a uma fonte específica. |

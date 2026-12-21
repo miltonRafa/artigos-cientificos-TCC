@@ -35,7 +35,7 @@
 - O PDF definitivo do TCC tem 111 páginas segundo `pdfinfo`. A inspeção visual
   dos três artigos foi realizada após a compilação final; a conferência editorial geral está na [auditoria de apresentação](auditoria_abnt.md).
   A adaptação específica depende da escolha do periódico ou evento.
-- A versão do aplicativo é v1.2.5, anterior à revisão científica. Coautoria, endereço institucional e eventual DOI dependem de confirmação externa.
+- A versão do aplicativo é v1.2.5, anterior à revisão científica. Milton Rafael de Souza Garcia confirmou a autoria individual dos três artigos. O endereço institucional e o eventual DOI dependem de confirmação externa.
 
 ## Inspeção de 19/12/2026
 

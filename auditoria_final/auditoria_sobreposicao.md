@@ -50,11 +50,11 @@ Execute `python auditoria_final/comparar_textos.py <PDF-do-TCC>` a partir da rai
 
 | Par | Tokens do primeiro texto cobertos por coincidências no corpo | Maior sequência literal |
 |---|---:|---:|
-| Artigo 1 × TCC | 78 | 10 |
+| Artigo 1 × TCC | 96 | 10 |
 | Artigo 2 × TCC | 9 | 9 |
-| Artigo 3 × TCC | 72 | 10 |
-| Artigos 1 × 2 | 73 | 24 |
-| Artigos 1 × 3 | 68 | 13 |
+| Artigo 3 × TCC | 80 | 10 |
+| Artigos 1 × 2 | 94 | 24 |
+| Artigos 1 × 3 | 96 | 16 |
 | Artigos 2 × 3 | 13 | 13 |
 
-Nos apêndices do TCC, nenhum dos três artigos alcançou o limiar. Nos Artigos 1 e 3, o maior trecho idêntico ao TCC é o nome oficial do Inep seguido da sigla. No Artigo 2, o trecho coincidente é o nome do Inep. Entre os Artigos 1 e 2, a maior sequência é a declaração de disponibilidade. Nos dois outros pares é a citação institucional da nota do IDEB. A comparação depende da ordem de extração, sobretudo em tabelas. Ela detecta cópia literal dentro desse corpus e deve ser lida junto com o cotejo de contribuição, pois não mede similaridade por paráfrase nem originalidade frente à literatura.
+Nos apêndices do TCC, nenhum dos três artigos alcançou o limiar. Nos Artigos 1 e 3, o maior trecho idêntico ao TCC é o nome oficial do Inep seguido da sigla. No Artigo 2, o trecho coincidente é o nome do Inep. Entre os Artigos 1 e 2, a maior sequência é a declaração de disponibilidade. Nos Artigos 1 e 3, a maior sequência inclui a expressão sobre comparabilidade entre edições e a citação institucional da nota do IDEB. Nos Artigos 2 e 3, corresponde à citação da mesma nota. A comparação depende da ordem de extração, sobretudo em tabelas. Ela detecta cópia literal dentro desse corpus e deve ser lida junto com o cotejo de contribuição, pois não mede similaridade por paráfrase nem originalidade frente à literatura.

@@ -90,7 +90,7 @@ class Consistencia(unittest.TestCase):
                 doi = {d.lower() for d in re.findall(r"\bdoi\s*=\s*\{([^}]+)\}", bib)}
                 self.assertEqual(doi, {por_id[k]["doi"].lower() for k in citadas} - {""})
                 identificadores.update(doi)
-        self.assertEqual((len(chaves_globais), len(set(chaves_globais))), (37, 32))
+        self.assertEqual((len(chaves_globais), len(set(chaves_globais))), (38, 32))
         registro = linhas(AUDITORIA / "registro_doi.csv")
         self.assertEqual(identificadores, {r["doi"].lower() for r in registro})
         self.assertEqual(len(registro), len(identificadores))

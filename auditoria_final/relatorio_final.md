@@ -50,7 +50,7 @@ O [roteiro para reproduzir os cálculos e figuras](REPRODUZIR_ANALISES.md) ident
 
 ## Dependências externas
 
-A avaliação metodológica e a execução do aplicativo por pessoa independente continuam abertas. A escolha de destino editorial e a definição de coautoria cabem ao autor; a aplicação do template depende dessa escolha. O endereço institucional do TCC e eventual DOI do projeto permanecem sem confirmação. A [lista de pendências](../PENDENCIAS.md) conserva esses itens.
+A avaliação metodológica e a execução do aplicativo por pessoa independente continuam abertas. Milton Rafael de Souza Garcia confirmou a autoria individual dos três artigos. A aplicação do modelo de submissão depende da escolha do destino editorial pelo autor. O endereço institucional do TCC e eventual DOI do projeto permanecem sem confirmação. A [lista de pendências](../PENDENCIAS.md) conserva esses itens.
 
 ## Arquivos e dados
 

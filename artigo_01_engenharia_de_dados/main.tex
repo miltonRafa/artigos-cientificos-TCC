@@ -33,16 +33,16 @@ Universidade do Estado de Minas Gerais, Unidade Ituiutaba\\
 
 \begin{abstract}
 Uma coluna de uma planilha educacional pode representar etapas de ensino
-distintas em edições consecutivas. Investigamos como integrar séries do
+distintas em edições consecutivas. Este artigo investiga como integrar séries do
 Inep preservando o vínculo entre a observação analítica e a fonte. O estudo
 combina inspeção de código, reexecução local e confronto de agregados
 para quatro indicadores da rede pública das 27 unidades federativas, de
-2007 a 2023. Identificamos as mudanças de posição e de categoria em
-rendimento e distorção idade-série e comparamos o uso de nomes técnicos e
+2007 a 2023. A análise identificou mudanças de posição e de categoria em
+rendimento e distorção idade-série e comparou o uso de nomes técnicos e
 de posições na leitura do IDEB e do SAEB. A transformação produziu 5.130
-observações históricas. Para identificar qual agregado oficial do SAEB
-corresponde às proficiências divulgadas com o IDEB, comparamos nove
-edições por UF, etapa e disciplina. De 2011 a 2023, a correspondência
+observações históricas. A comparação de nove edições por UF, etapa e
+disciplina permitiu identificar qual agregado oficial do SAEB corresponde
+às proficiências divulgadas com o IDEB. De 2011 a 2023, a correspondência
 a duas casas decimais passou de uma em 756 com todas as localizações
 para 756 com as escolas públicas urbanas. Em 2007 e 2009, o resultado
 também dependeu da versão da planilha. Com os arquivos do portal de
@@ -61,15 +61,15 @@ educacionais.
 \begin{otherlanguage}{english}
 \begin{abstract}
 The same spreadsheet column can represent different school grades in
-successive data releases. We examine how to integrate Brazilian educational
+successive data releases. This study examines how to integrate Brazilian educational
 indicators while retaining a link between analytical records and source
-data. We inspected code, reran the pipeline locally and compared aggregates
+data. The methods included code inspection, a local rerun of the pipeline and a comparison of aggregates
 for four public education indicators covering Brazil's 27 federative units
-from 2007 to 2023. We traced changes in column positions and categories
+from 2007 to 2023. The analysis traced changes in column positions and categories
 for school outcomes and age-grade distortion and examined how technical
 names and positions identify IDEB and SAEB measures. The historical
-tables contain 5,130 records. We compared official SAEB scores with
-the scores reported alongside IDEB by state, school stage and subject.
+tables contain 5,130 records. Official SAEB scores were compared with
+those reported alongside IDEB by state, school stage and subject.
 From 2011 to 2023, one of 756 comparisons matched to two decimal places
 when all locations were included. All 756 matched for urban public
 schools. For 2007 and 2009, agreement also depended on the release.
@@ -87,7 +87,8 @@ historical harmonization; dimensional modeling; educational indicators.
 
 Em 2007, a coluna 15 da planilha de rendimento escolar contém a taxa de
 aprovação dos Anos Iniciais do Ensino Fundamental. Na edição seguinte, a
-mesma posição contém a aprovação dos Anos Finais. Um programa que continue
+mesma posição contém a aprovação dos Anos Finais
+\cite[p.~86, Tabela~9]{garcia2026tcc}. Um programa que continue
 a ler a coluna 15 pode devolver uma porcentagem válida, associada à etapa
 errada. Esse exemplo ilustra uma dificuldade de trabalhar com séries
 históricas publicadas em arquivos anuais.
@@ -99,7 +100,7 @@ planilha estadual. Também é possível calcular uma média das escolas da UF.
 Para decidir qual valor incorporar à série é preciso explicitar a unidade
 de observação e examinar se os dois procedimentos coincidem.
 
-Investigamos como automatizar essas escolhas nas séries do Instituto Nacional
+Este artigo investiga como automatizar essas escolhas nas séries do Instituto Nacional
 de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep). O recorte reúne
 o Índice de Desenvolvimento da Educação Básica (IDEB), o SAEB, as taxas de
 rendimento e a Taxa de Distorção Idade-Série (TDI), de 2007 a 2023.
@@ -159,40 +160,41 @@ entre as linhas das duas tabelas.
 O estudo de caso acompanha a transformação de uma medida publicada em
 uma observação das tabelas de fatos. O trabalho de conclusão de curso (TCC)
 documenta a arquitetura inicial e seus controles
-\cite[p.~53--54, 106--107]{garcia2026tcc}. Para esta análise, inspecionamos
+\cite[p.~53--54, 106--107]{garcia2026tcc}. A inspeção do código abrangeu
 seis módulos de ingestão, cinco de transformação intermediária e seis de
-construção de fatos e dimensões na revisão \texttt{87dfd0b}. A seleção
-abrange a passagem dos arquivos de origem ao modelo analítico. Consultas
+construção de fatos e dimensões na revisão \texttt{87dfd0b}. O exame
+acompanhou a passagem dos arquivos de origem ao modelo analítico. Consultas
 e filtros aplicados posteriormente pelos usuários dos painéis ficam fora
 do objeto analisado.
 
-Para cada série identificamos a periodicidade, a forma de localizar o
-campo, os filtros de população, a chave da observação e o local em que a
-origem fica registrada. Agrupamos edições consecutivas quando as regras
-apresentadas eram iguais. Em seguida calculamos quantas linhas deveriam
-resultar do produto das dimensões e confrontamos esse total com os
-arquivos gerados. Para cada UF, combinamos nove edições, duas etapas e
-duas disciplinas. Pareamos as 972 chaves com as proficiências da rede
-pública nas abas de UFs e regiões do IDEB. Comparamos pontos na escala do
-SAEB, arredondados a duas casas, antes da padronização usada no índice.
+Para cada série, a análise identificou a periodicidade, a forma de localizar o
+campo, os filtros de população, a chave da observação e o local de registro
+da origem. Edições consecutivas com as mesmas regras foram agrupadas.
+O produto das dimensões forneceu o número esperado de linhas para a
+conferência dos arquivos gerados. Para cada UF, o cruzamento abrangeu
+nove edições, duas etapas e duas disciplinas. As 972 chaves foram
+pareadas com as proficiências da rede pública nas abas de UFs e regiões
+do IDEB. A comparação usou pontos na escala do SAEB, arredondados a duas
+casas, antes da padronização usada no índice.
 Cada chave contou uma vez, sem ponderação por matrícula.
 
-De 2011 a 2023, variamos apenas a localização na mesma fonte, mantendo
-a rede e o conjunto de capital e interior. Em 2007 e 2009, fixamos a
-localização urbana e variamos a publicação do SAEB. A seleção incidiu
-sobre a planilha inteira de cada edição, sem procurar o valor mais
-próximo para cada UF. Como análise complementar, em 2023 avaliamos
-a substituição do agregado estadual pela média das escolas no recorte
-com todas as localizações.
+De 2011 a 2023, apenas a localização variou na mesma fonte. A rede e o
+conjunto de capital e interior permaneceram fixos. Em 2007 e 2009, a
+comparação manteve a localização urbana e variou a publicação do SAEB.
+A seleção incidiu sobre a planilha inteira de cada edição, sem procurar
+o valor mais próximo para cada UF. Uma análise complementar avaliou,
+para 2023, a substituição do agregado estadual pela média das escolas
+no recorte com todas as localizações.
 
-Ao detectar a inversão de dois pares de proficiências, investigamos
-se a divergência também atingia o rendimento. Cruzamos as taxas de
-aprovação da rede pública por UF nas planilhas anuais de rendimento
-e nas abas do Ensino Fundamental do IDEB. Mantivemos todas as
-localizações no arquivo de rendimento. A cada edição, comparamos
-a taxa da etapa e as taxas de seus anos escolares, a uma casa decimal.
-São seis valores nos Anos Iniciais e cinco nos Finais. Procuramos, entre
-as 27 UFs, correspondências exatas para o conjunto de taxas de cada etapa.
+A inversão de dois pares de proficiências motivou uma verificação
+adicional para saber se a divergência também atingia o rendimento.
+O confronto das taxas de aprovação da rede pública por UF usou as
+planilhas anuais de rendimento, com todas as localizações, e as abas do
+Ensino Fundamental do IDEB. Em cada edição, a comparação considerou a
+taxa da etapa e as taxas de seus anos escolares, a uma casa decimal.
+São seis valores nos Anos Iniciais e cinco nos Finais. A busca por
+correspondências exatas para o conjunto de taxas de cada etapa abrangeu
+as 27 UFs.
 Essa verificação exploratória não pressupõe independência entre as taxas.
 
 As regras de seleção e harmonização foram confrontadas com a documentação por
@@ -361,13 +363,13 @@ anterior, ver \cite[p.~59--60]{garcia2026tcc}. Excluem-se as 759.140 linhas da P
 
 Uma junção associa as linhas de duas tabelas que compartilham uma chave.
 Em uma edição bienal, há três taxas de rendimento e duas proficiências
-por UF, rede e etapa. Se usarmos apenas esses campos e o ano, cada taxa
+por UF, rede e etapa. Se a chave incluir apenas esses campos e o ano, cada taxa
 será associada às duas proficiências. A repetição uniforme pode preservar
 a média, mas a contagem de linhas passa a representar pares de medidas.
 
 A Figura~\ref{fig:juncao} compara essa operação com a seleção prévia
-da taxa de aprovação e da proficiência em Matemática. Para ilustrá-la,
-consultamos a publicação urbana \texttt{774b3e16}. Após os filtros,
+da taxa de aprovação e da proficiência em Matemática. O exemplo
+usa a publicação urbana \texttt{774b3e16}. Após os filtros,
 a chave identifica uma única linha em cada tabela.
 
 \input{fluxo_juncao}
@@ -387,8 +389,8 @@ Anos Iniciais, a mesma nota inclui também as rurais
 territorial e da etapa. Escola urbana pode estar no interior, e a
 localização da escola não informa o domicílio dos estudantes.
 
-O Inep justifica a continuidade da metodologia do IDEB pela necessidade
-de comparar edições. O documento não esclarece em separado a decisão
+O Inep mantém a metodologia do IDEB para preservar a comparabilidade
+entre edições \cite[p.~2]{inepnotaideb2023}. A nota não explica a decisão
 original de restringir esse agregado às escolas urbanas. Neste estudo,
 adotar o recorte documentado evita comparar uma média que inclui escolas
 rurais com outra que as exclui. Para descrever a rede pública inteira,
@@ -424,8 +426,8 @@ Os relatórios de amostragem descrevem o recálculo retrospectivo com
 os registros recuperados e procedimentos aproximados aos de 2021.
 O próprio Inep ressalva que os resultados podem diferir dos divulgados
 anteriormente \cite[p.~4]{ineprecalculo07,ineprecalculo09}. São versões
-oficiais com finalidades distintas. Para cotejar a série com o IDEB,
-adotamos a aba Estados das planilhas do portal de resultados de
+oficiais com finalidades distintas. O cotejo da série com o IDEB
+usou a aba Estados das planilhas do portal de resultados de
 \href{https://download.inep.gov.br/educacao_basica/saeb/2007/resultado/resultados_saeb_2007_brasil_estados_municipios.xlsx}{2007}
 e \href{https://download.inep.gov.br/educacao_basica/saeb/2009/resultado/resultados_saeb_2009_brasil__regioes_estados_municipios.xlsx}{2009}.
 Essa escolha elevou a concordância de 757 para 968 das 972 observações.
@@ -436,7 +438,7 @@ e 237,78 em Matemática (I157 e J157). O Distrito Federal tem 238,00 e
 252,20 (I163 e J163). A planilha do IDEB apresenta os mesmos pares em
 ordem inversa nas linhas 132 e 136. Uma verificação da média das UFs
 não revelaria a permuta. Os arquivos não indicam em qual publicação
-ela surgiu. Preservamos os registros do SAEB e assinalamos as quatro
+ela surgiu. O estudo preservou os registros do SAEB e assinalou as quatro
 exceções para análises de trajetória estadual.
 
 \subsection{A inversão também aparece nas taxas de aprovação?}
@@ -472,7 +474,7 @@ Em 2009, a aprovação da etapa difere apenas 0,1 ponto percentual
 entre as UFs. No 6º ano, porém, a diferença chega a 3,8 pontos.
 Examinar todas as séries permite reconhecer o mesmo conjunto de valores
 mesmo quando os totais da etapa são próximos. Essas quatro linhas
-respondem por 20 das 54 diferenças. Não determinamos a causa das outras 34.
+respondem por 20 das 54 diferenças. A causa das outras 34 permanece indeterminada.
 
 O padrão já consta na planilha do IDEB de
 \href{https://download.inep.gov.br/ideb/resultados/divulgacao_regioes_ufs_ideb_2023.zip}{2023}
@@ -480,8 +482,9 @@ e persiste na de
 \href{https://download.inep.gov.br/ideb/resultados/divulgacao_regioes_ufs_ideb_2025.zip}{2025}.
 Os dez campos examinados em cada linha, incluindo as taxas, as duas
 proficiências, os componentes do índice e o IDEB, coincidem entre versões.
-Em 2007, os produtos dos componentes de Goiás e do Distrito Federal
-foram 3,535 e 3,500, respectivamente. Ambos resultam em 3,5 na divulgação.
+O IDEB é o produto da nota padronizada pelo indicador de rendimento
+\cite[p.~1]{inep2007notatecnicaideb}. Para 2007, o cálculo resultou em 3,535 para
+Goiás e 3,500 para o Distrito Federal. Ambos resultam em 3,5 na divulgação.
 Em 2009, os índices foram 3,7 e 3,9. Nesse ano as proficiências coincidem
 com as do SAEB para a própria UF, embora as taxas correspondam à outra.
 Uma troca integral das linhas de 2009 prejudicaria as correspondências
@@ -492,11 +495,11 @@ dos arquivos surgiu a divergência.
 \label{sec:agregacao}
 
 A Figura~\ref{fig:fluxo} distingue a publicação estadual da reconstrução
-escolar. Na aba Estados, selecionamos a rede pública e os totais de
-localização e capital. Na Bronze escolar, restringimos a análise às
+escolar. Na aba Estados, a seleção abrangeu a rede pública e os totais de
+localização e capital. Na Bronze escolar, a análise incluiu apenas as
 escolas públicas com média disponível e número de presentes positivo
-na etapa. Para cada UF $u$ e medida $m$, calculamos a média candidata
-$\widehat{P}_{um}$ e a diferença $d_{um}$ em relação ao valor oficial $P_{um}$:
+na etapa. Para cada UF $u$ e medida $m$, as expressões a seguir definem
+a média candidata $\widehat{P}_{um}$ e a diferença $d_{um}$ em relação ao valor oficial $P_{um}$.
 \[
 \widehat{P}_{um}=\frac{\sum_{i\in E_{um}} n_{im}\,p_{im}}{\sum_{i\in E_{um}} n_{im}},
 \qquad d_{um}=\widehat{P}_{um}-P_{um}.
@@ -504,9 +507,9 @@ $\widehat{P}_{um}$ e a diferença $d_{um}$ em relação ao valor oficial $P_{um}
 O conjunto $E_{um}$ contém as escolas elegíveis, $p_{im}$ é a proficiência
 média da escola e $n_{im}$ é o número de presentes na etapa. O peso tem
 função descritiva neste exercício. A fórmula não pretende reproduzir a
-metodologia de estimação do Inep. Comparamos os valores arredondados a
-duas casas para contar coincidências e usamos a precisão original para
-resumir as diferenças.
+metodologia de estimação do Inep. A contagem de coincidências usou
+valores arredondados a duas casas. O resumo das diferenças preservou
+a precisão original.
 
 Em Minas Gerais, 4.079 escolas contribuíram para a reconstrução de
 Matemática dos Anos Iniciais. Os pesos somaram 193.343 presentes. A
